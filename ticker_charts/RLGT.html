@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - RLGT charts</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>RLGT - Radiant Logistics Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Radiant Logistics Inc &middot; 10 monthly snapshots (2026-05-18 &rarr; 2026-12-01)</div>
+
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 4.0, 4.0, null, null, 4.0, 6.0, 9.0, 9.0, null, 11.0, 11.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, 2.0, null, null, 2.0, 2.0, 4.0, 4.0, null, 5.0, 5.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.0, 1.0, null, null, 1.0, 1.0, 3.0, 3.0, null, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.9996, 0.8514, null, null, 0.9854, 0.1073, 0.0529, 0.0529, null, 0.3656, 0.3656], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 4.24, 4.24, null, null, 4.24, 4.24, 5.84, 5.84, null, 7.61, 7.61], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 46.1538, 46.1538, null, null, 46.1538, 31.4744, 31.4744, 31.4744, null, 31.2179, 31.2179], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -5.4487, -5.4487, null, null, -5.4487, -10.5128, -10.5128, -10.5128, null, -10.7692, -10.7692], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, 6.6312, 6.6312, null, null, 6.6312, 9.2441, 9.248, 9.248, null, 9.3722, 9.3722], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, 16.7365, 16.7365, null, 16.5128, 16.7365, 9.7223, 9.9291, 9.9291, null, 13.1232, 13.1232], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.7, 0.7, null, null, 0.7, 3.7, 3.7, 3.7, null, 7.0, 7.0], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 400.0, 400.0, null, null, 400.0, 62.3, 62.3, 62.3, null, 43.3, 43.3], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 8.1, 8.1, null, null, 8.1, 8.2, 8.2, 8.2, null, 10.2, 10.2], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -6.8929, -6.8929, null, null, -6.8929, 0.0, 0.0213, 0.0213, null, 20.4994, 20.4994], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, -0.11, -0.11, null, null, -0.11, -0.201, -0.001, -0.001, null, 0.379, 0.379], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.81, 1.81, null, null, 1.81, 1.81, 2.01, 2.01, null, 2.39, 2.39], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -8.8235, -8.8235, null, null, -8.8235, 0.1248, 0.0, 0.0, null, 20.0, 20.0], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.34, 0.34, null, null, 0.34, 0.4007, 0.4, 0.4, null, 0.5, 0.5], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 148.5294, 148.5294, null, null, 148.5294, 58.5038, 58.312, 58.312, null, 192.6471, 192.6471]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

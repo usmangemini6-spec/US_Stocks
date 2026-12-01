@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - BGSF charts</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>BGSF - BGSF Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">BGSF Inc &middot; 11 monthly snapshots (2026-05-18 &rarr; 2026-12-01)</div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt sell">SELL</span> <span class="muted">as of 2026-11-17 @ $3.91</span></h3><p><b>About BGSF, Inc.:</b> BGSF, Inc., together with its subsidiaries, provides consulting, managed services, and professional workforce solutions in the United States.<br>Industrials / Staffing &amp; Employment Services; market cap $42M; listed on NYSE as BGSF.<br>Based in Dallas, TX, United States; about 189 employees.</p><p><b>Rating:</b> <span class="rt sell">SELL</span> at $3.91 (2026-11-17, NYSE). <b>Buy below: $14.30.</b></p><p><b>Shariah status:</b> BGSF is <b>HALAL</b>. Peers SNT, ACCL, CIGL, RYOJ are also HALAL.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$20M</b>: <b>burning cash</b>; <b>net cash $17M</b>; profit margin -2.3%; return on equity -7.0%.</p><p><b>Growth:</b> revenue <b>-6.6%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.41</b> (reported PEG): <b>cheap</b>. Forward P/E 32.6. The price is <b>42% below its 52-week high</b> ($6.75; low $3.23).</p><p><b>Cyclical:</b> <b>Yes</b> (Industrials). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Position in the cycle: middle (no extreme earnings move).</p><p><b>Analysts:</b> <b>No analyst coverage</b>: data not available.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt sell">SELL</span>.</p><p><b>Risks:</b> <b>burning cash; loss-making; revenue shrinking</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> stocks in the same sub-sector (Business Services), all HALAL; data as of 2026-11-17.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>BGSF (BGSF, Inc.)</b></td><td>$3.91</td><td>32.6</td><td>0.41</td><td>-6.6%</td><td>-$20M</td><td>-$17M</td><td>burning cash; loss-making; legal: data not available</td><td><span class="rt sell">SELL</span> (avoid)</td></tr><tr><td>SNT (Senstar Technologies Corporation)</td><td>$1.85</td><td>n/a</td><td>n/a</td><td>+37.5%</td><td>n/a</td><td>-$8M</td><td>possible cycle peak; legal: data not available</td><td><span class="rt ow">OVERWEIGHT</span></td></tr><tr><td>ACCL (Acco Group Holdings Limited)</td><td>$2.36</td><td>n/a</td><td>n/a</td><td>+11.3%</td><td>-$2M</td><td>-$6M</td><td>burning cash; earnings shrinking; legal: data not available</td><td><span class="rt sell">SELL</span></td></tr><tr><td>CIGL (Concorde International Group Ltd.)</td><td>$0.22</td><td>n/a</td><td>n/a</td><td>+27.5%</td><td>$1M</td><td>$4M</td><td>high debt for its earnings; loss-making; legal: data not available</td><td><span class="rt hold">HOLD</span></td></tr><tr><td>RYOJ (rYojbaba Co., Ltd.)</td><td>$2.42</td><td>n/a</td><td>n/a</td><td>-34.3%</td><td>$1M</td><td>$3M</td><td>high debt for its earnings; revenue shrinking; legal: data not available</td><td><span class="rt sell">SELL</span></td></tr></tbody></table><p><b>Conclusion: No better Shariah-compliant alternative found</b> in this peer group, and BGSF is not recommended either.</p><p><b>Summary &amp; rating:</b> <span class="rt sell">SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: PEG 0.4, burning cash, earnings mixed. Risks: <b>burning cash; loss-making; revenue shrinking</b>.</p><p><b>Earnings:</b> last report <b>2025-08-07</b>; next report <b>2027-03-10</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 22.7%; beat in 2 of the last 4 quarters. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2025-08-07</td><td>-0.44</td><td>-0.34</td><td>+22.7%</td></tr><tr><td>2025-05-07</td><td>-0.11</td><td>-0.07</td><td>+36.4%</td></tr><tr><td>2025-03-12</td><td>-0.08</td><td>-0.10</td><td>-25.0%</td></tr><tr><td>2024-11-06</td><td>0.11</td><td>-0.07</td><td>-163.6%</td></tr></tbody></table><p><b>Future growth (targets):</b> data not available.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 9.0, 9.0, null, null, 9.0, 8.0, 9.0, 9.0, 9.0, 10.0, 10.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 5.0, 5.0, null, null, 4.0, 3.0, 4.0, 4.0, 4.0, 6.0, 6.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 4.0, 4.0, null, null, 3.0, 3.0, 3.0, 3.0, 3.0, 4.0, 4.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, -1.2318, -1.201, null, null, -1.1829, -0.9687, -0.9562, -0.9562, -0.9507, 0.0059, 0.0059], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, -11.29, -11.32, null, null, -11.57, -11.57, -10.06, -10.06, -10.06, -11.54, -11.54], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 33.3333, 33.3333, null, null, 33.3333, 33.3333, 33.3333, 33.3333, 33.3333, 35.8974, 35.8974], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2.9487, -2.9487, null, null, -2.9487, -2.9487, -2.9487, -2.9487, -2.9487, -0.3846, -0.3846], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, 10.3508, 10.3747, null, null, 10.2826, 13.0732, 13.0729, 13.0729, 13.0729, 13.0492, 13.0492], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, -1.1958, -1.1515, null, -2.4219, -1.0075, 0.1588, 0.209, 0.209, 0.209, 3.5306, 3.5306], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -7.8, -7.8, null, null, -5.6, -5.7, -5.7, -5.7, -5.7, -3.0, -3.0], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -105.8, -105.2, null, null, -125.5, -125.4, -125.4, -125.4, -125.4, -42.5, -42.5], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -40.5, -40.5, null, null, -38.5, -38.5, -38.5, -38.5, -38.5, -3.9, -3.9], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.2453, 2.2453, null, null, 38.0935, 40.8443, 40.8958, 40.8958, 40.8958, 213.2927, 213.2927], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.269, 0.269, null, null, 3.264, -0.726, 2.32, 2.32, 2.32, 5.54, 5.54], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -11.981, -11.981, null, null, -8.986, -8.986, -5.94, -5.94, -5.94, -2.72, -2.72], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 4.0, 4.0, null, null, 40.5405, 39.2153, 39.8, 39.8, 39.8, 203.913, 203.913], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -1.0, -1.0, null, null, -0.74, -0.5021, -0.5, -0.5, -0.5, -0.23, -0.23], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 73.0179, 73.0179, null, null, 65.9847, 87.7238, 87.7238, 87.7238, 87.7238, 163.555, 163.555]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>
