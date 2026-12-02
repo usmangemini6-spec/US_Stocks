@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - KYIV business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>KYIV - Kyivstar Group Ltd</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Kyivstar Group Ltd &middot; 11 monthly snapshots (2026-05-18 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/KYIV_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ow">OVERWEIGHT</span> <span class="muted">as of 2026-12-02 @ $11.87</span></h3><p><b>About Kyivstar Group Ltd.:</b> Kyivstar Group Ltd. provides a range of mobile communication and broadband services for individual and corporate customers in Ukraine and the United States.<br>Communication Services / Telecom Services; market cap $2.74B; listed on NasdaqGS as KYIV.<br>Based in Dubai, United Arab Emirates; about 5,000 employees.</p><p><b>Rating:</b> <span class="rt ow">OVERWEIGHT</span> at $11.87 (2026-12-02, NasdaqGS). <b>Buy below: $445.12 (current price is fine).</b></p><p><b>Shariah status:</b> KYIV: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$186M</b> (positive); net debt <b>$107M</b> (0.2x EBITDA); profit margin 26.4%; return on equity 25.8%.</p><p><b>Growth:</b> revenue <b>+17.5%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.04</b> (reported PEG): <b>cheap</b>. Forward P/E 0.2, trailing P/E 7.7. The price is <b>28% below its 52-week high</b> ($16.55; low $9.29).</p><p><b>Cyclical:</b> <b>No</b> (Communication Services, Telecom Services).</p><p><b>Analysts:</b> Analyst consensus <b>strong buy</b> (1.4 on a 1-5 scale), mean target <b>$19.20</b> (+61.7% upside), 9 analysts. EPS-estimate trend (90 days): <b>+8.1%</b>.</p><p><b>Where I disagree:</b> No major disagreement: analysts say <b>strong buy</b>, the data says <span class="rt ow">OVERWEIGHT</span>.</p><p><b>Risks:</b> <b>no major data red flags</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only KYIV is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>KYIV (Kyivstar Group Ltd.)</b></td><td>$11.87</td><td>0.2</td><td>0.04</td><td>+17.5%</td><td>$186M</td><td>$107M</td><td>no data red flags; legal: data not available</td><td><b>BUY below $445</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt ow">OVERWEIGHT</span>. Buy now. No better Shariah-compliant stock found in its peer group. Buy below <b>$445.12</b>. Reasons: growth 13%, PEG 0.0, FCF positive, earnings good. Risks: <b>no major data red flags</b>.</p><p><b>Earnings:</b> last report <b>2026-11-06</b>; next report <b>2027-03-12</b>. Decision: <b>Good</b>, a good result: earnings support the stock - last quarter beat the EPS estimate by 25.9%; beat in 3 of the last 4 quarters; this year&#x27;s EPS estimate raised +8.1% in 90 days; 1 analysts raised / 0 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt buy">BUY</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-06</td><td>15.77</td><td>19.84</td><td>+25.9%</td></tr><tr><td>2026-07-30</td><td>15.55</td><td>14.55</td><td>-6.5%</td></tr><tr><td>2026-05-13</td><td>14.52</td><td>15.61</td><td>+7.5%</td></tr><tr><td>2026-03-12</td><td>13.57</td><td>16.35</td><td>+20.5%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+15.8%</b>, next year <b>+13.2%</b>; revenue growth this year <b>+16.5%</b>, next year <b>+8.3%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, -2146826273.0, null, null, -2146826273.0, -2146826273.0, 8.0, 8.0, 8.0, 12.0, 12.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, -2146826273.0, null, null, -2146826273.0, -2146826273.0, 3.0, 3.0, 3.0, 5.0, 5.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 3.0, 3.0, null, null, 2.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, -2146826273.0, null, null, -2146826273.0, -2146826273.0, 3.4728, 3.4728, 3.2191, 3.4442, 3.4442], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 16.21, 17.8, null, null, 17.77, 17.77, 30.39, 30.39, 30.39, 25.04, 25.04], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 65.2564, 66.859, null, null, 72.6282, 85.2564, 81.0897, 81.0897, 81.0897, 85.2564, 85.2564], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.5641, 4.1667, null, null, 9.9359, 9.8077, -0.7692, -0.7692, -0.7692, 3.3974, 3.3974], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.5865, 2.5516, null, null, 3.3156, 0.8859, 0.0478, 0.0478, -0.0397, 0.1409, 0.1409], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, -2146826273.0, null, 3.1097, -2146826273.0, -2146826273.0, 54.5681, 54.5681, 54.5535, 51.8643, 51.8643], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 34.5, 25.5, null, null, 24.9, -51.8, -51.8, -51.8, -51.8, 11.5, 11.5], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 32.1, 18.0, null, null, 17.5, -71.4, -71.4, -71.4, -71.4, -35.5, -35.5], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 20.3, 17.5, null, null, 13.4, 0.0, 0.0, 0.0, 0.0, 19.9, 19.9], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.3622, 26.1905, null, null, 23.9264, 23.9264, 23.9264, 23.9264, 23.9264, 64.6724, 64.6724], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.257, 2.994, null, null, 2.014, 2.017, 2.013, 2.013, 2.013, 15.633, 15.633], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 10.977, 13.714, null, null, 12.734, 12.734, 12.73, 12.73, 12.73, 26.35, 26.35], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -8.365, 19.1489, null, null, 16.1765, 16.2458, 16.8116, 16.8116, 16.8116, 62.2368, 62.2368], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.526, 0.705, null, null, 0.68, 0.6851, 0.69, 0.69, 0.69, 1.52, 1.52], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 22.0588, 149.1688, null, null, 170.9079, 149.1688, 134.4629, 134.4629, 134.4629, 141.8159, 141.8159]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

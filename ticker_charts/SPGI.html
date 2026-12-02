@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - SPGI business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>SPGI - S&amp;P Global Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">S&amp;P Global Inc &middot; 16 monthly snapshots (2024-08-19 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/SPGI_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $460.46</span></h3><p><b>About S&amp;P Global Inc.:</b> S&amp;P Global Inc., together with its subsidiaries, provides benchmarks, data, analytics, and workflow solutions in the global capital, energy and commodity, and automotive markets.<br>Financial Services / Financial Data &amp; Stock Exchanges; market cap $133.49B; listed on NYSE as SPGI.<br>Based in New York, NY, United States; about 44,500 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $460.46 (2026-12-02, NYSE). <b>Buy below: $190.27.</b></p><p><b>Shariah status:</b> SPGI: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$6.04B</b> (positive); net debt <b>$11.14B</b> (1.3x EBITDA); profit margin 30.6%; return on equity 17.9%.</p><p><b>Growth:</b> revenue <b>+6.8%</b> year on year (latest quarter); earnings <b>+10.1%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 3.63</b> (reported PEG): <b>expensive</b>. Forward P/E 22.9, trailing P/E 27.5. The price is <b>12% below its 52-week high</b> ($522.47; low $361.03).</p><p><b>Cyclical:</b> <b>No</b> (Financial Services, Financial Data &amp; Stock Exchanges).</p><p><b>Analysts:</b> Analyst consensus <b>strong buy</b> (1.3 on a 1-5 scale), mean target <b>$530.33</b> (+15.2% upside), 21 analysts. EPS-estimate trend (90 days): <b>+0.3%</b>.</p><p><b>Where I disagree:</b> Analysts lean <b>strong buy</b>, but the data says <span class="rt hold">HOLD</span>: expensive on PEG; price above fair value on PEG.</p><p><b>Risks:</b> <b>expensive on PEG; price above fair value on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only SPGI is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>SPGI (S&amp;P Global Inc.)</b></td><td>$460.46</td><td>22.9</td><td>3.63</td><td>+6.8%</td><td>$6.04B</td><td>$11.14B</td><td>expensive on PEG; price above fair value on PEG; legal: data not available</td><td><b>BUY below $190</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $190. No better Shariah-compliant stock found in its peer group. Buy below <b>$190.27</b>. Reasons: growth 12%, PEG 3.6, FCF positive, earnings mixed. Risks: <b>expensive on PEG; price above fair value on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-10-27</b>; next report <b>2027-02-09</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 3.7%; beat in 2 of the last 4 quarters; EPS estimates about unchanged in 90 days; 13 analysts raised / 4 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-10-27</td><td>4.42</td><td>4.58</td><td>+3.7%</td></tr><tr><td>2026-07-28</td><td>5.02</td><td>4.87</td><td>-2.9%</td></tr><tr><td>2026-04-28</td><td>4.82</td><td>4.97</td><td>+3.2%</td></tr><tr><td>2026-02-10</td><td>4.34</td><td>4.30</td><td>-0.8%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+0.6%</b>, next year <b>+12.3%</b>; revenue growth this year <b>-4.1%</b>, next year <b>+6.6%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 9.0, null, null, null, null, null, 9.0, null, 11.0, 12.0, null, null, 12.0, 12.0, 11.0, 11.0, 12.0, 12.0, 12.0], "Salman MEGA 6 Score": [null, null, null, null, null, 3.0, null, null, null, null, null, 3.0, null, 4.0, 5.0, null, null, 5.0, 5.0, 5.0, 5.0, 4.0, 4.0, 4.0], "Salman Aggressive 4": [null, null, null, null, null, 2.0, null, null, null, null, null, 3.0, null, 3.0, 3.0, null, null, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, 6.3793, null, null, null, null, null, -0.0798, null, -0.0145, 0.0173, null, null, 0.003, 0.0351, 0.0171, 0.0171, -0.15, -0.1402, -0.1402], "ROIC %": [null, 6.34, null, null, null, 7.44, null, null, null, null, null, 7.94, null, 8.23, 8.23, null, null, 8.47, 8.47, 11.74, 11.74, 12.25, 12.25, 12.25], "Score TTM": [null, null, null, null, null, 68.7179, null, null, null, null, null, 71.7308, null, 68.2051, 68.2051, null, null, 70.641, 70.641, 69.359, 69.359, 76.9231, 76.9231, 76.9231], "DIFF Score": [null, null, null, null, null, -3.5256, null, null, null, null, null, -0.5128, null, -4.0385, -4.0385, null, null, -1.6026, -1.6026, -2.8846, -2.8846, 4.6795, 4.6795, 4.6795], "Earnings Power": [null, 91.4472, null, null, null, 107.4794, null, null, null, null, null, 114.6781, null, 116.8596, 116.8596, null, null, 120.3903, 126.9012, 126.988, 126.988, 129.5312, 129.5312, 129.5312], "Average Estimate": [null, 46987.6625, null, null, null, 3489.2885, null, null, null, null, null, 389.816, null, 418.0149, 418.0149, null, 39.5859, 432.5796, 409.8069, 409.627, 409.627, 396.5659, 396.5659, 396.5659], "Revenue Growth (%) 12 months": [null, 13.4, null, null, null, 13.1, null, null, null, null, null, 10.3, null, 11.4, 11.4, null, null, 12.9, 12.9, 12.9, 12.9, 12.9, 12.9, 12.9], "Free Cash Flow Growth (%) 12 months": [null, 52.9, null, null, null, 17.2, null, null, null, null, null, 0.2, null, 2.6, 2.6, null, null, 5.9, 5.9, 5.9, 5.9, 6.5, 6.5, 6.5], "Book Value Growth (%) 12 months": [null, 0.2, null, null, null, -1.3, null, null, null, null, null, -3.3, null, -3.2, -3.2, null, null, -2.3, 0.0, 0.0, 0.0, -37.7, -37.7, -37.7], "DIFF NET INCOME % TTM": [null, null, null, null, null, 4.012, null, null, null, null, null, 0.0224, null, 6.4057, 6.4057, null, null, 9.1629, 9.1629, 9.1629, 9.1629, 10.3289, 10.3289, 10.3289], "DIFF NET Margin %": [null, null, null, null, null, 0.191, null, null, null, null, null, 0.01, null, 1.219, 1.219, null, null, 1.382, 1.378, 1.376, 1.376, 2.186, 2.186, 2.186], "Net Margin %_TTM": [null, 25.03, null, null, null, 27.301, null, null, null, null, null, 29.16, null, 30.369, 30.369, null, null, 30.532, 30.532, 30.53, 30.53, 31.34, 31.34, 31.34], "DIFF EPS TTM": [null, null, null, null, null, 5.0691, null, null, null, null, null, 0.0, null, 7.2106, 7.2106, null, null, 10.7121, 10.7429, 10.7182, 10.7182, 12.7883, 12.7883, 12.7883], "EPS (Basic)TTM": [null, 10.57, null, null, null, 13.02, null, null, null, null, null, 14.67, null, 15.81, 15.81, null, null, 16.43, 16.4341, 16.43, 16.43, 16.82, 16.82, 16.82], "ThirdParty+FCF": [null, null, null, null, null, 80.243, null, null, null, null, null, 36.445, null, 147.3785, 147.3785, null, null, 154.7315, 154.7315, 154.7315, 154.7315, 162.0844, 162.0844, 162.0844]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

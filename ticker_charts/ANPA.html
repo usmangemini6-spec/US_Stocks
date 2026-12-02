@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - ANPA business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>ANPA - Rich Sparkle Holdings Ltd</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Rich Sparkle Holdings Ltd &middot; 11 monthly snapshots (2026-05-18 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/ANPA_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $1.08</span></h3><p><b>About Rich Sparkle Holdings Limited:</b> Rich Sparkle Holdings Limited operates as a financial printing and corporate services provider in Hong Kong. The company specializes in designing and printing financial print materials. It offers listing documents, financial reports, fund documents, circulars, and announcements.<br>Industrials / Specialty Business Services; market cap $16M; listed on NasdaqCM as ANPA.<br>Based in Central, Hong Kong.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $1.08 (2026-12-02, NasdaqCM). <b>Buy below: Not applicable: no positive earnings or growth forecast.</b></p><p><b>Shariah status:</b> ANPA: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Average.</b> <b>net cash $0</b>; profit margin 0.0%.</p><p><b>Growth:</b> not enough data.</p><p><b>Price (PEG):</b> <b>No PEG</b> (no positive earnings or growth forecast). The price is <b>99% below its 52-week high</b> ($180.64; low $0.81).</p><p><b>Cyclical:</b> <b>Yes</b> (Industrials). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Position in the cycle: middle (no extreme earnings move).</p><p><b>Analysts:</b> <b>No analyst coverage</b>: data not available.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt hold">HOLD</span>.</p><p><b>Risks:</b> <b>no major data red flags</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only ANPA is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>ANPA (Rich Sparkle Holdings Limited)</b></td><td>$1.08</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>$0</td><td>no data red flags; legal: data not available</td><td><span class="rt hold">HOLD</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold. No better Shariah-compliant stock found in its peer group. Reasons: limited data. Risks: <b>no major data red flags</b>.</p><p><b>Earnings:</b> last report n/a; next report <b>not announced</b>. Earnings data not available.</p><p><b>Future growth (targets):</b> data not available.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 5.0, 5.0, null, null, 5.0, 6.0, 4.0, 4.0, 4.0, 4.0, 4.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 3.0, 3.0, null, null, 3.0, 3.0, 2.0, 2.0, 2.0, 2.0, 2.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, 2.0, null, null, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.2655, 0.6809, null, null, 0.841, -0.8881, -1.7131, -1.7131, -1.9678, -2.548, -2.548], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.07, 2.07, null, null, 2.07, 2.07, 0.0, 0.0, 0.0, 0.0, 0.0], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 53.5256, 53.5256, null, null, 53.5256, 49.0385, 35.5769, 35.5769, 35.5769, 35.5769, 35.5769], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 14.7436, 14.7436, null, null, 14.7436, 14.4231, 0.9615, 0.9615, 0.9615, 0.9615, 0.9615], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.9808, 0.9808, null, null, 0.9808, 0.111, 0.0772, 0.0772, 0.0772, 0.0772, 0.0772], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, 7.7321, 7.7321, null, 125.9915, 7.7321, 0.226, -1.355, -1.355, -1.355, -1.355, -1.355], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 15.1, 15.1, null, null, 15.1, 6.7, 8.3, 8.3, 8.3, 8.3, 8.3], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -125.0, -125.0, null, null, -125.0, -125.0, -370.0, -370.0, -370.0, -370.0, -370.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 121.6, 121.6, null, null, 121.6, 123.1, 75.0, 75.0, 75.0, 75.0, 75.0], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 0.0, -1.1131, -100.3393, -100.3393, -100.3393, -100.3393, -100.3393], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, -0.002, -0.002, null, null, -0.002, 0.001, -591.537, -591.537, -591.537, -591.537, -591.537], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.128, 2.128, null, null, 2.128, 2.128, -589.41, -589.41, -589.41, -589.41, -589.41], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -20.0, -20.0, null, null, -20.0, 0.0, -100.2857, -100.2857, -100.2857, -100.2857, -100.2857], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.01, 0.01, null, null, 0.01, 0.0014, -0.35, -0.35, -0.35, -0.35, -0.35], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 112.4041, 112.4041, null, null, 112.4041, 83.1841, 36.5729, 36.5729, 36.5729, 36.5729, 36.5729]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

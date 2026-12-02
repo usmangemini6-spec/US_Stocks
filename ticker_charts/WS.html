@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - WS business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>WS - Worthington Steel Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Worthington Steel Inc &middot; 16 monthly snapshots (2024-09-20 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/WS_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt sell">SELL</span> <span class="muted">as of 2026-12-02 @ $39.74</span></h3><p><b>About Worthington Steel, Inc.:</b> Worthington Steel, Inc., together with its subsidiaries, operates as a steel processor in the United States, Canada, Mexico, and internationally.<br>Basic Materials / Steel; market cap $2.04B; listed on NYSE as WS.<br>Based in Columbus, OH, United States; about 12,000 employees.</p><p><b>Rating:</b> <span class="rt sell">SELL</span> at $39.74 (2026-12-02, NYSE). <b>Buy below: $144.94.</b></p><p><b>Shariah status:</b> WS: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$1.47B</b>: <b>burning cash</b>; net debt <b>$2.35B</b> (9.0x EBITDA); profit margin -0.7%; return on equity -3.4%.</p><p><b>Growth:</b> revenue <b>+212.4%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.41</b> (forward P/E 8.5 / analysts&#x27; next-year EPS growth 20.8%): <b>cheap</b>. Forward P/E 8.5. The price is <b>19% below its 52-week high</b> ($49.17; low $27.22).</p><p><b>Cyclical:</b> <b>Yes</b> (Basic Materials). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Position in the cycle: middle (no extreme earnings move).</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$46.00</b> (+15.8% upside), 1 analysts. EPS-estimate trend (90 days): <b>+51.0%</b>.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt sell">SELL</span>.</p><p><b>Risks:</b> <b>burning cash; high debt for its earnings; loss-making; weak earnings trend; very volatile (beta 2.1)</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only WS is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>WS (Worthington Steel, Inc.)</b></td><td>$39.74</td><td>8.5</td><td>0.41</td><td>+212.4%</td><td>-$1.47B</td><td>$2.35B</td><td>burning cash; high debt for its earnings; legal: data not available</td><td><span class="rt sell">SELL</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>, and WS is not recommended.</p><p><b>Summary &amp; rating:</b> <span class="rt sell">SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: growth 21%, PEG 0.4, burning cash, earnings bad. Risks: <b>burning cash; high debt for its earnings; loss-making; weak earnings trend</b>.</p><p><b>Earnings:</b> last report <b>2026-10-06</b>; next report <b>2026-12-16</b>. Decision: <b>Bad</b>, a bad result: earnings weaken the case - last quarter missed the EPS estimate by 50.9%; beat in 1 of the last 4 quarters; this year&#x27;s EPS estimate raised +51.0% in 90 days. <b>Earnings view:</b> <span class="rt sell">SELL</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-10-06</td><td>1.16</td><td>0.57</td><td>-50.9%</td></tr><tr><td>2026-03-25</td><td>0.47</td><td>0.27</td><td>-42.5%</td></tr><tr><td>2025-12-17</td><td>0.39</td><td>0.38</td><td>-2.6%</td></tr><tr><td>2025-09-24</td><td>0.72</td><td>0.77</td><td>+6.9%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+72.7%</b>, next year <b>+20.8%</b>; revenue growth this year <b>+229.5%</b>, next year <b>-4.7%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 8.0, null, null, null, null, null, 8.0, null, 8.0, 8.0, null, null, 5.0, 3.0, 4.0, 4.0, 4.0, 4.0, 4.0], "Salman MEGA 6 Score": [null, null, null, null, null, 4.0, null, null, null, null, null, 3.0, null, 3.0, 3.0, null, null, 2.0, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0], "Salman Aggressive 4": [null, null, null, null, null, 2.0, null, null, null, null, null, 1.0, null, 1.0, 1.0, null, null, 0.0, 0.0, 2.0, 2.0, 2.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, 0.4993, null, null, null, null, null, 0.4043, null, 0.54, 0.5314, null, null, 0.0029, -0.0661, -0.3952, -0.3952, -0.4421, -0.4153, -0.4153], "ROIC %": [null, null, 13.03, null, null, 8.61, null, null, null, null, null, 8.53, null, 6.79, 6.79, null, null, 0.0, 0.0, 5.11, 5.11, 5.98, 5.98, 5.98], "Score TTM": [null, null, null, null, null, 38.9744, null, null, null, null, null, 40.8974, null, 40.8974, 40.8974, null, null, 34.9359, 31.0897, 27.5641, 27.5641, 27.5641, 27.5641, 27.5641], "DIFF Score": [null, null, null, null, null, -17.1795, null, null, null, null, null, -15.2564, null, -15.2564, -15.2564, null, null, -9.9359, -3.5256, -7.0513, -7.0513, -7.0513, -7.0513, -7.0513], "Earnings Power": [null, null, 22.5295, null, null, 19.1834, null, null, null, null, null, 22.6037, null, 22.2445, 22.2445, null, null, -3.6207, -1.3033, -36.3273, -36.3273, -36.4231, -36.4231, -36.4231], "Average Estimate": [null, null, 165.4732, null, null, 45.7878, null, null, null, null, null, 60.974, null, 62.0614, 62.0614, null, -7.9807, 35.0317, 33.1294, 20.9392, 20.9392, 22.6845, 22.6845, 22.6845], "Revenue Growth (%) 12 months": [null, null, -4.5, null, null, -7.2, null, null, null, null, null, -1.1, null, 5.1, 5.1, null, null, 10.7, 10.7, 68.6, 68.6, 68.6, 68.6, 68.6], "Free Cash Flow Growth (%) 12 months": [null, null, -64.2, null, null, -81.6, null, null, null, null, null, -9.1, null, -2.7, -2.7, null, null, -20.4, -20.4, 89.2, 89.2, 89.2, 89.2, 89.2], "Book Value Growth (%) 12 months": [null, null, -2.9, null, null, 9.0, null, null, null, null, null, 9.7, null, 10.2, 10.2, null, null, -1.7, 4.6, 26.6, 26.6, -7.4, -7.4, -7.4], "DIFF NET INCOME % TTM": [null, null, null, null, null, 7.0529, null, null, null, null, null, 11.5108, null, 9.0386, 9.0386, null, null, 0.0, -6.25, -122.1932, -122.1932, -122.1932, -122.1932, -122.1932], "DIFF NET Margin %": [null, null, null, null, null, 0.222, null, null, null, null, null, 0.251, null, 0.056, 0.056, null, null, -0.003, 0.0, -0.967, -0.967, -0.967, -0.967, -0.967], "Net Margin %_TTM": [null, null, 4.519, null, null, 3.802, null, null, null, null, null, 3.831, null, 3.636, 3.636, null, null, 0.247, 0.247, -0.72, -0.72, -0.72, -0.72, -0.72], "DIFF EPS TTM": [null, null, null, null, null, 6.6667, null, null, null, null, null, 11.1111, null, 8.5714, 8.5714, null, null, 50.0, -3.2044, -122.2078, -122.2078, -122.2078, -122.2078, -122.2078], "EPS (Basic)TTM": [null, null, 3.127, null, null, 2.4, null, null, null, null, null, 2.52, null, 2.45, 2.45, null, null, 0.34, 0.1654, -0.77, -0.77, -0.77, -0.77, -0.77], "ThirdParty+FCF": [null, null, null, null, null, 72.89, null, null, null, null, null, 80.243, null, 80.243, 80.243, null, null, 36.7647, 7.3529, 36.445, 36.445, 43.798, 43.798, 43.798]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

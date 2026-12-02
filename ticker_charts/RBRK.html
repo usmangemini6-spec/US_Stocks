@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - RBRK business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>RBRK - Rubrik Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Rubrik Inc &middot; 15 monthly snapshots (2025-10-22 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/RBRK_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $100.85</span></h3><p><b>About Rubrik, Inc.:</b> Rubrik, Inc. provides data security solutions to individuals and businesses worldwide.<br>Technology / Software - Infrastructure; market cap $20.76B; listed on NYSE as RBRK.<br>Based in Palo Alto, CA, United States; about 3,797 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $100.85 (2026-12-02, NYSE). <b>Buy below: $30.20.</b></p><p><b>Shariah status:</b> RBRK: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Average.</b> free cash flow <b>$541M</b> (positive); <b>net cash $642M</b>; profit margin -14.5%.</p><p><b>Growth:</b> revenue <b>+31.8%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 5.01</b> (forward P/E 115.5 / analysts&#x27; next-year EPS growth 23.1%): <b>expensive</b>. Forward P/E 115.5. The price is <b>28% below its 52-week high</b> ($139.92; low $42.25).</p><p><b>Cyclical:</b> <b>No</b> (Technology, Software - Infrastructure).</p><p><b>Analysts:</b> Analyst consensus <b>strong buy</b> (1.2 on a 1-5 scale), mean target <b>$124.46</b> (+23.4% upside), 28 analysts. EPS-estimate trend (90 days): <b>+41.1%</b>.</p><p><b>Where I disagree:</b> Analysts lean <b>strong buy</b>, but the data says <span class="rt hold">HOLD</span>: loss-making; expensive on PEG.</p><p><b>Risks:</b> <b>loss-making; expensive on PEG; price above fair value on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only RBRK is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>RBRK (Rubrik, Inc.)</b></td><td>$100.85</td><td>115.5</td><td>5.01</td><td>+31.8%</td><td>$541M</td><td>-$642M</td><td>loss-making; expensive on PEG; legal: data not available</td><td><b>BUY below $30</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $30. No better Shariah-compliant stock found in its peer group. Buy below <b>$30.20</b>. Reasons: growth 23%, PEG 5.0, FCF positive, earnings good. Risks: <b>loss-making; expensive on PEG; price above fair value on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-11-30</b>; next report <b>2027-03-11</b>. Decision: <b>Good</b>, a good result: earnings support the stock - last quarter beat the EPS estimate by 228.2%; beat in 4 of the last 4 quarters; this year&#x27;s EPS estimate raised +41.1% in 90 days; 20 analysts raised / 0 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt ow">OVERWEIGHT</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-30</td><td>0.08</td><td>0.27</td><td>+228.2%</td></tr><tr><td>2026-08-27</td><td>0.04</td><td>0.20</td><td>+409.6%</td></tr><tr><td>2026-06-04</td><td>-0.03</td><td>0.16</td><td>+668.0%</td></tr><tr><td>2026-03-12</td><td>-0.11</td><td>0.04</td><td>+136.8%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+7191.8%</b>, next year <b>+23.1%</b>; revenue growth this year <b>+31.7%</b>, next year <b>+20.9%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 9.0, null, null, null, null, null, 9.0, null, 7.0, 9.0, null, null, 9.0, 7.0, 6.0, 6.0, 6.0, 6.0, 6.0], "Salman MEGA 6 Score": [null, null, null, null, null, 5.0, null, null, null, null, null, 5.0, null, 2.0, 3.0, null, null, 3.0, 3.0, 2.0, 2.0, 2.0, 2.0, 2.0], "Salman Aggressive 4": [null, null, null, null, null, 4.0, null, null, null, null, null, 4.0, null, 1.0, 3.0, null, null, 3.0, 3.0, 2.0, 2.0, 2.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, -1.0039, null, null, null, null, null, -0.9082, null, -0.9136, -0.8787, null, null, -0.9149, -0.9189, -0.9242, -0.9242, -0.9262, -0.9189, -0.9189], "ROIC %": [null, null, null, null, null, -36.52, null, null, null, null, null, -29.7, null, -24.64, -20.57, null, null, -20.26, -17.43, -15.85, -15.85, -15.85, -15.85, -15.85], "Score TTM": [null, null, null, null, null, 56.9231, null, null, null, null, null, 60.1282, null, 51.9231, 51.9231, null, null, 53.5256, 55.1282, 55.1282, 55.1282, 55.1282, 55.1282, 55.1282], "DIFF Score": [null, null, null, null, null, 11.7308, null, null, null, null, null, 14.9359, null, -5.0, -5.0, null, null, -3.3974, 0.1282, 0.1282, 0.1282, 0.1282, 0.1282, 0.1282], "Earnings Power": [null, null, null, null, null, -11.6598, null, null, null, null, null, -11.5908, null, -13.0224, -12.9886, null, null, -12.9886, -13.2859, -13.2821, -13.2821, -13.2821, -13.2821, -13.2821], "Average Estimate": [null, null, null, null, null, -0.3104, null, null, null, null, null, 4.7857, null, 5.1393, 8.5196, null, 49.1886, 8.5196, 9.1807, 9.1598, 9.1598, 9.1598, 9.1598, 9.1598], "Revenue Growth (%) 12 months": [null, null, null, null, null, -5.2, null, null, null, null, null, -2.8, null, 16.6, 35.9, null, null, 35.9, 33.6, 33.6, 33.6, 33.6, 33.6, 33.6], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, 0.0, null, null, null, null, null, 0.0, null, 765.0, 189.6, null, null, 189.6, 50.0, 50.0, 50.0, 50.0, 50.0, 50.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, 0.0, null, null, null, null, null, 0.0, null, 0.0, 0.0, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "DIFF NET INCOME % TTM": [null, null, null, null, null, 160.193, null, null, null, null, null, 206.5208, null, 0.0, 20.8787, null, null, 20.8787, 37.1045, 37.1018, 37.1018, 37.1018, 37.1018, 37.1018], "DIFF NET Margin %": [null, null, null, null, null, 89.264, null, null, null, null, null, 98.775, null, -0.003, 6.246, null, null, 6.246, 10.005, 10.003, 10.003, 10.003, 10.003, 10.003], "Net Margin %_TTM": [null, null, null, null, null, -40.996, null, null, null, null, null, -31.485, null, -26.503, -20.254, null, null, -20.254, -16.498, -16.5, -16.5, -16.5, -16.5, -16.5], "DIFF EPS TTM": [null, null, null, null, null, 219.6581, null, null, null, null, null, 283.5897, null, 0.565, 22.7586, null, null, 22.7586, 40.9015, 40.9524, 40.9524, 40.9524, 40.9524, 40.9524], "EPS (Basic)TTM": [null, null, null, null, null, -2.34, null, null, null, null, null, -1.95, null, -1.77, -1.45, null, null, -1.45, -1.2601, -1.26, -1.26, -1.26, -1.26, -1.26], "ThirdParty+FCF": [null, null, null, null, null, 148.8491, null, null, null, null, null, 148.8491, null, 29.4118, 177.9412, null, null, 177.9412, 163.555, 163.555, 163.555, 163.555, 163.555, 163.555]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

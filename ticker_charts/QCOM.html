@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - QCOM business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>QCOM - Qualcomm Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Qualcomm Inc &middot; 13 monthly snapshots (2024-06-06 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/QCOM_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt buy">BUY</span> <span class="muted">as of 2026-12-02 @ $170.67</span></h3><p><b>About QUALCOMM Incorporated:</b> QUALCOMM Incorporated engages in the development and commercialization of foundational technologies for the wireless industry in China, the United States, South Korea, and internationally.<br>Technology / Semiconductors; market cap $182.62B; listed on NasdaqGS as QCOM.<br>Based in San Diego, CA, United States; about 57,000 employees.</p><p><b>Rating:</b> <span class="rt buy">BUY</span> at $170.67 (2026-12-02, NasdaqGS). <b>Buy below: $191.05 (current price is fine).</b></p><p><b>Shariah status:</b> QCOM: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$9.11B</b> (positive); net debt <b>$8.31B</b> (0.8x EBITDA); profit margin 31.6%; return on equity 52.8%.</p><p><b>Growth:</b> revenue <b>-8.4%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 1.34</b> (reported PEG): fair. Forward P/E 14.0, trailing P/E 13.4. The price is <b>34% below its 52-week high</b> ($259.92; low $121.99).</p><p><b>Cyclical:</b> <b>No</b> (Technology, Semiconductors).</p><p><b>Analysts:</b> Analyst consensus <span class="rt hold">HOLD</span> (2.6 on a 1-5 scale), mean target <b>$185.25</b> (+8.5% upside), 28 analysts. EPS-estimate trend (90 days): <b>-5.5%</b>.</p><p><b>Where I disagree:</b> Analysts are only <span class="rt hold">HOLD</span>, but the data says <span class="rt buy">BUY</span> on growth, cash flow and PEG.</p><p><b>Risks:</b> <b>revenue shrinking</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only QCOM is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>QCOM (QUALCOMM Incorporated)</b></td><td>$170.67</td><td>14.0</td><td>1.34</td><td>-8.4%</td><td>$9.11B</td><td>$8.31B</td><td>revenue shrinking; legal: data not available</td><td><b>BUY below $191</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt buy">BUY</span>. Buy now. No better Shariah-compliant stock found in its peer group. Buy below <b>$191.05</b>. Reasons: growth 27%, PEG 1.3, FCF positive, earnings mixed. Risks: <b>revenue shrinking</b>.</p><p><b>Earnings:</b> last report <b>2026-11-04</b>; next report <b>2027-02-03</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 0.5%; beat in 3 of the last 4 quarters; this year&#x27;s EPS estimate cut -5.5% in 90 days; 6 analysts raised / 21 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-04</td><td>2.16</td><td>2.17</td><td>+0.5%</td></tr><tr><td>2026-07-29</td><td>2.23</td><td>2.21</td><td>-0.7%</td></tr><tr><td>2026-04-29</td><td>2.56</td><td>2.65</td><td>+3.3%</td></tr><tr><td>2026-02-04</td><td>3.40</td><td>3.50</td><td>+2.9%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>-8.7%</b>, next year <b>+26.6%</b>; revenue growth this year <b>+5.0%</b>, next year <b>+15.4%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 11.0, 11.0, null, null, 9.0, 9.0, 9.0, 9.0, 9.0, 5.0, 5.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 6.0, 6.0, null, null, 5.0, 5.0, 5.0, 5.0, 5.0, 2.0, 2.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 4.0, 4.0, null, null, 3.0, 3.0, 3.0, 3.0, 3.0, 0.0, 0.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.7651, 1.5719, null, null, 2.2907, 0.9951, 1.1249, 1.1249, 1.2696, 1.8127, 1.8127], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 25.38, 25.38, null, null, 21.53, 21.53, 25.91, 25.91, 25.91, 21.39, 21.39], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 65.8333, 65.8333, null, null, 67.7564, 65.8333, 65.8333, 65.8333, 65.8333, 70.8974, 70.8974], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -8.5256, -8.5256, null, null, -6.6026, -8.5256, -8.5256, -8.5256, -8.5256, -3.5897, -3.5897], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, 80.0184, 80.0184, null, null, 78.7052, 77.8334, 77.8633, 77.8633, 77.8633, 76.1003, 76.1003], "Average Estimate": [351.8166, null, null, null, null, null, null, null, null, null, null, null, null, 581.5318, 581.5318, null, -2146826273.0, 528.982, 374.0321, 374.01, 374.01, 374.01, 504.2296, 504.2296], "Revenue Growth (%) 12 months": [-11.1, null, null, null, null, null, null, null, null, null, null, null, null, 9.2, 9.2, null, null, 5.7, 5.8, 5.8, 5.8, 5.8, 0.3, 0.3], "Free Cash Flow Growth (%) 12 months": [79.4, null, null, null, null, null, null, null, null, null, null, null, null, 10.9, 10.9, null, null, -7.2, -7.1, -7.1, -7.1, -7.1, -30.5, -30.5], "Book Value Growth (%) 12 months": [23.8, null, null, null, null, null, null, null, null, null, null, null, null, 2.2, 2.2, null, null, 4.2, 4.2, 4.2, 4.2, 4.2, 43.6, 43.6], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 44.16, 44.16, null, null, 40.1555, 40.1555, 40.1555, 40.1555, 40.1555, -0.0073, -0.0073], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 9.795, 9.795, null, null, 8.5, 8.498, 8.498, 8.498, 8.498, -0.005, -0.005], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 22.305, 22.305, null, null, 21.01, 21.01, 21.01, 21.01, 21.01, 31.6, 31.6], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 45.5819, 45.5819, null, null, 42.1535, 42.0464, 42.0183, 42.0183, 42.0183, -0.1407, -0.1407], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 9.28, 9.28, null, null, 8.73, 8.7237, 8.72, 8.72, 8.72, 12.79, 12.79], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 36.7647, 36.7647, null, null, 36.7647, 36.7647, 36.7647, 36.7647, 36.7647, 29.0921, 29.0921]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

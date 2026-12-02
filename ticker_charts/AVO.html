@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - AVO business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>AVO - Mission Produce Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Mission Produce Inc &middot; 13 monthly snapshots (2024-06-06 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/AVO_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt sell">SELL</span> <span class="muted">as of 2026-12-02 @ $10.99</span></h3><p><b>About Mission Produce, Inc.:</b> Mission Produce, Inc. engages in the sourcing, farming, packaging, marketing, and distribution of avocados, mangoes, and blueberries to food retailers, wholesalers, and foodservice customers in the United States and internationally.<br>Consumer Defensive / Food Distribution; market cap $964M; listed on NasdaqGS as AVO.<br>Based in Oxnard, CA, United States; about 3,800 employees.</p><p><b>Rating:</b> <span class="rt sell">SELL</span> at $10.99 (2026-12-02, NasdaqGS). <b>Buy below: $0.03.</b></p><p><b>Shariah status:</b> AVO: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$31M</b>: <b>burning cash</b>; net debt <b>$472M</b> (5.5x EBITDA); profit margin 0.1%; return on equity 0.5%.</p><p><b>Growth:</b> revenue <b>+25.8%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 514.41</b> (reported PEG): <b>expensive</b>. Forward P/E 13.8, trailing P/E 366.3. The price is <b>29% below its 52-week high</b> ($15.53; low $10.07).</p><p><b>Cyclical:</b> <b>No</b> (Consumer Defensive, Food Distribution).</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$16.32</b> (+48.5% upside), 5 analysts. EPS-estimate trend (90 days): <b>+1.4%</b>.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt sell">SELL</span>.</p><p><b>Risks:</b> <b>burning cash; high debt for its earnings; expensive on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only AVO is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>AVO (Mission Produce, Inc.)</b></td><td>$10.99</td><td>13.8</td><td>514.41</td><td>+25.8%</td><td>-$31M</td><td>$472M</td><td>burning cash; high debt for its earnings; legal: data not available</td><td><span class="rt sell">SELL</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>, and AVO is not recommended.</p><p><b>Summary &amp; rating:</b> <span class="rt sell">SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: growth 25%, PEG 514.4, burning cash, earnings mixed. Risks: <b>burning cash; high debt for its earnings; expensive on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-09-08</b>; next report <b>2026-12-17</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 56.5%; beat in 3 of the last 4 quarters; EPS estimates about unchanged in 90 days; 1 analysts raised / 2 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-09-08</td><td>0.12</td><td>0.18</td><td>+56.5%</td></tr><tr><td>2026-06-08</td><td>0.05</td><td>0.01</td><td>-81.2%</td></tr><tr><td>2026-03-12</td><td>0.07</td><td>0.10</td><td>+36.4%</td></tr><tr><td>2025-12-18</td><td>0.23</td><td>0.31</td><td>+34.8%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>-19.5%</b>, next year <b>+25.2%</b>; revenue growth this year <b>+4.6%</b>, next year <b>+20.3%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 6.0, null, 4.0, 2.0, null, null, null, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 4.0, null, 2.0, 0.0, null, null, null, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 2.0, null, 1.0, 0.0, null, null, null, 1.0, 2.0, 2.0, 2.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, 0.0095, null, 0.0913, -0.0525, null, null, null, -0.85, -0.8297, -0.8297, -0.8221, -0.8131, -0.8131], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, 5.13, null, 4.44, 3.57, null, null, null, 1.03, 5.14, 5.14, 5.14, 5.14, 5.14], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 63.7821, null, 66.9872, 59.9359, null, null, null, 52.5641, 52.5641, 52.5641, 52.5641, 52.5641, 52.5641], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, 1.9231, null, 5.1282, -1.9231, null, null, null, -12.5, -12.5, -12.5, -12.5, -9.2949, -9.2949], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, 1.4313, null, 1.3, 0.8312, null, null, null, -1.1884, -1.1786, -1.1786, -1.1786, -1.1786, -1.1786], "Average Estimate": [1.1327, null, null, null, null, null, null, null, null, null, null, 14.2447, null, 13.5924, 11.0955, null, 124.1738, null, 1.9608, 2.0081, 2.0081, 2.0464, 2.0464, 2.0464], "Revenue Growth (%) 12 months": [-4.3, null, null, null, null, null, null, null, null, null, null, 12.2, null, 2.2, -10.3, null, null, null, -10.4, -10.4, -10.4, -10.4, -10.4, -10.4], "Free Cash Flow Growth (%) 12 months": [-112.6, null, null, null, null, null, null, null, null, null, null, -39.4, null, -18.0, 35.1, null, null, null, -105.6, -105.6, -105.6, -105.6, -105.6, -105.6], "Book Value Growth (%) 12 months": [2.1, null, null, null, null, null, null, null, null, null, null, 7.8, null, 6.9, 4.5, null, null, null, 7.3, 7.3, 7.3, 8.2, 8.2, 8.2], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, -13.8973, -65.3509, null, null, null, -2256.25, -2256.25, -2256.25, -2256.25, -2256.25, -2256.25], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, -0.232, -0.88, null, null, null, -2.59, -2.59, -2.59, -2.59, -2.59, -2.59], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, 2.71, null, 2.478, 1.83, null, null, null, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, 1.8519, null, -12.766, -60.6061, null, null, null, -1355.7377, -1232.5, -1232.5, -1232.5, -1232.5, -1232.5], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, 0.54, null, 0.47, 0.33, null, null, null, 0.0366, 0.04, 0.04, 0.04, 0.04, 0.04], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 36.7647, null, 105.0512, 52.4297, null, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

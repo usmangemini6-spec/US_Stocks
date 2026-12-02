@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - LAW business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>LAW - CS Disco Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">CS Disco Inc &middot; 11 monthly snapshots (2025-10-28 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/LAW_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $6.69</span></h3><p><b>About CS Disco, Inc.:</b> CS Disco, Inc. provides cloud-native and artificial intelligence-powered legal products for legal hold, legal request, ediscovery, legal document review, and case management in the United States and internationally.<br>Technology / Software - Application; market cap $439M; listed on NYSE as LAW.<br>Based in Austin, TX, United States; about 577 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $6.69 (2026-12-02, NYSE). <b>Buy below: Not applicable: no positive earnings or growth forecast.</b></p><p><b>Shariah status:</b> LAW: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$7M</b>: <b>burning cash</b>; <b>net cash $92M</b>; profit margin -18.5%; return on equity -25.4%.</p><p><b>Growth:</b> revenue <b>+10.8%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>No PEG</b> (no positive earnings or growth forecast); forward P/E -250.8. The price is <b>27% below its 52-week high</b> ($9.11; low $2.45).</p><p><b>Cyclical:</b> <b>No</b> (Technology, Software - Application).</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$8.00</b> (+19.6% upside), 3 analysts. EPS-estimate trend (90 days): <b>+5.0%</b>.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt hold">HOLD</span>.</p><p><b>Risks:</b> <b>burning cash; loss-making</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only LAW is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>LAW (CS Disco, Inc.)</b></td><td>$6.69</td><td>neg.</td><td>n/a</td><td>+10.8%</td><td>-$7M</td><td>-$92M</td><td>burning cash; loss-making; legal: data not available</td><td><span class="rt hold">HOLD</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold. No better Shariah-compliant stock found in its peer group. Reasons: growth 79%, burning cash, earnings good. Risks: <b>burning cash; loss-making</b>.</p><p><b>Earnings:</b> last report <b>2026-08-05</b>; next report <b>2027-02-24</b>. Decision: <b>Good</b>, a good result: earnings support the stock - last quarter beat the EPS estimate by 5.3%; beat in 4 of the last 4 quarters; this year&#x27;s EPS estimate raised +5.0% in 90 days; 0 analysts raised / 3 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt ow">OVERWEIGHT</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-08-05</td><td>-0.06</td><td>-0.06</td><td>+5.3%</td></tr><tr><td>2026-05-06</td><td>-0.09</td><td>-0.07</td><td>+19.2%</td></tr><tr><td>2026-02-25</td><td>-0.05</td><td>-0.04</td><td>+20.0%</td></tr><tr><td>2025-11-05</td><td>-0.07</td><td>-0.01</td><td>+85.7%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+25.5%</b>, next year <b>+79.0%</b>; revenue growth this year <b>+12.9%</b>, next year <b>+11.0%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 4.0, null, null, 9.0, null, null, 9.0, null, 9.0, 9.0, 9.0, 9.0, 9.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 2.0, null, null, 4.0, null, null, 3.0, null, 3.0, 3.0, 3.0, 4.0, 4.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 2.0, null, null, 3.0, null, null, 2.0, null, 2.0, 2.0, 2.0, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, -2.9554, null, null, -2.3986, null, null, -2.0238, null, -1.9702, -1.9702, -1.8072, -1.6409, -1.6409], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, -135.11, null, null, -140.99, null, null, -138.77, null, -88.61, -88.61, -88.61, -66.12, -66.12], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 42.8205, null, null, 44.2308, null, null, 43.9103, null, 53.0769, 53.0769, 49.8718, 53.3974, 53.3974], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, 5.1282, null, null, -11.4103, null, null, -11.7308, null, 3.8462, 3.8462, 0.641, 4.1667, 4.1667], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, -1.917, null, null, -2.1881, null, null, -2.218, null, -2.0307, -2.0307, -2.0307, -2.1989, -2.1989], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, -5.8271, null, null, -4.7552, null, 34.5354, -4.3716, null, -4.2299, -4.2299, -4.2299, -3.9544, -3.9544], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, 5.2, null, null, 6.7, null, null, 7.8, null, 7.8, 7.8, 7.8, 7.0, 7.0], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, null, 0.0, null, null, 0.0, null, 0.0, 0.0, 0.0, 0.0, 0.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, -25.1, null, null, -17.3, null, null, -17.1, null, -17.1, -17.1, -17.1, -12.6, -12.6], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, -8.672, null, null, 4.167, null, null, 9.7149, null, 9.723, 9.723, 9.723, 39.4907, 39.4907], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, -1.489, null, null, 2.008, null, null, 4.09, null, 4.09, 4.09, 4.09, 9.75, 9.75], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, -39.999, null, null, -26.282, null, null, -24.2, null, -24.2, -24.2, -24.2, -18.54, -18.54], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, -7.9208, null, null, 5.8824, null, null, 14.2857, null, 12.3437, 12.3437, 12.3437, 43.8, 43.8], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, -1.01, null, null, -0.68, null, null, -0.63, null, -0.64, -0.64, -0.64, -0.5, -0.5], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 7.3529, null, null, 51.4706, null, null, 141.8159, null, 141.8159, 141.8159, 141.8159, 88.0435, 88.0435]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - LB business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>LB - LandBridge Co LLC</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">LandBridge Co LLC &middot; 11 monthly snapshots (2025-10-28 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/LB_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ow">OVERWEIGHT</span> <span class="muted">as of 2026-12-02 @ $79.06</span></h3><p><b>About LandBridge Corporation:</b> LandBridge Corporation, together with its subsidiaries, owns and manages land and resources to support and enhance oil and natural gas development in the United States. It owns surface acres in and around the Delaware Basin in Texas and New Mexico.<br>Energy / Oil &amp; Gas E&amp;P; market cap $6.09B; listed on NYSE as LB.<br>Based in Houston, TX, United States.</p><p><b>Rating:</b> <span class="rt ow">OVERWEIGHT</span> at $79.06 (2026-12-02, NYSE). <b>Buy below: $247.06 (current price is fine).</b></p><p><b>Shariah status:</b> LB: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Average.</b> free cash flow <b>$125M</b> (positive); net debt <b>$739M</b> (4.3x EBITDA); profit margin 17.1%; return on equity 12.9%.</p><p><b>Growth:</b> revenue <b>+39.5%</b> year on year (latest quarter); earnings <b>+66.8%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.48</b> (reported PEG): <b>cheap</b>. Forward P/E 26.8, trailing P/E 59.0. The price is <b>14% below its 52-week high</b> ($91.69; low $43.75).</p><p><b>Cyclical:</b> <b>Yes</b> (Energy). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Earnings up over 50% year on year: <b>possibly near a cycle peak</b>.</p><p><b>Analysts:</b> Analyst consensus <span class="rt buy">BUY</span> (2.1 on a 1-5 scale), mean target <b>$89.14</b> (+12.8% upside), 7 analysts. EPS-estimate trend (90 days): <b>-2.0%</b>.</p><p><b>Where I disagree:</b> Analysts are only <span class="rt buy">BUY</span>, but the data says <span class="rt ow">OVERWEIGHT</span> on growth, cash flow and PEG.</p><p><b>Risks:</b> <b>high debt for its earnings; possible cycle peak</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only LB is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>LB (LandBridge Corporation)</b></td><td>$79.06</td><td>26.8</td><td>0.48</td><td>+39.5%</td><td>$125M</td><td>$739M</td><td>high debt for its earnings; possible cycle peak; legal: data not available</td><td><b>BUY below $247</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt ow">OVERWEIGHT</span>. Buy now. No better Shariah-compliant stock found in its peer group. Buy below <b>$247.06</b>. Reasons: growth 33%, PEG 0.5, FCF positive, earnings mixed. Risks: <b>high debt for its earnings; possible cycle peak</b>.</p><p><b>Earnings:</b> last report <b>2026-11-05</b>; next report <b>2027-02-24</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 4.8%; beat in 3 of the last 4 quarters; this year&#x27;s EPS estimate cut -2.0% in 90 days; 1 analysts raised / 0 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-05</td><td>0.42</td><td>0.44</td><td>+4.8%</td></tr><tr><td>2026-08-06</td><td>0.37</td><td>0.40</td><td>+8.1%</td></tr><tr><td>2026-05-07</td><td>0.31</td><td>0.23</td><td>-25.8%</td></tr><tr><td>2026-02-26</td><td>0.32</td><td>0.54</td><td>+67.5%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+54.3%</b>, next year <b>+33.1%</b>; revenue growth this year <b>+32.2%</b>, next year <b>+22.9%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 8.0, 6.0, null, null, null, 8.0, 9.0, 9.0, 9.0, 9.0, 9.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 4.0, 3.0, null, null, null, 3.0, 4.0, 4.0, 4.0, 4.0, 4.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 3.0, 3.0, null, null, null, 3.0, 4.0, 4.0, 4.0, 4.0, 4.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0772, -0.0379, null, null, null, -0.9713, -0.9734, -0.9734, -0.9712, -1.3897, -1.3897], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 9.57, 9.57, null, null, null, 10.16, 11.89, 11.89, 11.89, 12.16, 12.16], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 64.7436, 61.5385, null, null, null, 40.5128, 46.6026, 46.6026, 46.6026, 39.8718, 39.8718], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -3.8462, -7.0513, null, null, null, -8.3333, -2.2436, -2.2436, -2.2436, -8.6538, -8.6538], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, -0.1861, -0.1861, null, null, null, -73.3107, -73.3059, -73.3059, -73.3059, -91.259, -91.259], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, 72.5571, 61.5257, null, -8.8154, null, 2.303, 2.327, 2.327, 2.4035, -30.0051, -30.0051], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -4.1, -33.2, null, null, null, 42.2, 42.2, 42.2, 42.2, 101.1, 101.1], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 21.5, -18.5, null, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -34.6, -34.6, null, null, null, 8.2, 8.2, 8.2, 18.9, 269.8, 269.8], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 6.9549, 6.9549, null, null, null, 18.9345, 18.9454, 18.9454, 18.9454, 28.3008, 28.3008], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.577, 0.577, null, null, null, 1.352, 1.357, 1.357, 1.357, 1.987, 1.987], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 15.707, 15.707, null, null, null, 16.485, 16.49, 16.49, 16.49, 17.12, 17.12], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.6403, 2.3987, null, null, null, 12.2665, 12.2963, 12.2963, 12.2963, 19.4558, 19.4558], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.212, 1.209, null, null, null, 1.3492, 1.35, 1.35, 1.35, 1.47, 1.47], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 148.8491, 148.8491, null, null, null, 185.2941, 200.0, 200.0, 200.0, 58.8235, 58.8235]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

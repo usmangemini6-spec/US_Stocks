@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - WTS business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>WTS - Watts Water Technologies Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Watts Water Technologies Inc &middot; 13 monthly snapshots (2024-09-20 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/WTS_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ow">OVERWEIGHT</span> <span class="muted">as of 2026-12-02 @ $363.98</span></h3><p><b>About Watts Water Technologies, Inc.:</b> Watts Water Technologies, Inc., together with its subsidiaries, supplies products and solutions that manage and conserve the flow of fluids and energy into, through, and out of buildings in the commercial, industrial, and residential markets.<br>Industrials / Specialty Industrial Machinery; market cap $12.15B; listed on NYSE as WTS.<br>Based in North Andover, MA, United States; about 5,700 employees.</p><p><b>Rating:</b> <span class="rt ow">OVERWEIGHT</span> at $363.98 (2026-12-02, NYSE). <b>Buy below: $487.47 (current price is fine).</b></p><p><b>Shariah status:</b> WTS: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$256M</b> (positive); <b>net cash $249M</b>; profit margin 16.0%; return on equity 20.9%.</p><p><b>Growth:</b> revenue <b>+19.0%</b> year on year (latest quarter); earnings <b>+77.1%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 1.12</b> (reported PEG): fair. Forward P/E 25.2, trailing P/E 27.3. The price is <b>8% below its 52-week high</b> ($394.54; low $266.50).</p><p><b>Cyclical:</b> <b>Yes</b> (Industrials). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Earnings up over 50% year on year: <b>possibly near a cycle peak</b>.</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$393.00</b> (+8.0% upside), 7 analysts. EPS-estimate trend (90 days): <b>+2.7%</b>.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt ow">OVERWEIGHT</span>.</p><p><b>Risks:</b> <b>possible cycle peak</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only WTS is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>WTS (Watts Water Technologies, Inc.)</b></td><td>$363.98</td><td>25.2</td><td>1.12</td><td>+19.0%</td><td>$256M</td><td>-$249M</td><td>possible cycle peak; legal: data not available</td><td><b>BUY below $487</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt ow">OVERWEIGHT</span>. Buy now. No better Shariah-compliant stock found in its peer group. Buy below <b>$487.47</b>. Reasons: growth 9%, PEG 1.1, FCF positive, earnings good. Risks: <b>possible cycle peak</b>.</p><p><b>Earnings:</b> last report <b>2026-11-04</b>; next report <b>2027-02-10</b>. Decision: <b>Good</b>, a good result: earnings support the stock - last quarter beat the EPS estimate by 8.1%; beat in 4 of the last 4 quarters; this year&#x27;s EPS estimate raised +2.7% in 90 days; 7 analysts raised / 0 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt buy">BUY</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-04</td><td>3.14</td><td>3.40</td><td>+8.1%</td></tr><tr><td>2026-08-05</td><td>3.34</td><td>3.66</td><td>+9.7%</td></tr><tr><td>2026-05-06</td><td>2.69</td><td>3.04</td><td>+13.0%</td></tr><tr><td>2026-02-11</td><td>2.34</td><td>2.62</td><td>+12.0%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+24.9%</b>, next year <b>+9.1%</b>; revenue growth this year <b>+18.0%</b>, next year <b>+5.7%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 7.0, null, 12.0, 12.0, null, null, 13.0, 13.0, 14.0, 14.0, 14.0, 14.0, 14.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 2.0, null, 5.0, 5.0, null, null, 5.0, 5.0, 6.0, 6.0, 6.0, 6.0, 6.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 1.0, null, 3.0, 3.0, null, null, 3.0, 3.0, 4.0, 4.0, 4.0, 4.0, 4.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, 0.2558, null, 0.331, 0.1652, null, null, 0.1591, 0.1943, 0.2326, 0.2326, 0.231, 0.3675, 0.3675], "ROIC %": [null, null, 17.82, null, null, null, null, null, null, null, null, 18.96, null, 18.91, 18.91, null, null, 19.1, 19.1, 25.34, 25.34, 25.34, 28.24, 28.24], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 85.2564, null, 85.2564, 85.2564, null, null, 83.3333, 83.3333, 83.3333, 83.3333, 83.3333, 75.1282, 75.1282], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, 0.3205, null, 0.3205, 0.3205, null, null, -1.6026, 1.6026, 1.6026, 1.6026, 1.6026, -9.8077, -9.8077], "Earnings Power": [null, null, 90.5768, null, null, null, null, null, null, null, null, 127.9414, null, 129.0685, 129.0685, null, null, 132.9795, 129.3045, 129.3646, 129.3646, 129.3646, 133.6745, 133.6745], "Average Estimate": [null, null, 394.5289, null, null, null, null, null, null, null, null, 410.6822, null, 399.2931, 400.697, null, -4.145, 435.3277, 427.9333, 427.8963, 427.8963, 427.8963, 488.1024, 488.1024], "Revenue Growth (%) 12 months": [null, null, 11.4, null, null, null, null, null, null, null, null, 8.3, null, 14.2, 14.2, null, null, 17.1, 17.1, 17.1, 17.1, 17.1, 18.7, 18.7], "Free Cash Flow Growth (%) 12 months": [null, null, 21.1, null, null, null, null, null, null, null, null, 9.4, null, -5.5, -5.5, null, null, 10.3, 11.1, 11.1, 11.1, 11.1, 7.8, 7.8], "Book Value Growth (%) 12 months": [null, null, 14.4, null, null, null, null, null, null, null, null, 18.6, null, 18.3, 18.2, null, null, 15.6, 15.6, 15.6, 15.6, 15.6, 18.5, 18.5], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, 6.9869, 6.9869, null, null, 11.2038, 11.2038, 11.2038, 11.2038, 11.2038, 23.7584, 23.7584], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, -0.004, null, 0.345, 0.345, null, null, 0.355, 0.359, 0.364, 0.364, 0.364, 2.024, 2.024], "Net Margin %_TTM": [null, null, 12.437, null, null, null, null, null, null, null, null, 13.976, null, 14.325, 14.325, null, null, 14.335, 14.335, 14.34, 14.34, 14.34, 16.0, 16.0], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, 6.9533, 6.9533, null, null, 11.179, 11.2612, 11.2304, 11.2304, 11.2304, 23.7978, 23.7978], "EPS (Basic)TTM": [null, null, 8.25, null, null, null, null, null, null, null, null, 10.17, null, 10.93, 10.93, null, null, 11.45, 11.4641, 11.46, 11.46, 11.46, 13.35, 13.35], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 22.0588, null, 36.7647, 36.7647, null, null, 73.2097, 73.2097, 73.2097, 73.2097, 73.2097, 132.8645, 132.8645]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

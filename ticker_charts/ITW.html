@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - ITW business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>ITW - Illinois Tool Works Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Illinois Tool Works Inc &middot; 16 monthly snapshots (2024-08-19 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/ITW_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $285.71</span></h3><p><b>About Illinois Tool Works Inc.:</b> Illinois Tool Works Inc. provides industrial products and equipment in North America, Europe, the Middle East, Africa, the Asia Pacific, and South America.<br>Industrials / Specialty Industrial Machinery; market cap $81.20B; listed on NYSE as ITW.<br>Based in Glenview, IL, United States; about 43,000 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $285.71 (2026-12-02, NYSE). <b>Buy below: $91.77.</b></p><p><b>Shariah status:</b> ITW: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$2.31B</b> (positive); net debt <b>$8.56B</b> (1.8x EBITDA); profit margin 19.4%; return on equity 101.7%.</p><p><b>Growth:</b> revenue <b>+4.4%</b> year on year (latest quarter); earnings <b>+6.8%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 4.67</b> (reported PEG): <b>expensive</b>. Forward P/E 23.1, trailing P/E 25.4. The price is <b>6% below its 52-week high</b> ($303.16; low $242.05).</p><p><b>Cyclical:</b> <b>Yes</b> (Industrials). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Position in the cycle: middle (no extreme earnings move).</p><p><b>Analysts:</b> Analyst consensus <span class="rt hold">HOLD</span> (3.3 on a 1-5 scale), mean target <b>$294.48</b> (+3.1% upside), 14 analysts. EPS-estimate trend (90 days): <b>+0.3%</b>.</p><p><b>Where I disagree:</b> No major disagreement: analysts say <span class="rt hold">HOLD</span>, the data says <span class="rt hold">HOLD</span>.</p><p><b>Risks:</b> <b>expensive on PEG; price above fair value on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only ITW is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>ITW (Illinois Tool Works Inc.)</b></td><td>$285.71</td><td>23.1</td><td>4.67</td><td>+4.4%</td><td>$2.31B</td><td>$8.56B</td><td>expensive on PEG; price above fair value on PEG; legal: data not available</td><td><b>BUY below $92</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $92. No better Shariah-compliant stock found in its peer group. Buy below <b>$91.77</b>. Reasons: growth 8%, PEG 4.7, FCF positive, earnings good. Risks: <b>expensive on PEG; price above fair value on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-10-27</b>; next report <b>2027-02-02</b>. Decision: <b>Good</b>, a good result: earnings support the stock - last quarter beat the EPS estimate by 0.9%; beat in 4 of the last 4 quarters; EPS estimates about unchanged in 90 days; 5 analysts raised / 1 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt buy">BUY</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-10-27</td><td>2.97</td><td>3.00</td><td>+0.9%</td></tr><tr><td>2026-07-28</td><td>2.80</td><td>2.84</td><td>+1.5%</td></tr><tr><td>2026-04-30</td><td>2.56</td><td>2.66</td><td>+3.8%</td></tr><tr><td>2026-02-03</td><td>2.69</td><td>2.72</td><td>+1.1%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+9.5%</b>, next year <b>+7.5%</b>; revenue growth this year <b>+4.9%</b>, next year <b>+3.7%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 6.0, null, null, null, null, null, 6.0, null, 10.0, 10.0, null, null, 11.0, 11.0, 11.0, 11.0, 14.0, 14.0, 14.0], "Salman MEGA 6 Score": [null, null, null, null, null, 3.0, null, null, null, null, null, 2.0, null, 4.0, 4.0, null, null, 5.0, 5.0, 5.0, 5.0, 6.0, 6.0, 6.0], "Salman Aggressive 4": [null, null, null, null, null, 2.0, null, null, null, null, null, 1.0, null, 2.0, 2.0, null, null, 3.0, 3.0, 3.0, 3.0, 4.0, 4.0, 4.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, 1.32, null, null, null, null, null, 1.1633, null, 1.5515, 1.429, null, null, 1.2847, 1.3444, 1.4252, 1.4252, 1.4979, 1.4487, 1.4487], "ROIC %": [null, 26.96, null, null, null, 26.9, null, null, null, null, null, 26.18, null, 26.53, 26.53, null, null, 26.46, 26.46, 32.92, 32.92, 33.27, 33.27, 33.27], "Score TTM": [null, null, null, null, null, 65.9615, null, null, null, null, null, 72.3718, null, 75.5769, 75.5769, null, null, 77.5, 77.5, 77.5, 77.5, 77.1795, 77.1795, 77.1795], "DIFF Score": [null, null, null, null, null, -3.9744, null, null, null, null, null, 6.4103, null, 9.6154, 9.6154, null, null, 11.5385, 11.5385, 11.5385, 11.5385, 11.2179, 11.2179, 11.2179], "Earnings Power": [null, 76.4373, null, null, null, 82.2892, null, null, null, null, null, 85.4217, null, 86.3439, 86.3439, null, null, 85.7805, 83.9523, 84.01, 84.01, 86.1767, 86.1767, 86.1767], "Average Estimate": [null, 176.6798, null, null, null, 575.4379, null, null, null, null, null, 626.8027, null, 641.4782, 641.4782, null, -25.4405, 644.9358, 641.9685, 641.9654, 641.9654, 695.7816, 695.7816, 695.7816], "Revenue Growth (%) 12 months": [null, 1.7, null, null, null, 0.5, null, null, null, null, null, 2.8, null, 4.8, 4.8, null, null, 6.3, 6.3, 6.3, 6.3, 6.9, 6.9, 6.9], "Free Cash Flow Growth (%) 12 months": [null, 11.5, null, null, null, -1.9, null, null, null, null, null, -3.0, null, -1.9, -1.9, null, null, 9.3, 9.3, 9.3, 9.3, 2.9, 2.9, 2.9], "Book Value Growth (%) 12 months": [null, -2.5, null, null, null, 10.4, null, null, null, null, null, -0.9, null, 1.5, 1.6, null, null, -7.7, -7.7, -7.7, -7.7, -0.1, -0.1, -0.1], "DIFF NET INCOME % TTM": [null, null, null, null, null, -3.6553, null, null, null, null, null, 0.0, null, 2.1698, 2.1698, null, null, 4.0075, 4.0075, 4.0075, 4.0075, 5.0186, 5.0186, 5.0186], "DIFF NET Margin %": [null, null, null, null, null, -0.629, null, null, null, null, null, 0.0, null, 0.211, 0.211, null, null, 0.284, 0.284, 0.28, 0.28, 0.28, 0.28, 0.28], "Net Margin %_TTM": [null, 19.152, null, null, null, 21.311, null, null, null, null, null, 19.11, null, 19.321, 19.321, null, null, 19.394, 19.394, 19.39, 19.39, 19.39, 19.39, 19.39], "DIFF EPS TTM": [null, null, null, null, null, -2.7098, null, null, null, null, null, 0.0, null, 2.5023, 2.5023, null, null, 4.8825, 4.9143, 4.9005, 4.9005, 6.4235, 6.4235, 6.4235], "EPS (Basic)TTM": [null, 10.23, null, null, null, 11.44, null, null, null, null, null, 10.52, null, 10.79, 10.79, null, null, 11.06, 11.0616, 11.06, 11.06, 11.24, 11.24, 11.24], "ThirdParty+FCF": [null, null, null, null, null, 7.3529, null, null, null, null, null, 43.798, null, 134.4629, 134.4629, null, null, 156.202, 156.202, 156.202, 156.202, 134.4629, 134.4629, 134.4629]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

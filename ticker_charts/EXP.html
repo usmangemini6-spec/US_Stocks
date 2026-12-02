@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - EXP business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>EXP - Eagle Materials Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Eagle Materials Inc &middot; 14 monthly snapshots (2024-08-19 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/EXP_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ssell">STRONG SELL</span> <span class="muted">as of 2026-12-02 @ $184.67</span></h3><p><b>About Eagle Materials Inc.:</b> Eagle Materials Inc., through its subsidiaries, manufactures and sells heavy construction products and light building materials in the United States. The company operates in four segments: Cement, Concrete and Aggregates, Gypsum Wallboard, and Recycled Paperboard.<br>Basic Materials / Building Materials; market cap $5.61B; listed on NYSE as EXP.<br>Based in Dallas, TX, United States; about 2,800 employees.</p><p><b>Rating:</b> <span class="rt ssell">STRONG SELL</span> at $184.67 (2026-12-02, NYSE). <b>Buy below: $145.79.</b></p><p><b>Shariah status:</b> EXP: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$1M</b>: <b>burning cash</b>; net debt <b>$1.55B</b> (2.3x EBITDA); profit margin 16.1%; return on equity 24.5%.</p><p><b>Growth:</b> revenue <b>+2.2%</b> year on year (latest quarter); earnings <b>-14.2%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 1.90</b> (reported PEG): full. Forward P/E 15.9, trailing P/E 15.3. The price is <b>25% below its 52-week high</b> ($245.53; low $160.02).</p><p><b>Cyclical:</b> <b>Yes</b> (Basic Materials). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Position in the cycle: middle (no extreme earnings move).</p><p><b>Analysts:</b> Analyst consensus <span class="rt hold">HOLD</span> (3.0 on a 1-5 scale), mean target <b>$194.10</b> (+5.1% upside), 10 analysts. EPS-estimate trend (90 days): <b>-11.7%</b>.</p><p><b>Where I disagree:</b> No major disagreement: analysts say <span class="rt hold">HOLD</span>, the data says <span class="rt ssell">STRONG SELL</span>.</p><p><b>Risks:</b> <b>burning cash; earnings shrinking; weak earnings trend</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only EXP is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>EXP (Eagle Materials Inc.)</b></td><td>$184.67</td><td>15.9</td><td>1.90</td><td>+2.2%</td><td>-$1M</td><td>$1.55B</td><td>burning cash; earnings shrinking; legal: data not available</td><td><span class="rt ssell">STRONG SELL</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>, and EXP is not recommended.</p><p><b>Summary &amp; rating:</b> <span class="rt ssell">STRONG SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: growth 4%, PEG 1.9, burning cash, earnings bad. Risks: <b>burning cash; earnings shrinking; weak earnings trend</b>.</p><p><b>Earnings:</b> last report <b>2026-11-04</b>; next report <b>2027-01-28</b>. Decision: <b>Bad</b>, a bad result: earnings weaken the case - last quarter missed the EPS estimate by 5.1%; beat in 1 of the last 4 quarters; this year&#x27;s EPS estimate cut -11.7% in 90 days; 0 analysts raised / 6 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt sell">SELL</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-04</td><td>3.82</td><td>3.63</td><td>-5.1%</td></tr><tr><td>2026-07-29</td><td>3.38</td><td>3.29</td><td>-2.8%</td></tr><tr><td>2026-05-19</td><td>1.57</td><td>1.91</td><td>+21.7%</td></tr><tr><td>2026-01-29</td><td>3.36</td><td>3.22</td><td>-4.1%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>-14.9%</b>, next year <b>+4.4%</b>; revenue growth this year <b>+1.1%</b>, next year <b>+2.3%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 6.0, null, 6.0, 4.0, null, null, 3.0, 3.0, 4.0, 4.0, 4.0, 5.0, 5.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 3.0, null, 3.0, 1.0, null, null, 2.0, 2.0, 3.0, 3.0, 3.0, 4.0, 4.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 2.0, null, 2.0, 0.0, null, null, 1.0, 1.0, 2.0, 2.0, 2.0, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, 1.6813, null, 1.9895, 1.4128, null, null, 1.5659, 2.0602, 2.1654, 2.1654, 1.8837, 1.7813, 1.7813], "ROIC %": [null, 18.33, null, null, null, null, null, null, null, null, null, 14.63, null, 14.63, 13.98, null, null, 13.04, 13.04, 16.27, 16.27, 16.27, 14.98, 14.98], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 54.5513, null, 54.5513, 45.2564, null, null, 45.2564, 45.2564, 45.2564, 45.2564, 45.2564, 45.2564, 45.2564], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, -12.8846, null, -12.8846, -1.6026, null, null, -1.6026, -1.6026, -1.6026, -1.6026, -1.6026, -1.6026, -1.6026], "Earnings Power": [null, 64.4903, null, null, null, null, null, null, null, null, null, 48.5617, null, 48.5617, 25.6297, null, null, 21.9879, 23.2113, 23.2689, 23.2689, 23.2689, 23.6633, 23.6633], "Average Estimate": [null, 300.5568, null, null, null, null, null, null, null, null, null, 595.9825, null, 595.9825, 541.8705, null, 67.614, 531.2124, 529.5401, 529.5678, 529.5678, 529.5678, 525.6032, 525.6032], "Revenue Growth (%) 12 months": [null, 8.6, null, null, null, null, null, null, null, null, null, 5.7, null, 5.7, 6.7, null, null, 6.7, 6.7, 6.7, 6.7, 6.7, 7.2, 7.2], "Free Cash Flow Growth (%) 12 months": [null, 8.3, null, null, null, null, null, null, null, null, null, -34.7, null, -34.7, -41.6, null, null, -43.5, -43.5, -43.5, -43.5, -43.5, -32.6, -32.6], "Book Value Growth (%) 12 months": [null, 14.5, null, null, null, null, null, null, null, null, null, 5.6, null, 5.6, 6.9, null, null, 5.4, 5.4, 5.4, 5.4, 5.4, 5.3, 5.3], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, -7.7391, null, -7.7391, 0.0, null, null, -5.2748, -5.2748, -5.2759, -5.2759, -5.2759, -12.4997, -12.4997], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, -1.797, null, -1.797, -0.003, null, null, -1.044, -1.041, -1.037, -1.037, -1.037, -2.247, -2.247], "Net Margin %_TTM": [null, 21.647, null, null, null, null, null, null, null, null, null, 18.703, null, 18.703, 18.357, null, null, 17.316, 17.316, 17.32, 17.32, 17.32, 16.11, 16.11], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, -4.5968, null, -4.5968, -0.4552, null, null, -4.252, -4.1526, -4.1542, -4.1542, -4.1542, -9.405, -9.405], "EPS (Basic)TTM": [null, 14.27, null, null, null, null, null, null, null, null, null, 13.27, null, 13.27, 13.18, null, null, 12.7, 12.7101, 12.71, 12.71, 12.71, 12.1, 12.1], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 50.8312, null, 50.8312, 43.798, null, null, 7.3529, 7.3529, 7.3529, 7.3529, 7.3529, 7.3529, 7.3529]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

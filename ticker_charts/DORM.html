@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - DORM business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>DORM - Dorman Products Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Dorman Products Inc &middot; 17 monthly snapshots (2024-06-06 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/DORM_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $135.13</span></h3><p><b>About Dorman Products, Inc.:</b> Dorman Products, Inc. supplies replacement and upgrade parts for the motor vehicle aftermarket industry in the United States and internationally. It operates through segments Light Duty, Heavy Duty, and Specialty Vehicle segments.<br>Consumer Cyclical / Auto Parts; market cap $3.99B; listed on NasdaqGS as DORM.<br>Based in Colmar, PA, United States; about 3,871 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $135.13 (2026-12-02, NasdaqGS). <b>Buy below: $100.84.</b></p><p><b>Shariah status:</b> DORM: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Average.</b> free cash flow <b>$207M</b> (positive); net debt <b>$356M</b> (0.9x EBITDA); profit margin 9.3%; return on equity 13.3%.</p><p><b>Growth:</b> revenue <b>+3.3%</b> year on year (latest quarter); earnings <b>-20.2%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 2.01</b> (reported PEG): full. Forward P/E 15.0, trailing P/E 20.2. The price is <b>13% below its 52-week high</b> ($155.37; low $98.45).</p><p><b>Cyclical:</b> <b>Yes</b> (Consumer Cyclical). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Earnings falling sharply: possibly an early/low part of the cycle.</p><p><b>Analysts:</b> Analyst consensus <b>strong buy</b> (1.3 on a 1-5 scale), mean target <b>$158.78</b> (+17.5% upside), 9 analysts. EPS-estimate trend (90 days): <b>-0.5%</b>.</p><p><b>Where I disagree:</b> Analysts lean <b>strong buy</b>, but the data says <span class="rt hold">HOLD</span>: earnings shrinking.</p><p><b>Risks:</b> <b>earnings shrinking</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only DORM is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>DORM (Dorman Products, Inc.)</b></td><td>$135.13</td><td>15.0</td><td>2.01</td><td>+3.3%</td><td>$207M</td><td>$356M</td><td>earnings shrinking; legal: data not available</td><td><b>BUY below $101</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $101. No better Shariah-compliant stock found in its peer group. Buy below <b>$100.84</b>. Reasons: growth 5%, PEG 2.0, FCF positive, earnings mixed. Risks: <b>earnings shrinking</b>.</p><p><b>Earnings:</b> last report <b>2026-10-26</b>; next report <b>2027-02-24</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 4.3%; beat in 4 of the last 4 quarters; EPS estimates about unchanged in 90 days; 2 analysts raised / 4 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-10-26</td><td>2.00</td><td>2.08</td><td>+4.3%</td></tr><tr><td>2026-08-03</td><td>1.89</td><td>3.08</td><td>+62.9%</td></tr><tr><td>2026-05-04</td><td>1.56</td><td>1.57</td><td>+0.9%</td></tr><tr><td>2026-02-25</td><td>2.12</td><td>2.17</td><td>+2.4%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>-2.8%</b>, next year <b>+4.8%</b>; revenue growth this year <b>+2.7%</b>, next year <b>+4.7%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 10.0, null, null, null, null, null, 11.0, null, 5.0, 5.0, null, null, 9.0, -2146826281.0, -2146826281.0, -2146826281.0, 9.0, 9.0, 9.0], "Salman MEGA 6 Score": [null, null, null, null, null, 5.0, null, null, null, null, null, 5.0, null, 2.0, 2.0, null, null, 4.0, -2146826281.0, -2146826281.0, -2146826281.0, 3.0, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, 4.0, null, null, null, null, null, 4.0, null, 1.0, 1.0, null, null, 3.0, 3.0, 4.0, 4.0, 2.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, 0.5941, null, null, null, null, null, 1.1986, null, 0.3357, 0.2373, null, null, 0.7539, -2146826281.0, -2146826281.0, -2146826281.0, 0.7453, 0.7256, 0.7256], "ROIC %": [null, 11.09, null, null, null, 13.09, null, null, null, null, null, 13.82, null, 12.48, 12.48, null, null, 13.67, 13.67, 18.47, 18.47, 17.27, 17.27, 17.27], "Score TTM": [null, null, null, null, null, 67.6282, null, null, null, null, null, 67.6282, null, 58.3333, 58.3333, null, null, 67.6282, 58.3333, 60.2564, 60.2564, 82.0513, 82.0513, 82.0513], "DIFF Score": [null, null, null, null, null, -3.9744, null, null, null, null, null, -3.9744, null, -7.0513, -7.0513, null, null, 2.2436, -7.0513, -5.1282, -5.1282, 16.6667, 16.6667, 16.6667], "Earnings Power": [null, 46.279, null, null, null, 62.1894, null, null, null, null, null, 62.8942, null, 74.8648, 74.8648, null, null, 79.9415, -2146826281.0, -2146826281.0, -2146826281.0, 82.2857, 82.2857, 82.2857], "Average Estimate": [88.7139, 92.6045, null, null, null, 228.0664, null, null, null, null, null, 243.4476, null, 155.3736, 155.3736, null, 35.0214, 231.8149, -2146826281.0, -2146826281.0, -2146826281.0, 237.373, 237.373, 237.373], "Revenue Growth (%) 12 months": [7.6, 5.5, null, null, null, 8.8, null, null, null, null, null, 9.3, null, 5.7, 5.7, null, null, 4.2, 5.7, 5.7, 5.7, 3.9, 3.9, 3.9], "Free Cash Flow Growth (%) 12 months": [5300.0, 262.3, null, null, null, -24.4, null, null, null, null, null, -39.7, null, -62.6, -62.6, null, null, 56.7, -62.6, -62.6, -62.6, 161.2, 161.2, 161.2], "Book Value Growth (%) 12 months": [13.6, 13.2, null, null, null, 17.4, null, null, null, null, null, 19.9, null, 11.5, 11.5, null, null, 11.4, 11.5, 11.5, 11.5, 9.1, 9.1, 9.1], "DIFF NET INCOME % TTM": [null, null, null, null, null, 15.92, null, null, null, null, null, 23.1211, null, -7.3349, -7.3349, null, null, 6.8891, 6.8891, 6.8883, 6.8883, -1.0561, -1.0561, -1.0561], "DIFF NET Margin %": [null, null, null, null, null, 1.372, null, null, null, null, null, 2.164, null, -0.747, -0.747, null, null, 0.586, 0.591, 0.595, 0.595, -0.285, -0.285, -0.285], "Net Margin %_TTM": [null, 8.753, null, null, null, 10.832, null, null, null, null, null, 11.624, null, 8.843, 8.843, null, null, 10.176, 10.176, 10.18, 10.18, 9.3, 9.3, 9.3], "DIFF EPS TTM": [null, null, null, null, null, 16.5427, null, null, null, null, null, 23.667, null, -7.2115, -7.2115, null, null, 8.2179, 7.9331, 7.9063, 7.9063, 1.0947, 1.0947, 1.0947], "EPS (Basic)TTM": [null, 5.477, null, null, null, 7.393, null, null, null, null, null, 8.083, null, 6.24, 6.24, null, null, 7.289, 7.262, 7.26, 7.26, 6.76, 6.76, 6.76], "ThirdParty+FCF": [null, null, null, null, null, 94.9488, null, null, null, null, null, 73.2097, null, 29.2199, 29.2199, null, null, 177.9412, -2146826273.0, -2146826273.0, -2146826273.0, 163.2353, 163.2353, 163.2353]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

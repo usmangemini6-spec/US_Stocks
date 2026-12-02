@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - CHOW business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>CHOW - ChowChow Cloud International Holdings Ltd</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">ChowChow Cloud International Holdings Ltd &middot; 5 monthly snapshots (2026-05-18 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/CHOW_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ssell">STRONG SELL</span> <span class="muted">as of 2026-12-02 @ $3.43</span></h3><p><b>About ChowChow Cloud International Holdings Limited:</b> ChowChow Cloud International Holdings Limited, through its subsidiaries, provides cloud solutions to businesses in Hong Kong, Singapore, the Philippines, Macau, Japan, Malaysia, and Indonesia.<br>Technology / Software - Infrastructure; market cap $12M; listed on NYSE American as CHOW.<br>Based in Kwun Tong, Hong Kong; about 17 employees.</p><p><b>Rating:</b> <span class="rt ssell">STRONG SELL</span> at $3.43 (2026-12-02, NYSE American). <b>Buy below: Not applicable: no positive earnings or growth forecast.</b></p><p><b>Shariah status:</b> CHOW: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$58M</b>: <b>burning cash</b>; <b>net cash $17M</b>; profit margin -9.4%; return on equity -57.5%.</p><p><b>Growth:</b> revenue <b>-12.6%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>No PEG</b> (no positive earnings or growth forecast). The price is <b>97% below its 52-week high</b> ($120.50; low $1.60).</p><p><b>Cyclical:</b> <b>No</b> (Technology, Software - Infrastructure).</p><p><b>Analysts:</b> <b>No analyst coverage</b>: data not available.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt ssell">STRONG SELL</span>.</p><p><b>Risks:</b> <b>burning cash; loss-making; revenue shrinking</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only CHOW is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>CHOW (ChowChow Cloud International Holdings Limited)</b></td><td>$3.43</td><td>n/a</td><td>n/a</td><td>-12.6%</td><td>-$58M</td><td>-$17M</td><td>burning cash; loss-making; legal: data not available</td><td><span class="rt ssell">STRONG SELL</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>, and CHOW is not recommended.</p><p><b>Summary &amp; rating:</b> <span class="rt ssell">STRONG SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: burning cash. Risks: <b>burning cash; loss-making; revenue shrinking</b>.</p><p><b>Earnings:</b> last report n/a; next report <b>not announced</b>. Earnings data not available.</p><p><b>Future growth (targets):</b> data not available.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, null, null, null, null, null, 7.0, 7.0, null, 6.0, 6.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, null, null, null, null, null, 3.0, 3.0, null, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, null, null, null, null, null, 2.0, 2.0, null, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, null, null, null, null, null, 62.3431, 62.3431, null, 113.0877, 113.0877], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 94.94, null, null, null, null, null, -67.46, -67.46, null, -67.46, -67.46], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 57.6923, null, null, null, null, null, 31.2821, 31.2821, null, 31.2821, 31.2821], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 6.2821, null, null, null, null, null, 0.0, 0.0, null, 0.0, 0.0], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.4294, null, null, null, null, null, 0.2523, 0.2523, null, 2.5231, 2.5231], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, null, null, null, null, null, 36.7327, 36.7327, null, 367.3625, 367.3625], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 73.3, null, null, null, null, null, 45.3, 45.3, null, 45.4, 45.4], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -25.0, null, null, null, null, null, -851.7, -851.7, null, -852.9, -852.9], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 190.9, null, null, null, null, null, 382.4, 382.4, null, 380.5, 380.5], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 31.4016, null, null, null, null, null, 0.0331, 0.0331, null, 0.0331, 0.0331], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.124, null, null, null, null, null, 0.005, 0.005, null, 0.005, 0.005], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 6.654, null, null, null, null, null, -9.37, -9.37, null, -9.37, -9.37], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 30.1587, null, null, null, null, null, 1.1111, 1.1111, null, 0.5556, 0.5556], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.063, null, null, null, null, null, -0.09, -0.09, null, -0.9, -0.9], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 124.1688, null, null, null, null, null, 134.335, 134.335, null, 134.335, 134.335]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

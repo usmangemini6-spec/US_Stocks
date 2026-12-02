@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - RAMP business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>RAMP - LiveRamp Holdings Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">LiveRamp Holdings Inc &middot; 13 monthly snapshots (2025-10-28 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/RAMP_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ow">OVERWEIGHT</span> <span class="muted">as of 2026-12-02 @ $38.5</span></h3><p><b>About LiveRamp Holdings Inc:</b> LiveRamp Holdings, Inc., a technology company, operates a data collaboration platform in the United States, Europe, the Asia-Pacific, and internationally.<br>Technology / Software - Infrastructure; market cap $2.34B; listed on n/a as RAMP.<br>Based in San Francisco, CA, United States; about 1,300 employees.</p><p><b>Rating:</b> <span class="rt ow">OVERWEIGHT</span> at $38.50 (2026-12-02, n/a). <b>Buy below: $97.88 (current price is fine).</b></p><p><b>Shariah status:</b> RAMP: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$169M</b> (positive); <b>net cash $338M</b>; profit margin 18.7%; return on equity 16.1%.</p><p><b>Growth:</b> revenue <b>+9.8%</b> year on year (latest quarter); earnings <b>+136.6%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.59</b> (reported PEG): <b>cheap</b>. Forward P/E 11.2, trailing P/E 15.9. The price is <b>0% below its 52-week high</b> ($38.52; low $21.71).</p><p><b>Cyclical:</b> <b>No</b> (Technology, Software - Infrastructure).</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$38.70</b> (+0.5% upside), 5 analysts. EPS-estimate trend (90 days): <b>+1.2%</b>.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt ow">OVERWEIGHT</span>.</p><p><b>Risks:</b> <b>no major data red flags</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only RAMP is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>RAMP (LiveRamp Holdings Inc)</b></td><td>$38.50</td><td>11.2</td><td>0.59</td><td>+9.8%</td><td>$169M</td><td>-$338M</td><td>no data red flags; legal: data not available</td><td><b>BUY below $98</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt ow">OVERWEIGHT</span>. Buy now. No better Shariah-compliant stock found in its peer group. Buy below <b>$97.88</b>. Reasons: growth 20%, PEG 0.6, FCF positive, earnings mixed. Risks: <b>no major data red flags</b>.</p><p><b>Earnings:</b> last report <b>n/a</b>; next report <b>not announced</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - EPS estimates about unchanged in 90 days; 0 analysts raised / 1 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><p><b>Future growth (targets):</b> EPS growth this year <b>+26.7%</b>, next year <b>+20.0%</b>; revenue growth this year <b>+9.0%</b>, next year <b>+9.9%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 14.0, null, 14.0, 13.0, null, null, 11.0, 11.0, 11.0, 11.0, 11.0, 10.0, 10.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 6.0, null, 6.0, 6.0, null, null, 3.0, 3.0, 3.0, 3.0, 3.0, 2.0, 2.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 4.0, null, 4.0, 3.0, null, null, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, 0.7232, null, 0.6431, 0.7583, null, null, 0.9848, 0.9325, 0.9387, 0.9387, 0.8919, 0.7714, 0.7714], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, 8.96, null, 8.96, 12.67, null, null, 15.1, 15.1, 14.77, 14.77, 14.77, 15.87, 15.87], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 83.9744, null, 85.2564, 81.4103, null, null, 83.3333, 83.3333, 83.3333, 83.3333, 83.3333, 85.2564, 85.2564], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, 9.5513, null, 10.8333, -1.9231, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 1.9231, 1.9231], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, 9.1217, null, 9.1217, 15.4458, null, null, 15.5855, 16.368, 16.3606, 16.3606, 16.3606, 16.7042, 16.7042], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, 46.9755, null, 46.9755, 66.3229, null, 715.0952, 74.5892, 72.7672, 72.837, 72.837, 72.837, 68.1978, 68.1978], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, 11.9, null, 11.9, 10.8, null, null, 13.8, 13.8, 13.8, 13.8, 13.8, 14.6, 14.6], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, 46.2, null, 46.2, 10.2, null, null, 40.3, 40.3, 40.3, 40.3, 40.3, 25.2, 25.2], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, 4.7, null, 4.7, 10.7, null, null, 11.3, 11.3, 11.3, 11.3, 11.3, 12.6, 12.6], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, 101.1836, null, 101.1836, 0.0, null, null, 6.2728, 6.3205, 6.3181, 6.3181, 6.3181, 0.7704, 0.7704], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, 8.754, null, 8.754, 0.004, null, null, 0.764, 0.905, 0.761, 0.761, 0.761, -0.579, -0.579], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, 8.644, null, 8.644, 17.954, null, null, 18.714, 18.714, 18.57, 18.57, 18.57, 17.23, 17.23], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, 100.9346, null, 100.9346, 1.2987, null, null, 8.0645, 8.0681, 8.2114, 8.2114, 8.2114, 3.5043, 3.5043], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, 1.07, null, 1.07, 2.31, null, null, 2.48, 2.4566, 2.46, 2.46, 2.46, 2.34, 2.34], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 149.0409, null, 149.0409, 58.5038, null, null, 141.688, 141.688, 141.688, 141.688, 141.688, 163.4271, 163.4271]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

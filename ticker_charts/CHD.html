@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - CHD business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>CHD - Church &amp; Dwight Co Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Church &amp; Dwight Co Inc &middot; 16 monthly snapshots (2024-08-19 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/CHD_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $110.93</span></h3><p><b>About Church &amp; Dwight Co., Inc.:</b> Church &amp; Dwight Co., Inc. develops, manufactures, and markets household, personal care, and specialty products. It operates in three segments: Consumer Domestic, Consumer International, and Specialty Products Division.<br>Consumer Defensive / Household &amp; Personal Products; market cap $26.18B; listed on NYSE as CHD.<br>Based in Ewing, NJ, United States; about 5,550 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $110.93 (2026-12-02, NYSE). <b>Buy below: $2.50.</b></p><p><b>Shariah status:</b> CHD: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$777M</b> (positive); net debt <b>$1.93B</b> (1.4x EBITDA); profit margin 12.4%; return on equity 17.8%.</p><p><b>Growth:</b> revenue <b>+1.0%</b> year on year (latest quarter); earnings <b>+18.7%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 66.69</b> (reported PEG): <b>expensive</b>. Forward P/E 27.4, trailing P/E 34.1. The price is <b>4% below its 52-week high</b> ($115.46; low $81.49).</p><p><b>Cyclical:</b> <b>No</b> (Consumer Defensive, Household &amp; Personal Products).</p><p><b>Analysts:</b> Analyst consensus <span class="rt buy">BUY</span> (2.2 on a 1-5 scale), mean target <b>$111.83</b> (+0.8% upside), 18 analysts. EPS-estimate trend (90 days): <b>-0.0%</b>.</p><p><b>Where I disagree:</b> No major disagreement: analysts say <span class="rt buy">BUY</span>, the data says <span class="rt hold">HOLD</span>.</p><p><b>Risks:</b> <b>expensive on PEG; price above fair value on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only CHD is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>CHD (Church &amp; Dwight Co., Inc.)</b></td><td>$110.93</td><td>27.4</td><td>66.69</td><td>+1.0%</td><td>$777M</td><td>$1.93B</td><td>expensive on PEG; price above fair value on PEG; legal: data not available</td><td><b>BUY below $2</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $2. No better Shariah-compliant stock found in its peer group. Buy below <b>$2.50</b>. Reasons: growth 7%, PEG 66.7, FCF positive, earnings good. Risks: <b>expensive on PEG; price above fair value on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-10-30</b>; next report <b>2027-01-29</b>. Decision: <b>Good</b>, a good result: earnings support the stock - last quarter beat the EPS estimate by 2.3%; beat in 3 of the last 4 quarters; EPS estimates about unchanged in 90 days; 8 analysts raised / 6 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt buy">BUY</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-10-30</td><td>0.90</td><td>0.92</td><td>+2.3%</td></tr><tr><td>2026-07-31</td><td>0.90</td><td>0.89</td><td>-0.9%</td></tr><tr><td>2026-05-01</td><td>0.93</td><td>0.95</td><td>+2.2%</td></tr><tr><td>2026-01-30</td><td>0.83</td><td>0.86</td><td>+3.0%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+6.9%</b>, next year <b>+7.4%</b>; revenue growth this year <b>+0.7%</b>, next year <b>+4.3%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 5.0, null, null, null, null, null, 4.0, null, 9.0, 9.0, null, null, 12.0, 12.0, 12.0, 12.0, 10.0, 10.0, 10.0], "Salman MEGA 6 Score": [null, null, null, null, null, 1.0, null, null, null, null, null, 0.0, null, 3.0, 3.0, null, null, 4.0, 4.0, 4.0, 4.0, 3.0, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, 1.0, null, null, null, null, null, 0.0, null, 2.0, 2.0, null, null, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, -0.3455, null, null, null, null, null, -0.2746, null, -0.181, -0.1992, null, null, -0.1287, -0.1338, -0.152, -0.152, -0.3529, -0.3818, -0.3818], "ROIC %": [null, 12.21, null, null, null, 12.26, null, null, null, null, null, 11.86, null, 11.66, 11.66, null, null, 11.62, 11.62, 14.63, 14.63, 14.59, 14.59, 14.59], "Score TTM": [null, null, null, null, null, 63.8462, null, null, null, null, null, 75.5769, null, 77.5, 77.5, null, null, 80.7051, 80.7051, 80.7051, 80.7051, 83.4615, 80.2564, 80.2564], "DIFF Score": [null, null, null, null, null, -3.7179, null, null, null, null, null, -2.4359, null, -0.5128, -0.5128, null, null, 2.6923, 2.6923, 2.6923, 2.6923, 5.4487, 2.2436, 2.2436], "Earnings Power": [null, 32.629, null, null, null, 38.0603, null, null, null, null, null, 37.7022, null, 38.3301, 38.3301, null, null, 37.0915, 34.2584, 34.2783, 34.2783, 35.3303, 35.2586, 35.2586], "Average Estimate": [null, 46.1487, null, null, null, 57.5914, null, null, null, null, null, 75.1745, null, 76.5841, 76.5841, null, 152.8109, 86.0836, 82.8241, 82.8721, 82.8721, 69.3833, 69.6223, 69.6223], "Revenue Growth (%) 12 months": [null, 6.2, null, null, null, 1.4, null, null, null, null, null, 2.7, null, 4.3, 4.3, null, null, 5.6, 5.6, 5.6, 5.6, 5.6, 4.9, 4.9], "Free Cash Flow Growth (%) 12 months": [null, -11.1, null, null, null, 19.0, null, null, null, null, null, 13.1, null, 17.0, 17.0, null, null, 22.9, 22.9, 22.9, 22.9, 22.9, 6.4, 6.4], "Book Value Growth (%) 12 months": [null, 10.6, null, null, null, 2.6, null, null, null, null, null, -4.6, null, -4.4, -4.4, null, null, 1.6, 1.6, 1.6, 1.6, 1.6, 7.5, 7.5], "DIFF NET INCOME % TTM": [null, null, null, null, null, -11.4433, null, null, null, null, null, 0.0, null, -0.5184, -0.5184, null, null, 1.0741, 1.0741, 1.0741, 1.0741, 4.9045, 4.9045, 4.9045], "DIFF NET Margin %": [null, null, null, null, null, -0.922, null, null, null, null, null, -0.002, null, -0.068, -0.068, null, null, 0.077, 0.079, 0.082, 0.082, 0.532, 0.532, 0.532], "Net Margin %_TTM": [null, 13.377, null, null, null, 8.658, null, null, null, null, null, 11.878, null, 11.812, 11.812, null, null, 11.957, 11.957, 11.96, 11.96, 12.41, 12.41, 12.41], "DIFF EPS TTM": [null, null, null, null, null, -11.6822, null, null, null, null, null, -0.33, null, 0.0, 0.0, null, null, 2.5641, 2.8886, 3.0032, 3.0032, 7.156, 7.156, 7.156], "EPS (Basic)TTM": [null, 3.29, null, null, null, 2.14, null, null, null, null, null, 3.03, null, 3.04, 3.04, null, null, 3.12, 3.1261, 3.13, 3.13, 3.27, 3.27, 3.27], "ThirdParty+FCF": [null, null, null, null, null, 29.2199, null, null, null, null, null, 43.798, null, 50.8312, 50.8312, null, null, 97.89, 97.89, 97.89, 97.89, 80.243, 80.243, 80.243]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

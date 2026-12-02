@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - LZB business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>LZB - La-Z-Boy Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">La-Z-Boy Inc &middot; 13 monthly snapshots (2024-08-19 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/LZB_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt sell">SELL</span> <span class="muted">as of 2026-12-02 @ $28.57</span></h3><p><b>About La-Z-Boy Incorporated:</b> La-Z-Boy Incorporated manufactures, markets, imports, exports, distributes, and retails upholstery furniture products in the United States and internationally. The company operates through Wholesale and Retail segments.<br>Consumer Cyclical / Furnishings, Fixtures &amp; Appliances; market cap $1.11B; listed on NYSE as LZB.<br>Based in Monroe, MI, United States; about 10,200 employees.</p><p><b>Rating:</b> <span class="rt sell">SELL</span> at $28.57 (2026-12-02, NYSE). <b>Buy below: $3.63.</b></p><p><b>Shariah status:</b> LZB: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Average.</b> free cash flow <b>$172M</b> (positive); net debt <b>$288M</b> (1.6x EBITDA); profit margin 3.3%; return on equity 6.9%.</p><p><b>Growth:</b> revenue <b>+0.7%</b> year on year (latest quarter); earnings <b>-36.0%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 11.80</b> (reported PEG): <b>expensive</b>. Forward P/E 10.4, trailing P/E 16.5. The price is <b>36% below its 52-week high</b> ($44.90; low $28.39).</p><p><b>Cyclical:</b> <b>Yes</b> (Consumer Cyclical). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Earnings falling sharply: possibly an early/low part of the cycle.</p><p><b>Analysts:</b> Analyst consensus <span class="rt buy">BUY</span> (2.0 on a 1-5 scale), mean target <b>$41.00</b> (+43.5% upside), 2 analysts. EPS-estimate trend (90 days): <b>-5.8%</b>.</p><p><b>Where I disagree:</b> Analysts lean <span class="rt buy">BUY</span>, but the data says <span class="rt sell">SELL</span>: earnings shrinking; expensive on PEG.</p><p><b>Risks:</b> <b>earnings shrinking; expensive on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only LZB is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>LZB (La-Z-Boy Incorporated)</b></td><td>$28.57</td><td>10.4</td><td>11.80</td><td>+0.7%</td><td>$172M</td><td>$288M</td><td>earnings shrinking; expensive on PEG; legal: data not available</td><td><span class="rt sell">SELL</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>, and LZB is not recommended.</p><p><b>Summary &amp; rating:</b> <span class="rt sell">SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: growth 16%, PEG 11.8, FCF positive, earnings mixed. Risks: <b>earnings shrinking; expensive on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-11-17</b>; next report <b>2027-02-16</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 11.2%; beat in 4 of the last 4 quarters; this year&#x27;s EPS estimate cut -5.8% in 90 days; 1 analysts raised / 0 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-17</td><td>0.48</td><td>0.53</td><td>+11.2%</td></tr><tr><td>2026-06-16</td><td>0.82</td><td>1.26</td><td>+54.3%</td></tr><tr><td>2026-02-17</td><td>0.59</td><td>0.61</td><td>+2.8%</td></tr><tr><td>2025-11-18</td><td>0.54</td><td>0.71</td><td>+31.5%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>-22.0%</b>, next year <b>+16.5%</b>; revenue growth this year <b>-2.0%</b>, next year <b>+4.0%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 5.0, 8.0, null, null, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, 3.0, null, null, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.0, 2.0, null, null, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.6769, 0.9968, null, null, 1.0564, 1.4393, 1.445, 1.445, 1.3809, 1.1602, 1.1602], "ROIC %": [null, 9.0, 9.07, null, null, null, null, null, null, null, null, null, null, 6.9, 8.02, null, null, 6.81, 6.81, 9.34, 9.34, 9.34, 8.27, 8.27], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 38.2051, 52.7564, null, null, 45.3846, 53.7179, 55.641, 55.641, 55.641, 49.5513, 49.5513], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -18.0128, 11.7949, null, null, 4.4231, 8.5897, 10.5128, 10.5128, 10.5128, 4.4231, 4.4231], "Earnings Power": [null, 50.3566, 51.1849, null, null, null, null, null, null, null, null, null, null, 49.7878, 50.7811, null, null, 51.1584, 64.7887, 64.8251, 64.8251, 64.8251, 64.4392, 64.4392], "Average Estimate": [null, 51.7336, 145.8197, null, null, null, null, null, null, null, null, null, null, 92.2719, 79.8518, null, 234.2609, 69.3204, 72.2773, 72.2495, 72.2495, 72.4732, 65.4979, 65.4979], "Revenue Growth (%) 12 months": [null, -13.0, -6.9, null, null, null, null, null, null, null, null, null, null, 3.7, 3.3, null, null, 2.8, 2.5, 2.5, 2.5, 2.5, 3.2, 3.2], "Free Cash Flow Growth (%) 12 months": [null, -23.4, -5.0, null, null, null, null, null, null, null, null, null, null, 45.7, 15.9, null, null, 10.1, 10.6, 10.6, 10.6, 10.6, -31.6, -31.6], "Book Value Growth (%) 12 months": [null, 8.7, 7.6, null, null, null, null, null, null, null, null, null, null, 3.3, 5.0, null, null, 2.6, 2.7, 2.7, 2.7, 2.6, 1.2, 1.2], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -19.0249, 0.0, null, null, -25.1519, -25.1519, -25.1503, -25.1503, -25.1503, -44.8445, -44.8445], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, -0.788, -0.004, null, null, -0.938, -0.934, -0.936, -0.936, -0.936, -1.466, -1.466], "Net Margin %_TTM": [null, 5.99, 5.886, null, null, null, null, null, null, null, null, null, null, 3.932, 4.796, null, null, 3.862, 3.862, 3.86, 3.86, 3.86, 3.33, 3.33], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -17.734, 0.0, null, null, -25.1256, -25.0817, -25.0754, -25.0754, -25.0754, -43.046, -43.046], "EPS (Basic)TTM": [null, 2.86, 2.84, null, null, null, null, null, null, null, null, null, null, 2.03, 2.49, null, null, 1.99, 1.9895, 1.99, 1.99, 1.99, 1.74, 1.74], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 105.0512, 43.798, null, null, 7.3529, 29.0921, 29.0921, 29.0921, 29.0921, 29.0921, 29.0921]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

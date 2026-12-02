@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - ATPC business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>ATPC - Agape ATP Corp</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Agape ATP Corp &middot; 12 monthly snapshots (2025-10-28 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/ATPC_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt sell">SELL</span> <span class="muted">as of 2026-12-02 @ $1.18</span></h3><p><b>About Agape ATP Corporation:</b> Agape ATP Corporation, an investment holding company, supplies health and wellness products and health solution advisory services in Malaysia. The company operates in two segments, Skin care, health and wellness; and Green energy.<br>Consumer Defensive / Packaged Foods; market cap $1M; listed on NasdaqCM as ATPC.<br>Based in Kuala Lumpur, Malaysia; about 18 employees.</p><p><b>Rating:</b> <span class="rt sell">SELL</span> at $1.18 (2026-12-02, NasdaqCM). <b>Buy below: Not applicable: no positive earnings or growth forecast.</b></p><p><b>Shariah status:</b> ATPC: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Average.</b> free cash flow <b>$998,399</b> (positive); <b>net cash $25M</b>; profit margin -52.4%; return on equity -3.4%.</p><p><b>Growth:</b> revenue <b>-95.6%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>No PEG</b> (no positive earnings or growth forecast). The price is <b>98% below its 52-week high</b> ($73.50; low $1.08).</p><p><b>Cyclical:</b> <b>No</b> (Consumer Defensive, Packaged Foods).</p><p><b>Analysts:</b> <b>No analyst coverage</b>: data not available.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt sell">SELL</span>.</p><p><b>Risks:</b> <b>loss-making; revenue shrinking</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only ATPC is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>ATPC (Agape ATP Corporation)</b></td><td>$1.18</td><td>n/a</td><td>n/a</td><td>-95.6%</td><td>$998,399</td><td>-$25M</td><td>loss-making; revenue shrinking; legal: data not available</td><td><span class="rt sell">SELL</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>, and ATPC is not recommended.</p><p><b>Summary &amp; rating:</b> <span class="rt sell">SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: FCF positive. Risks: <b>loss-making; revenue shrinking</b>.</p><p><b>Earnings:</b> last report n/a; next report <b>not announced</b>. Earnings data not available.</p><p><b>Future growth (targets):</b> data not available.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 4.0, 8.0, null, null, 8.0, 8.0, 8.0, 8.0, 8.0, 7.0, 7.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, 5.0, null, null, 5.0, 5.0, 4.0, 4.0, 4.0, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.0, 4.0, null, null, 4.0, 4.0, 3.0, 3.0, 3.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, -24.9063, -5.1136, null, null, -5.3902, -4.1742, -4.0232, -4.0232, -5.7134, -4.1866, -4.1866], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, -17.34, -13.93, null, null, -13.75, -13.75, -159.37, -159.37, -159.37, -123.01, -123.01], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 32.6923, 43.7821, null, null, 44.6154, 51.0256, 51.0256, 51.0256, 51.0256, 51.0256, 51.0256], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 11.0897, null, null, 11.9231, 10.0, 10.0, 10.0, 10.0, 10.0, 10.0], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, -14.3228, -14.1656, null, null, -13.0138, 11.3723, 11.3643, 11.3643, 11.3643, 12.5709, 12.5709], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, -52.8329, -14.9323, null, 154.7642, -10.6683, -6.6658, -6.6511, -6.6511, -6.6459, -3.5371, -3.5371], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -85.6, -89.5, null, null, -89.9, -89.9, -89.9, -89.9, -89.9, -89.1, -89.1], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -7.1, -8.1, null, null, -6.0, -5.8, -5.8, -5.8, -5.9, -3.8, -3.8], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 19.4343, null, null, 100.1756, 87.9248, 88.4298, 88.4298, 88.4298, 221.1268, 221.1268], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.004, 23.102, null, null, 41.954, 41.911, 35.417, 35.417, 35.417, 46.667, 46.667], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -149.606, -126.508, null, null, -107.656, -107.656, -114.15, -114.15, -114.15, -102.9, -102.9], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2821.8782, 69.6429, null, null, 176.699, 134.6829, 135.2066, 135.2066, 135.2066, 300.8451, 300.8451], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, -4.877, -1.68, null, null, -1.03, -1.2127, -1.21, -1.21, -1.21, -0.71, -0.71], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 29.4118, 156.0742, null, null, 134.335, 97.89, 97.89, 97.89, 97.89, 97.89, 97.89]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

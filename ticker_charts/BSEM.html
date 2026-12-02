@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - BSEM business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>BSEM - BioStem Technologies Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">BioStem Technologies Inc &middot; 5 monthly snapshots (2026-10-10 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/BSEM_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $0.59</span></h3><p><b>About BioStem Technologies, Inc.:</b> BioStem Technologies, Inc. engages in the development, manufacturing, and commercialization of placental-derived allografts for advanced wound care and regenerative therapies in the United States.<br>Healthcare / Biotechnology; market cap $11M; listed on NasdaqCM as BSEM.<br>Based in Fort Lauderdale, FL, United States; about 73 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $0.59 (2026-12-02, NasdaqCM). <b>Buy below: $17.74.</b></p><p><b>Shariah status:</b> BSEM: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>$9M</b> (positive); net debt <b>$194,678</b> (EBITDA negative); profit margin -127.3%; return on equity -118.3%.</p><p><b>Growth:</b> revenue <b>-27.0%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.05</b> (reported PEG): <b>cheap</b>. Forward P/E 2.0, trailing P/E 0.6. The price is <b>93% below its 52-week high</b> ($8.40; low $0.51).</p><p><b>Cyclical:</b> <b>No</b> (Healthcare, Biotechnology).</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$7.00</b> (+1083.6% upside), 1 analysts. EPS-estimate trend (90 days): <b>+2.6%</b>.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt hold">HOLD</span>.</p><p><b>Risks:</b> <b>high debt for its earnings; loss-making; revenue shrinking</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only BSEM is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>BSEM (BioStem Technologies, Inc.)</b></td><td>$0.59</td><td>2.0</td><td>0.05</td><td>-27.0%</td><td>$9M</td><td>$194,678</td><td>high debt for its earnings; loss-making; legal: data not available</td><td><b>BUY below $18</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $18. No better Shariah-compliant stock found in its peer group. Buy below <b>$17.74</b>. Reasons: growth 45%, PEG 0.1, FCF positive, earnings mixed. Risks: <b>high debt for its earnings; loss-making; revenue shrinking</b>.</p><p><b>Earnings:</b> last report <b>2026-11-12</b>; next report <b>2027-03-24</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter missed the EPS estimate by 48.8%; beat in 0 of the last 4 quarters; this year&#x27;s EPS estimate raised +2.6% in 90 days; 1 analysts raised / 0 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-12</td><td>-0.43</td><td>-0.64</td><td>-48.8%</td></tr><tr><td>2026-05-14</td><td>-0.28</td><td>-0.52</td><td>-85.7%</td></tr><tr><td>2025-11-13</td><td>n/a</td><td>0.06</td><td>n/a</td></tr><tr><td>2025-08-13</td><td>0.32</td><td>0.11</td><td>-66.9%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>-387.2%</b>, next year <b>+45.3%</b>; revenue growth this year <b>n/a</b>, next year <b>+87.7%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, 2.0, 2.0, 2.0, 2.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, 2.0, 2.0, 1.0, 1.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, 2.0, 2.0, 1.0, 1.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -2.9069, -2.9069, -5.4268, -18.8798, -18.8798], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -55.01, -55.01, -55.01, -97.18, -97.18], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 46.3462, 46.3462, 46.3462, 44.7436, 44.7436], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -31.4744, -31.4744, -31.4744, -33.0769, -33.0769], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.709, 0.709, 0.709, 1.5189, 1.5189], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -4.958, -4.958, -4.958, -10.1933, -10.1933], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -36.3, -36.3, -36.3, -26.9, -26.9], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -137.8, -137.8, -137.8, -243.1, -243.1], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -46.1, -46.1, -46.1, -55.3, -55.3], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -76.7374, -76.7374, -76.7374, -83.7225, -83.7225], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -67.93, -67.93, -67.93, -113.48, -113.48], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -81.79, -81.79, -81.79, -127.34, -127.34], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -76.4671, -76.4671, -76.4671, -83.2766, -83.2766], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -1.67, -1.67, -1.67, -2.35, -2.35], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 21.867, 21.867, 21.867, 21.867, 21.867]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

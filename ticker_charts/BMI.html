@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - BMI business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>BMI - Badger Meter Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Badger Meter Inc &middot; 15 monthly snapshots (2024-08-19 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/BMI_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $164.26</span></h3><p><b>About Badger Meter, Inc.:</b> Badger Meter, Inc. manufactures and markets flow measurement, quality, control, and communication solutions worldwide. The company offers Utility water smart metering solutions and software technologies and services to municipal water utility market.<br>Technology / Scientific &amp; Technical Instruments; market cap $4.76B; listed on NYSE as BMI.<br>Based in Milwaukee, WI, United States; about 2,477 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $164.26 (2026-12-02, NYSE). <b>Buy below: $112.51.</b></p><p><b>Shariah status:</b> BMI: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$123M</b> (positive); <b>net cash $45M</b>; profit margin 14.4%; return on equity 18.7%.</p><p><b>Growth:</b> revenue <b>+0.1%</b> year on year (latest quarter); earnings <b>+4.2%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 2.19</b> (reported PEG): full. Forward P/E 32.9, trailing P/E 37.7. The price is <b>12% below its 52-week high</b> ($186.76; low $112.09).</p><p><b>Cyclical:</b> <b>No</b> (Technology, Scientific &amp; Technical Instruments).</p><p><b>Analysts:</b> Analyst consensus <span class="rt buy">BUY</span> (2.1 on a 1-5 scale), mean target <b>$165.75</b> (+0.9% upside), 8 analysts. EPS-estimate trend (90 days): <b>-1.0%</b>.</p><p><b>Where I disagree:</b> No major disagreement: analysts say <span class="rt buy">BUY</span>, the data says <span class="rt hold">HOLD</span>.</p><p><b>Risks:</b> <b>price above fair value on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only BMI is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>BMI (Badger Meter, Inc.)</b></td><td>$164.26</td><td>32.9</td><td>2.19</td><td>+0.1%</td><td>$123M</td><td>-$45M</td><td>price above fair value on PEG; legal: data not available</td><td><b>BUY below $113</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $113. No better Shariah-compliant stock found in its peer group. Buy below <b>$112.51</b>. Reasons: growth 12%, PEG 2.2, FCF positive, earnings mixed. Risks: <b>price above fair value on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-10-22</b>; next report <b>2027-01-28</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 1.8%; beat in 2 of the last 4 quarters; EPS estimates about unchanged in 90 days; 4 analysts raised / 2 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-10-22</td><td>1.22</td><td>1.24</td><td>+1.8%</td></tr><tr><td>2026-07-22</td><td>1.01</td><td>1.02</td><td>+0.7%</td></tr><tr><td>2026-04-17</td><td>1.22</td><td>0.93</td><td>-24.0%</td></tr><tr><td>2026-01-28</td><td>1.16</td><td>1.14</td><td>-1.5%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>-6.7%</b>, next year <b>+11.5%</b>; revenue growth this year <b>-1.5%</b>, next year <b>+8.2%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 9.0, null, 6.0, 6.0, null, null, 4.0, 4.0, 5.0, 5.0, 5.0, 5.0, 5.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 5.0, null, 1.0, 1.0, null, null, 2.0, 2.0, 3.0, 3.0, 3.0, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 2.0, null, 0.0, 0.0, null, null, 1.0, 1.0, 2.0, 2.0, 3.0, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, 0.1989, null, 0.485, 0.2721, null, null, 0.1539, 0.2154, 0.177, 0.177, -0.0249, -0.1494, -0.1494], "ROIC %": [null, 24.24, 24.24, null, null, null, null, null, null, null, null, 21.26, null, 18.47, 18.47, null, null, 17.27, 17.27, 23.1, 23.1, 22.64, 22.64, 22.64], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 80.7692, null, 87.1795, 87.1795, null, null, 77.0513, 77.0513, 77.0513, 77.0513, 77.0513, 77.0513, 77.0513], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, 1.1538, null, 7.5641, 7.5641, null, null, -2.5641, -4.4872, -4.4872, -4.4872, -4.4872, -7.6923, -7.6923], "Earnings Power": [null, 39.8525, 39.8525, null, null, null, null, null, null, null, null, 53.2736, null, 52.6245, 52.6245, null, null, 48.9397, 47.9474, 47.9692, 47.9692, 47.5241, 47.5241, 47.5241], "Average Estimate": [null, 60.9941, 165.0892, null, null, null, null, null, null, null, null, 187.7578, null, 172.3633, 172.3633, null, -25.6287, 152.1011, 150.4402, 150.2522, 150.2522, 144.6905, 144.6905, 144.6905], "Revenue Growth (%) 12 months": [null, 23.7, 23.7, null, null, null, null, null, null, null, null, 10.8, null, 5.3, 5.3, null, null, 1.3, 1.3, 1.3, 1.3, -1.0, -1.0, -1.0], "Free Cash Flow Growth (%) 12 months": [null, 38.7, 38.7, null, null, null, null, null, null, null, null, 19.2, null, 10.2, 10.2, null, null, -5.8, -5.8, -5.8, -5.8, -13.4, -13.4, -13.4], "Book Value Growth (%) 12 months": [null, 18.0, 18.0, null, null, null, null, null, null, null, null, 17.8, null, 8.6, 8.6, null, null, 2.5, 2.5, 2.5, 2.5, -4.4, -4.4, -4.4], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, -8.4728, -8.4728, null, null, -12.6699, -12.6699, -12.6673, -12.6673, -11.9371, -11.9371, -11.9371], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, 0.001, null, -0.889, -0.889, null, null, -1.181, -1.182, -1.181, -1.181, -1.091, -1.091, -1.091], "Net Margin %_TTM": [null, 14.442, 14.442, null, null, null, null, null, null, null, null, 15.451, null, 14.561, 14.561, null, null, 14.269, 14.269, 14.27, 14.27, 14.36, 14.36, 14.36], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, -8.3146, -8.3146, null, null, -12.3543, -12.1906, -12.3077, -12.3077, -10.7586, -10.7586, -10.7586], "EPS (Basic)TTM": [null, 3.85, 3.85, null, null, null, null, null, null, null, null, 4.82, null, 4.45, 4.45, null, null, 4.29, 4.2943, 4.29, 4.29, 4.35, 4.35, 4.35], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 43.798, null, 52.6215, 52.6215, null, null, 7.3529, 7.3529, 7.3529, 7.3529, 0.0, 0.0, 0.0]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

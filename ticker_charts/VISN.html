@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - VISN business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>VISN - Vistance Networks Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Vistance Networks Inc &middot; 5 monthly snapshots (2026-10-10 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/VISN_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ow">OVERWEIGHT</span> <span class="muted">as of 2026-12-02 @ $4.26</span></h3><p><b>About Vistance Networks, Inc.:</b> Vistance Networks, Inc. provides infrastructure solutions for communications, data center, and entertainment networks in the United States, Europe, the Middle East, Africa, the Asia Pacific, Caribbean, and Latin America.<br>Technology / Communication Equipment; market cap $867M; listed on NasdaqGS as VISN.<br>Based in Richardson, TX, United States; about 4,500 employees.</p><p><b>Rating:</b> <span class="rt ow">OVERWEIGHT</span> at $4.26 (2026-12-02, NasdaqGS). <b>Buy below: $31.95 (current price is fine).</b></p><p><b>Shariah status:</b> VISN: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Strong.</b> free cash flow <b>$826M</b> (positive); <b>net cash $648M</b>; profit margin 415.5%; return on equity 17.5%.</p><p><b>Growth:</b> revenue <b>-5.4%</b> year on year (latest quarter); earnings <b>+1004.1%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.20</b> (reported PEG): <b>cheap</b>. Forward P/E 7.5, trailing P/E 85.2. The price is <b>79% below its 52-week high</b> ($20.55; low $3.76).</p><p><b>Cyclical:</b> <b>No</b> (Technology, Communication Equipment).</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$5.67</b> (+33.0% upside), 3 analysts. EPS-estimate trend (90 days): <b>+8.0%</b>.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt ow">OVERWEIGHT</span>.</p><p><b>Risks:</b> <b>revenue shrinking; very volatile (beta 2.1)</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only VISN is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>VISN (Vistance Networks, Inc.)</b></td><td>$4.26</td><td>7.5</td><td>0.20</td><td>-5.4%</td><td>$826M</td><td>-$648M</td><td>revenue shrinking; very volatile (beta 2.1); legal: data not available</td><td><b>BUY below $32</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt ow">OVERWEIGHT</span>. Buy now. No better Shariah-compliant stock found in its peer group. Buy below <b>$31.95</b>. Reasons: growth 1004%, PEG 0.2, FCF positive, earnings good. Risks: <b>revenue shrinking; very volatile (beta 2.1)</b>.</p><p><b>Earnings:</b> last report <b>2026-11-05</b>; next report <b>2027-03-01</b>. Decision: <b>Good</b>, a good result: earnings support the stock - last quarter beat the EPS estimate by 51.7%; beat in 3 of the last 4 quarters; this year&#x27;s EPS estimate raised +8.0% in 90 days; 0 analysts raised / 1 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt buy">BUY</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-05</td><td>0.15</td><td>0.23</td><td>+51.7%</td></tr><tr><td>2026-08-06</td><td>0.27</td><td>0.12</td><td>-56.2%</td></tr><tr><td>2026-04-30</td><td>0.22</td><td>0.34</td><td>+56.4%</td></tr><tr><td>2026-02-25</td><td>-0.14</td><td>0.17</td><td>+221.4%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>-32.9%</b>, next year <b>-37.8%</b>; revenue growth this year <b>-68.2%</b>, next year <b>-20.4%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, -2146826273.0, -2146826273.0, -2146826273.0, -2146826273.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, -2146826273.0, -2146826273.0, -2146826273.0, -2146826273.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.0, 1.0, 1.0, 1.0, 1.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, -2146826273.0, -2146826273.0, -2146826273.0, -2146826273.0], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 6.54, 6.54, 6.54, 1.47, 1.47], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 55.7692, 55.7692, 55.7692, 37.4359, 37.4359], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -1.859, -1.859, -1.859, -16.9872, -16.9872], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 5.8301, 5.8301, 5.8301, 7.5811, 7.5811], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -2146826273.0, -2146826273.0, -2146826273.0, -2146826273.0, -2146826273.0], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 14.0, 14.0, 14.0, 7.1, 7.1], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -73.7, -73.7, -73.7, -136.1, -136.1], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, 0.0, 0.0, 0.0], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -437.9087, -437.9087, -437.9087, -2084.1515, -2084.1515], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -64.28, -64.28, -64.28, -77.63, -77.63], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 8.96, 8.96, 8.96, -4.39, -4.39], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, -489.5192, -489.5192, -489.5192, -1713.4211, -1713.4211], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 1.04, 1.04, 1.04, -0.38, -0.38], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 43.798, 43.798, 43.798, 58.312, 58.312]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

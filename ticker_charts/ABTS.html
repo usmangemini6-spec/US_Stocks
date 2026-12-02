@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - ABTS business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>ABTS - Abits Group Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Abits Group Inc &middot; 14 monthly snapshots (2025-10-22 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/ABTS_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ssell">STRONG SELL</span> <span class="muted">as of 2026-12-02 @ $0.12</span></h3><p><b>About Abits Group Inc.:</b> Abits Group Inc., through its subsidiary, operates in the bitcoin mining business in the United States. It owns and operates mining facilities that provides mining operations and colocation hosting services.<br>Financial Services / Capital Markets; market cap $415,513; listed on NasdaqCM as ABTS.<br>Based in Causeway Bay, Hong Kong; about 11 employees.</p><p><b>Rating:</b> <span class="rt ssell">STRONG SELL</span> at $0.12 (2026-12-02, NasdaqCM). <b>Buy below: Not applicable: no positive earnings or growth forecast.</b></p><p><b>Shariah status:</b> ABTS: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>$1M</b> (positive); net debt <b>$1M</b> (16.0x EBITDA); profit margin -60.8%; return on equity -60.0%.</p><p><b>Growth:</b> revenue <b>-20.0%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>No PEG</b> (no positive earnings or growth forecast). The price is <b>98% below its 52-week high</b> ($6.74; low $0.10).</p><p><b>Cyclical:</b> <b>No</b> (Financial Services, Capital Markets).</p><p><b>Analysts:</b> <b>No analyst coverage</b>: data not available.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt ssell">STRONG SELL</span>.</p><p><b>Risks:</b> <b>high debt for its earnings; loss-making; revenue shrinking; very volatile (beta 2.6)</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only ABTS is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>ABTS (Abits Group Inc.)</b></td><td>$0.12</td><td>n/a</td><td>n/a</td><td>-20.0%</td><td>$1M</td><td>$1M</td><td>high debt for its earnings; loss-making; legal: data not available</td><td><span class="rt ssell">STRONG SELL</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>, and ABTS is not recommended.</p><p><b>Summary &amp; rating:</b> <span class="rt ssell">STRONG SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: FCF positive. Risks: <b>high debt for its earnings; loss-making; revenue shrinking; very volatile (beta 2.6)</b>.</p><p><b>Earnings:</b> last report n/a; next report <b>not announced</b>. Earnings data not available.</p><p><b>Future growth (targets):</b> data not available.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 4.0, null, null, null, null, null, null, null, -2146826281.0, -2146826281.0, null, null, -2146826281.0, 2.0, 4.0, 4.0, 4.0, 4.0, 4.0], "Salman MEGA 6 Score": [null, null, null, null, null, 1.0, null, null, null, null, null, null, null, 1.0, 1.0, null, null, 1.0, 1.0, 2.0, 2.0, 1.0, 1.0, 1.0], "Salman Aggressive 4": [null, null, null, null, null, 1.0, null, null, null, null, null, null, null, 1.0, 1.0, null, null, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, -14.6649, null, null, null, null, null, null, null, -113.3007, -84.7621, null, null, -79.1779, -100.6651, -98.4646, -98.4646, -85.3119, -781.3958, -781.3958], "ROIC %": [null, null, null, null, null, -8.51, null, null, null, null, null, null, null, -13.69, -13.69, null, null, -13.69, -9.25, -20.49, -20.49, -33.23, -33.23, -33.23], "Score TTM": [null, null, null, null, null, 44.8718, null, null, null, null, null, null, null, 46.7949, 46.7949, null, null, 46.7949, 41.6667, 41.6667, 41.6667, 41.6667, 41.6667, 41.6667], "DIFF Score": [null, null, null, null, null, 6.4103, null, null, null, null, null, null, null, 1.9231, 1.9231, null, null, 1.9231, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "Earnings Power": [null, null, null, null, null, -404.1064, null, null, null, null, null, null, null, -569.3269, -569.3269, null, null, -569.3269, -659.6519, -659.6807, -659.6807, -470.8194, -470.8194, -470.8194], "Average Estimate": [null, null, null, null, null, -81.9891, null, null, null, null, null, null, null, -105.5402, -105.5402, null, 103.334, -105.5402, -125.578, -125.5831, -125.5831, -90.2138, -90.2138, -90.2138], "Revenue Growth (%) 12 months": [null, null, null, null, null, 31.7, null, null, null, null, null, null, null, 36.0, 36.0, null, null, 36.0, 36.0, 36.0, 36.0, 6.4, 6.4, 6.4], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, -265.8, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, -11.1, null, null, null, null, null, null, null, -25.1, -25.1, null, null, -25.1, -25.1, -25.1, -25.1, -49.6, -49.6, -49.6], "DIFF NET INCOME % TTM": [null, null, null, null, null, -26.7871, null, null, null, null, null, null, null, 14.1322, 14.1322, null, null, 14.1322, 0.0, -0.0348, -0.0348, -43.4122, -43.4122, -43.4122], "DIFF NET Margin %": [null, null, null, null, null, -4.198, null, null, null, null, null, null, null, -17.519, -17.519, null, null, -17.519, -31.74, 0.004, 0.004, -29.426, -29.426, -29.426], "Net Margin %_TTM": [null, null, null, null, null, -18.088, null, null, null, null, null, null, null, -48.929, -48.929, null, null, -48.929, -63.174, -31.43, -31.43, -60.86, -60.86, -60.86], "DIFF EPS TTM": [null, null, null, null, null, -25.9962, null, null, null, null, null, null, null, 14.1509, 14.1509, null, null, 14.1509, 0.0, 0.0826, 0.0826, -34.5405, -34.5405, -34.5405], "EPS (Basic)TTM": [null, null, null, null, null, -0.527, null, null, null, null, null, null, null, -1.06, -1.06, null, null, -1.06, -1.2108, -1.21, -1.21, -1.85, -1.85, -1.85], "ThirdParty+FCF": [null, null, null, null, null, 14.7059, null, null, null, null, null, null, null, 156.5217, 156.5217, null, null, 156.5217, 29.4118, 105.243, 105.243, 126.7903, 126.7903, 126.7903]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

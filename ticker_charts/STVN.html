@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - STVN business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>STVN - Stevanato Group SpA</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Stevanato Group SpA &middot; 14 monthly snapshots (2025-10-22 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/STVN_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $14.52</span></h3><p><b>About Stevanato Group S.p.A.:</b> Stevanato Group S.p.A. engages in the design, production, and distribution of products and processes to provide solutions for biopharma and healthcare industries in Europe, the Middle East, Africa, North America, South America, and the Asia Pacific.<br>Healthcare / Medical Instruments &amp; Supplies; market cap $3.97B; listed on NYSE as STVN.<br>Based in Piombino Dese, PD, Italy; about 6,010 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $14.52 (2026-12-02, NYSE). <b>Buy below: $1.26.</b></p><p><b>Shariah status:</b> STVN: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$65M</b>: <b>burning cash</b>; net debt <b>$355M</b> (1.2x EBITDA); profit margin 11.2%; return on equity 9.3%.</p><p><b>Growth:</b> revenue <b>+7.6%</b> year on year (latest quarter); earnings <b>+15.4%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 17.29</b> (reported PEG): <b>expensive</b>. Forward P/E 20.1, trailing P/E 25.0. The price is <b>39% below its 52-week high</b> ($23.88; low $12.05).</p><p><b>Cyclical:</b> <b>No</b> (Healthcare, Medical Instruments &amp; Supplies).</p><p><b>Analysts:</b> Analyst consensus <span class="rt buy">BUY</span> (1.8 on a 1-5 scale), mean target <b>$19.46</b> (+34.0% upside), 12 analysts. EPS-estimate trend (90 days): <b>-3.4%</b>.</p><p><b>Where I disagree:</b> Analysts lean <span class="rt buy">BUY</span>, but the data says <span class="rt hold">HOLD</span>: burning cash; expensive on PEG.</p><p><b>Risks:</b> <b>burning cash; expensive on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only STVN is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>STVN (Stevanato Group S.p.A.)</b></td><td>$14.52</td><td>20.1</td><td>17.29</td><td>+7.6%</td><td>-$65M</td><td>$355M</td><td>burning cash; expensive on PEG; legal: data not available</td><td><b>BUY below $1</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $1. No better Shariah-compliant stock found in its peer group. Buy below <b>$1.26</b>. Reasons: growth 6%, PEG 17.3, burning cash, earnings mixed. Risks: <b>burning cash; expensive on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-11-03</b>; next report <b>2027-03-03</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter beat the EPS estimate by 0.9%; beat in 4 of the last 4 quarters; this year&#x27;s EPS estimate cut -3.4% in 90 days; 0 analysts raised / 12 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-03</td><td>0.18</td><td>0.18</td><td>+0.9%</td></tr><tr><td>2026-08-04</td><td>0.15</td><td>0.16</td><td>+9.8%</td></tr><tr><td>2026-05-07</td><td>0.12</td><td>0.13</td><td>+7.7%</td></tr><tr><td>2026-03-04</td><td>0.20</td><td>0.21</td><td>+6.9%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+8.8%</b>, next year <b>+6.3%</b>; revenue growth this year <b>+6.9%</b>, next year <b>+2.4%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 8.0, null, null, null, null, null, null, null, 6.0, 6.0, null, null, 3.0, 3.0, 5.0, 5.0, 5.0, 6.0, 6.0], "Salman MEGA 6 Score": [null, null, null, null, null, 4.0, null, null, null, null, null, null, null, 1.0, 1.0, null, null, 0.0, 0.0, 1.0, 1.0, 1.0, 2.0, 2.0], "Salman Aggressive 4": [null, null, null, null, null, 3.0, null, null, null, null, null, null, null, 2.0, 2.0, null, null, 0.0, 0.0, 1.0, 1.0, 1.0, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, -0.4658, null, null, null, null, null, null, null, -0.0243, -0.0065, null, null, -0.695, -0.6699, -0.6363, -0.6363, -0.6395, -0.4868, -0.4868], "ROIC %": [null, null, null, null, null, 14.18, null, null, null, null, null, null, null, 7.43, 9.55, null, null, 7.11, 9.38, 9.67, 9.67, 9.67, 10.17, 10.17], "Score TTM": [null, null, null, null, null, 65.8333, null, null, null, null, null, null, null, 67.2436, 65.9615, null, null, 49.6154, 51.5385, 51.5385, 51.5385, 51.5385, 53.4615, 53.4615], "DIFF Score": [null, null, null, null, null, 9.9359, null, null, null, null, null, null, null, 12.3077, 11.0256, null, null, -5.3205, -3.3974, -3.3974, -3.3974, -3.3974, -1.4744, -1.4744], "Earnings Power": [null, null, null, null, null, -1.0844, null, null, null, null, null, null, null, -2.1717, -2.1717, null, null, -3.9201, -4.6327, -4.6299, -4.6299, -4.6299, -4.194, -4.194], "Average Estimate": [null, null, null, null, null, 13.0382, null, null, null, null, null, null, null, 17.4264, 17.4264, null, 164.6412, 6.893, 6.9528, 6.9863, 6.9863, 6.9857, 7.6569, 7.6569], "Revenue Growth (%) 12 months": [null, null, null, null, null, 4.5, null, null, null, null, null, null, null, 15.6, 15.6, null, null, 13.6, 14.7, 14.7, 14.7, 14.7, 11.9, 11.9], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, 0.0, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, 13.1, null, null, null, null, null, null, null, 15.6, 15.6, null, null, 10.7, 7.9, 7.9, 7.9, 7.9, 7.2, 7.2], "DIFF NET INCOME % TTM": [null, null, null, null, null, 16.0331, null, null, null, null, null, null, null, 0.5629, 0.5629, null, null, -4.4079, -0.4979, -0.4961, -0.4961, -0.4961, 3.1963, 3.1963], "DIFF NET Margin %": [null, null, null, null, null, 1.033, null, null, null, null, null, null, null, -0.034, -0.034, null, null, -0.79, -0.788, -0.798, -0.798, -0.798, -0.538, -0.538], "Net Margin %_TTM": [null, null, null, null, null, 11.703, null, null, null, null, null, null, null, 11.756, 11.756, null, null, 11.0, 11.0, 10.99, 10.99, 10.99, 11.25, 11.25], "DIFF EPS TTM": [null, null, null, null, null, 17.4312, null, null, null, null, null, null, null, -0.3361, -0.3361, null, null, -6.6071, -0.5041, 0.3448, 0.3448, 0.3448, 3.6667, 3.6667], "EPS (Basic)TTM": [null, null, null, null, null, 0.545, null, null, null, null, null, null, null, 0.595, 0.595, null, null, 0.56, 0.5753, 0.58, 0.58, 0.58, 0.6, 0.6], "ThirdParty+FCF": [null, null, null, null, null, 192.6471, null, null, null, null, null, null, null, 127.11, 127.11, null, null, 14.7059, 14.7059, 29.4118, 29.4118, 29.4118, 44.1176, 44.1176]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

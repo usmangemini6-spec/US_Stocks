@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - TOMZ business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>TOMZ - TOMI Environmental Solutions Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">TOMI Environmental Solutions Inc &middot; 12 monthly snapshots (2025-10-28 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/TOMZ_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $2.29</span></h3><p><b>About TOMI Environmental Solutions, Inc.:</b> TOMI Environmental Solutions, Inc. provides disinfection and decontamination essentials in the United States and internationally.<br>Industrials / Pollution &amp; Treatment Controls; market cap $23M; listed on NasdaqCM as TOMZ.<br>Based in Frederick, MD, United States; about 20 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $2.29 (2026-12-02, NasdaqCM). <b>Buy below: $48.86.</b></p><p><b>Shariah status:</b> TOMZ: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$1M</b>: <b>burning cash</b>; net debt <b>$805,094</b> (EBITDA negative); profit margin -43.0%; return on equity -102.5%.</p><p><b>Growth:</b> revenue <b>+23.9%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.07</b> (forward P/E 19.1 / analysts&#x27; next-year EPS growth 271.4%): <b>cheap</b>. Forward P/E 19.1. The price is <b>29% below its 52-week high</b> ($3.24; low $1.21).</p><p><b>Cyclical:</b> <b>Yes</b> (Industrials). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Position in the cycle: middle (no extreme earnings move).</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$7.00</b> (+205.7% upside), 1 analysts. EPS-estimate trend (90 days): <b>+84.4%</b>.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt hold">HOLD</span>.</p><p><b>Risks:</b> <b>burning cash; high debt for its earnings; loss-making; very volatile (beta 2.0)</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only TOMZ is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>TOMZ (TOMI Environmental Solutions, Inc.)</b></td><td>$2.29</td><td>19.1</td><td>0.07</td><td>+23.9%</td><td>-$1M</td><td>$805,094</td><td>burning cash; high debt for its earnings; legal: data not available</td><td><b>BUY below $49</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold; buy below $49. No better Shariah-compliant stock found in its peer group. Buy below <b>$48.86</b>. Reasons: growth 271%, PEG 0.1, burning cash, earnings mixed. Risks: <b>burning cash; high debt for its earnings; loss-making; very volatile (beta 2.0)</b>.</p><p><b>Earnings:</b> last report <b>2026-05-08</b>; next report <b>not announced</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter missed the EPS estimate by 0.0%; beat in 0 of the last 4 quarters; this year&#x27;s EPS estimate raised +84.4% in 90 days; 1 analysts raised / 0 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-05-08</td><td>-0.12</td><td>-0.12</td><td>+0.0%</td></tr><tr><td>2026-03-31</td><td>-0.06</td><td>-0.27</td><td>-350.0%</td></tr><tr><td>2025-11-14</td><td>-0.03</td><td>-0.06</td><td>-100.0%</td></tr><tr><td>2025-08-14</td><td>-0.09</td><td>-0.18</td><td>-100.0%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+87.7%</b>, next year <b>+271.4%</b>; revenue growth this year <b>+111.8%</b>, next year <b>+52.2%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 3.0, null, 2.0, 2.0, null, null, null, 6.0, 5.0, 5.0, 5.0, 7.0, 7.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 1.0, null, 1.0, 1.0, null, null, null, 3.0, 2.0, 2.0, 2.0, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 1.0, null, 1.0, 1.0, null, null, null, 2.0, 2.0, 2.0, 2.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, -2.9846, null, -2.6664, -2.8362, null, null, null, -7.0028, -5.9501, -5.9501, -5.2062, -3.6627, -3.6627], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, -77.67, null, -69.7, -69.7, null, null, null, -56.69, -48.5, -48.5, -48.5, -43.88, -43.88], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 18.4615, null, 24.2308, 24.2308, null, null, null, 29.8718, 34.0385, 34.0385, 34.0385, 34.0385, 34.0385], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, -7.8205, null, 2.5641, 2.5641, null, null, null, 13.2051, 17.3718, 17.3718, 17.3718, 17.3718, 17.3718], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, -0.4911, null, -0.9849, -0.9849, null, null, null, -8.3016, -8.3048, -8.3048, -8.3048, -2.1589, -2.1589], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, -1.2513, null, -1.2951, -1.2951, null, -2146826273.0, null, -8.3439, -7.8445, -7.8445, -7.8445, -5.858, -5.858], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, -28.4, null, -28.4, -28.4, null, null, null, 70.2, 70.2, 70.2, 70.2, 83.5, 83.5], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, 0.0, 0.0, null, null, null, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, -70.0, null, -100.0, -100.0, null, null, null, 32.2, 32.2, 32.2, 32.2, 36.7, 36.7], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, -13.9038, null, -12.9152, -12.9152, null, null, null, 8.7034, 8.6667, 8.6667, 8.6667, 17.5235, 17.5235], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, -33.554, null, -8.821, -8.821, null, null, null, 16.751, 16.74, 16.74, 16.74, 23.47, 23.47], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, -91.404, null, -75.341, -75.341, null, null, null, -49.769, -49.78, -49.78, -49.78, -43.05, -43.05], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, -12.0, null, -9.5238, -9.5238, null, null, null, -7.6834, -8.1967, -8.1967, -8.1967, 0.0, 0.0], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, -0.25, null, -0.21, -0.21, null, null, null, -0.6065, -0.61, -0.61, -0.61, -0.56, -0.56], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 97.6982, null, 126.6624, 126.6624, null, null, null, 80.243, 102.11, 102.11, 102.11, 109.4629, 109.4629]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

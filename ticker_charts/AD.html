@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - AD business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>AD - Array Digital Infrastructure Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Array Digital Infrastructure Inc &middot; 10 monthly snapshots (2026-05-18 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/AD_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ow">OVERWEIGHT</span> <span class="muted">as of 2026-12-02 @ $28.13</span></h3><p><b>About Array Digital Infrastructure, Inc.:</b> Array Digital Infrastructure, Inc. owns and operates shared wireless communications infrastructure in the United States. The company deploys 5G and other wireless technologies through its 4,400 cell towers. It also leases tower space to tenants.<br>Communication Services / Telecom Services; market cap $2.43B; listed on NYSE as AD.<br>Based in Chicago, IL, United States; about 60 employees.</p><p><b>Rating:</b> <span class="rt ow">OVERWEIGHT</span> at $28.13 (2026-12-02, NYSE). <b>Buy below: $383.59 (current price is fine).</b></p><p><b>Shariah status:</b> AD: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Average.</b> free cash flow <b>$1.28B</b> (positive); net debt <b>$956M</b> (16.0x EBITDA); profit margin 291.8%; return on equity 32.5%.</p><p><b>Growth:</b> revenue <b>+14.3%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.11</b> (reported PEG): <b>cheap</b>. Forward P/E 29.9, trailing P/E 3.9. The price is <b>54% below its 52-week high</b> ($60.82; low $25.87).</p><p><b>Cyclical:</b> <b>No</b> (Communication Services, Telecom Services).</p><p><b>Analysts:</b> Analyst consensus <b>none</b>, mean target <b>$39.67</b> (+41.0% upside), 3 analysts.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt ow">OVERWEIGHT</span>.</p><p><b>Risks:</b> <b>high debt for its earnings</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only AD is shown; data as of 2026-12-02.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>AD (Array Digital Infrastructure, Inc.)</b></td><td>$28.13</td><td>29.9</td><td>0.11</td><td>+14.3%</td><td>$1.28B</td><td>$956M</td><td>high debt for its earnings; legal: data not available</td><td><b>BUY below $384</b></td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>.</p><p><b>Summary &amp; rating:</b> <span class="rt ow">OVERWEIGHT</span>. Buy now. No better Shariah-compliant stock found in its peer group. Buy below <b>$383.59</b>. Reasons: growth 201%, PEG 0.1, FCF positive, earnings good. Risks: <b>high debt for its earnings</b>.</p><p><b>Earnings:</b> last report <b>2026-11-06</b>; next report <b>2027-02-19</b>. Decision: <b>Good</b>, a good result: earnings support the stock - last quarter beat the EPS estimate by 107.7%; beat in 3 of the last 4 quarters; 1 analysts raised / 0 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt buy">BUY</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-06</td><td>0.38</td><td>0.79</td><td>+107.7%</td></tr><tr><td>2026-08-07</td><td>0.63</td><td>4.15</td><td>+564.0%</td></tr><tr><td>2026-05-08</td><td>3.69</td><td>2.06</td><td>-44.2%</td></tr><tr><td>2026-02-20</td><td>0.30</td><td>0.49</td><td>+62.4%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+200.7%</b>, next year <b>-87.3%</b>; revenue growth this year <b>+30.3%</b>, next year <b>-4.2%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 7.0, 7.0, null, null, null, 9.0, 9.0, 9.0, 9.0, 8.0, 8.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 3.0, 3.0, null, null, null, 5.0, 5.0, 5.0, 5.0, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 3.0, 3.0, null, null, null, 3.0, 3.0, 3.0, 3.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, -0.5684, -0.4353, null, null, null, 1.0164, 1.0487, 1.0487, 1.0989, 1.1345, 1.1345], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.6, 0.6, null, null, null, 0.03, 0.03, 0.03, 0.03, 0.18, 0.18], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 49.9359, 48.3333, null, null, null, 36.6667, 36.6667, 36.6667, 36.6667, 34.7436, 34.7436], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 11.0897, 9.4872, null, null, null, -12.9487, -12.9487, -12.9487, -12.9487, -11.6667, -11.6667], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, -80.4774, -80.4774, null, null, null, -76.8777, -76.893, -76.893, -76.893, -77.2073, -77.2073], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, 21.9444, 21.9444, null, 84.4173, null, 67.2256, 68.9587, 68.9587, 68.9686, 60.898, 60.898], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 7.0, 7.0, null, null, null, 101.1, 101.1, 101.1, 101.1, 73.3, 73.3], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -97.2, -97.2, null, null, null, -118.7, -118.7, -118.7, -118.7, -168.3, -168.3], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, -60.1, -60.1, null, null, null, -72.7, -72.7, -72.7, -72.6, -47.3, -47.3], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 76.538, 76.538, null, null, null, 60.9914, 60.9916, 60.9916, 60.9916, 52.794, 52.794], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, -10.597, -10.597, null, null, null, 72.264, 170.748, 170.748, 170.748, 101.248, 101.248], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 19.323, 19.323, null, null, null, 250.786, 349.27, 349.27, 349.27, 279.77, 279.77], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 76.3485, 76.3485, null, null, null, 60.767, 60.7648, 60.7648, 60.7648, 52.5105, 52.5105], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.41, 2.41, null, null, null, 8.6315, 8.63, 8.63, 8.63, 7.13, 7.13], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 94.9488, 94.9488, null, null, null, 102.3018, 102.3018, 102.3018, 102.3018, 124.1688, 124.1688]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

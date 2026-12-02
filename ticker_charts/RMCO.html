@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - RMCO business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>RMCO - Royalty Management Holding Corp</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Royalty Management Holding Corp &middot; 14 monthly snapshots (2025-10-22 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/RMCO_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt sell">SELL</span> <span class="muted">as of 2026-12-01 @ $2.02</span></h3><p><b>About Royalty Management Holding Corporation:</b> Royalty Management Holding Corporation, a royalty building company, acquires and develops assets in various markets environments. Its portfolio includes natural resources assets, including real estate and mining permits; patents; intellectual property; and emerging technologies.<br>Financial Services / Asset Management; market cap $31M; listed on NasdaqCM as RMCO.<br>Based in Fishers, IN, United States.</p><p><b>Rating:</b> <span class="rt sell">SELL</span> at $2.02 (2026-12-01, NasdaqCM). <b>Buy below: $7.87.</b></p><p><b>Shariah status:</b> RMCO: Shariah status data not available. <b>No comparable halal peer</b> found in the same sub-sector.</p><p><b>Quality:</b> <b>Weak.</b> free cash flow <b>-$670,157</b>: <b>burning cash</b>; net debt <b>$233,464</b> (EBITDA negative); profit margin -9.5%; return on equity -4.7%.</p><p><b>Growth:</b> revenue <b>+65.8%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 0.38</b> (forward P/E 67.3 / analysts&#x27; next-year EPS growth 175.0%): <b>cheap</b>. Forward P/E 67.3. The price is <b>60% below its 52-week high</b> ($5.00; low $1.74).</p><p><b>Cyclical:</b> <b>No</b> (Financial Services, Asset Management).</p><p><b>Analysts:</b> <b>No analyst coverage</b>: data not available.</p><p><b>Where I disagree:</b> There is <b>nothing to disagree with because no analyst covers it</b>. The data-based view is <span class="rt sell">SELL</span>.</p><p><b>Risks:</b> <b>burning cash; high debt for its earnings; loss-making; weak earnings trend</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> no Shariah-compliant peer in the same sub-sector, so only RMCO is shown; data as of 2026-12-01.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>RMCO (Royalty Management Holding Corporation)</b></td><td>$2.02</td><td>67.3</td><td>0.38</td><td>+65.8%</td><td>-$670,157</td><td>$233,464</td><td>burning cash; high debt for its earnings; legal: data not available</td><td><span class="rt sell">SELL</span> (avoid)</td></tr></tbody></table><p><b>Conclusion: No comparable Shariah-compliant stock found</b>, and RMCO is not recommended.</p><p><b>Summary &amp; rating:</b> <span class="rt sell">SELL</span> (avoid). Avoid. No better Shariah-compliant stock found in its peer group. Reasons: growth 175%, PEG 0.4, burning cash, earnings bad. Risks: <b>burning cash; high debt for its earnings; loss-making; weak earnings trend</b>.</p><p><b>Earnings:</b> last report <b>2026-03-31</b>; next report <b>not announced</b>. Decision: <b>Bad</b>, a bad result: earnings weaken the case - last quarter missed the EPS estimate by 200.0%; beat in 0 of the last 2 quarters. <b>Earnings view:</b> <span class="rt sell">SELL</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-03-31</td><td>0.03</td><td>-0.03</td><td>-200.0%</td></tr><tr><td>2025-11-13</td><td>0.04</td><td>-0.01</td><td>-125.0%</td></tr></tbody></table><p><b>Future growth (targets):</b> EPS growth this year <b>+20.0%</b>, next year <b>+175.0%</b>; revenue growth this year <b>+61.6%</b>, next year <b>+62.5%</b>.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, -2146826281.0, null, null, null, null, null, null, null, 3.0, 3.0, null, null, 5.0, 6.0, 6.0, 6.0, 6.0, 8.0, 8.0], "Salman MEGA 6 Score": [null, null, null, null, null, -2146826281.0, null, null, null, null, null, null, null, 1.0, 1.0, null, null, 2.0, 3.0, 3.0, 3.0, 3.0, 3.0, 3.0], "Salman Aggressive 4": [null, null, null, null, null, -2146826281.0, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0, 2.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, -0.7564, null, null, null, null, null, null, null, -1.2403, -1.2086, null, null, -1.1742, -1.159, -1.1591, -1.1591, -1.173, -1.1808, -1.1808], "ROIC %": [null, null, null, null, null, -2.4, null, null, null, null, null, null, null, -1.84, -1.84, null, null, -2.12, -2.12, -2.1, -2.1, -2.1, -2.09, -2.09], "Score TTM": [null, null, null, null, null, 75.8974, null, null, null, null, null, null, null, 52.4359, 52.4359, null, null, 55.0, 55.8333, 56.6667, 56.6667, 56.6667, 59.8718, 59.8718], "DIFF Score": [null, null, null, null, null, 17.9487, null, null, null, null, null, null, null, -2.8846, -2.8846, null, null, -0.3205, -4.359, -3.5256, -3.5256, -3.5256, -0.3205, -0.3205], "Earnings Power": [null, null, null, null, null, -0.5942, null, null, null, null, null, null, null, -0.9223, -0.9223, null, null, -0.9795, -0.9627, -0.9623, -0.9623, -0.9623, -1.0358, -1.0358], "Average Estimate": [null, null, null, null, null, 0.7355, null, null, null, null, null, null, null, -0.5527, -0.5527, null, -2146826281.0, -0.505, -0.399, -0.3978, -0.3978, -0.3978, -0.3725, -0.3725], "Revenue Growth (%) 12 months": [null, null, null, null, null, 284.8, null, null, null, null, null, null, null, 258.1, 258.1, null, null, 130.5, 130.5, 130.5, 130.5, 130.5, 82.3, 82.3], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, 0.0, null, null, null, null, null, null, null, -114.0, -114.0, null, null, -129.6, -147.8, -147.8, -147.8, -147.8, 0.0, 0.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, 11.0, null, null, null, null, null, null, null, -11.1, -11.1, null, null, -7.2, -7.7, -7.7, -7.7, -7.7, -7.1, -7.1], "DIFF NET INCOME % TTM": [null, null, null, null, null, -54.9407, null, null, null, null, null, null, null, -44.9659, -44.9659, null, null, -18.8616, -18.8508, -19.2222, -19.2222, -19.2222, 8.5075, 8.5075], "DIFF NET Margin %": [null, null, null, null, null, 4.55, null, null, null, null, null, null, null, -8.637, -8.637, null, null, 0.163, 0.158, 0.095, 0.095, 0.095, 5.145, 5.145], "Net Margin %_TTM": [null, null, null, null, null, -9.58, null, null, null, null, null, null, null, -23.327, -23.327, null, null, -14.527, -14.527, -14.59, -14.59, -14.59, -9.54, -9.54], "DIFF EPS TTM": [null, null, null, null, null, 0.0, null, null, null, null, null, null, null, -37.5, -37.5, null, null, -16.6667, -18.2125, -18.3333, -18.3333, -18.3333, 22.5, 22.5], "EPS (Basic)TTM": [null, null, null, null, null, -0.01, null, null, null, null, null, null, null, -0.08, -0.08, null, null, -0.06, -0.0593, -0.06, -0.06, -0.06, -0.04, -0.04], "ThirdParty+FCF": [null, null, null, null, null, 125.3197, null, null, null, null, null, null, null, 65.5371, 65.5371, null, null, 58.1841, 58.312, 58.312, 58.312, 58.312, 80.3708, 80.3708]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>
