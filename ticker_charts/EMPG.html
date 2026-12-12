@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - EMPG business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>EMPG - Empro Group Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div class="muted">Empro Group Inc &middot; 10 monthly snapshots (2026-05-18 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/EMPG_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt ssell">STRONG SELL</span> <span class="muted">as of 2026-12-12 @ $17.36</span></h3><p><b>About Empro Group:</b> Empro Group is a Malaysian producer and distributor of surgical face masks and cosmetics, selling mainly business-to-business (including large retailers such as Watsons) through its subsidiary EMP Solution, plus its own retail outlets.<br>Consumer Defensive / Household &amp; Personal Products; market cap not available (no current quote); NASDAQ: EMPG (halted).<br>Headquartered in Malaysia; number of employees not available.</p><p><b>Rating: STRONG SELL</b> at $17.36 (last sale before the halt, 2025-10-23; no current Yahoo quote). <b>Buy below: not applicable; not tradable.</b></p><p><b>Shariah status:</b> EMPG is <b>HALAL</b>. Peer ELF is also HALAL.</p><p><b>Quality:</b> Data not available for current free cash flow, debt or cash (Yahoo has no quote). The company is tiny: it raised only about $5.5M in its July 2025 IPO at $4.00 per share (1.375M shares). Moat: modest, B2B supply relationships in Malaysia.</p><p><b>Growth:</b> Data not available.</p><p><b>Price (PEG):</b> No valuation can be computed; no quote. The shares rose from the $4.00 IPO to about $17 within months, the pattern of a manipulated micro-cap rather than business value.</p><p><b>Cyclical:</b> Low (consumer essentials), but this is irrelevant to the main risk.</p><p><b>Analysts:</b> No coverage.</p><p><b>Where I disagree:</b> No consensus exists to disagree with.</p><p><b>Risks:</b> The SEC suspended trading from 9 to 22 October 2025 over possible manipulation by unidentified social-media posts; Nasdaq then halted the stock on 23 October 2025 pending information, and in July 2026 announced delisting on 27 July 2026 unless appealed, with the shares to stay halted. Shares may only trade OTC. A shareholder law firm announced an investigation of securities claims (May 2026).</p><p><b>Legal risk:</b> SEC trading suspension, Nasdaq halt and delisting notice; a securities-claims investigation was announced by a shareholder law firm (no filed lawsuit found).</p><p><b>Market stance:</b> Latest view of the well-known Wall Street strategist on the overall market is bullish (almost always so, lightly weighted); date unclear.</p><p><b>Peer comparison:</b></p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>EMPG (Empro Group)</b></td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td><td>SEC suspension, Nasdaq halt/delisting, investigation</td><td><span class="rt ssell">STRONG SELL</span></td></tr><tr><td>ELF (e.l.f. Beauty)</td><td>$114.96</td><td>27.4</td><td>2.62</td><td>51.4%</td><td>$280M</td><td>$0.6B</td><td>Valuation, tariffs; no legal issue found</td><td><span class="rt hold">HOLD</span></td></tr></tbody></table><p><b>Conclusion:</b> A better stock exists: e.l.f. Beauty (ELF) is a real, liquid, cash-generative cosmetics company (51% revenue growth, $280M FCF, PEG 2.62), whereas EMPG cannot be traded.</p><p><b>Summary &amp; rating:</b> <span class="rt ssell">STRONG SELL</span>. Trading is halted and delisting was announced after an SEC suspension for possible manipulation. A better stock is available: ELF (a cosmetics leader with real cash flow). Do not buy EMPG at any price while it is halted.</p><p><b>Earnings:</b> Last and next report dates not available (halted; no Yahoo data). No earnings table, estimates or trend available.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>n/a</td><td>n/a</td><td>n/a</td><td>n/a</td></tr></tbody></table><p><b>Decision: Bad.</b> No usable reporting and halted trading. <b>Earnings view: SELL.</b></p><p><b>Future growth (targets):</b> Data not available.</p><div class="muted">Automated opinion from public information, not financial advice.</div></div>
+<div class="grid" id="grid"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 6.0, 6.0, null, null, 6.0, -2146826273.0, -2146826273.0, -2146826273.0, null, -2146826273.0, -2146826273.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, 5.0, 5.0, null, null, 5.0, -2146826273.0, -2146826273.0, -2146826273.0, null, -2146826273.0, -2146826273.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, null, null, 2.0, 2.0, null, null, 2.0, -2146826273.0, -2146826273.0, -2146826273.0, null, -2146826273.0, -2146826273.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.2861, 0.2861, null, null, 0.2861, -2146826273.0, -2146826273.0, -2146826273.0, null, -2146826273.0, -2146826273.0], "ROIC %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 35.97, 35.97, null, null, 35.97, 40.56, 29.05, 29.05, null, 29.05, 29.05], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 31.859, 31.859, null, null, 31.859, 28.2692, 28.7179, 28.7179, null, 28.7179, 28.7179], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, null, null, -8.0128, -8.0128, null, null, -8.0128, -2146826273.0, -2146826273.0, -2146826273.0, null, -2146826273.0, -2146826273.0], "Earnings Power": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.7433, 0.7433, null, null, 0.7433, 1.0102, 1.0016, 1.0016, null, 1.0016, 1.0016], "Average Estimate": [null, null, null, null, null, null, null, null, null, null, null, null, null, 22.3273, 22.3273, null, -2146826273.0, 22.3273, -2146826273.0, -2146826273.0, -2146826273.0, null, -2146826273.0, -2146826273.0], "Revenue Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 0.0, 0.0, 0.0, 0.0, null, 0.0, 0.0], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 0.0, 0.0, 0.0, 0.0, null, 0.0, 0.0], "Book Value Growth (%) 12 months": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 0.0, 0.0, 0.0, 0.0, null, 0.0, 0.0], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.0, 0.0, null, null, 0.0, 0.0, -0.1333, -0.1333, null, -0.1333, -0.1333], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.004, 0.004, null, null, 0.004, 13.492, -0.009, -0.009, null, -0.009, -0.009], "Net Margin %_TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 13.694, 13.694, null, null, 13.694, 27.191, 13.69, 13.69, null, 13.69, 13.69], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 1.0753, 1.0753, null, null, 1.0753, 0.0, -3.3333, -3.3333, null, -3.3333, -3.3333], "EPS (Basic)TTM": [null, null, null, null, null, null, null, null, null, null, null, null, null, 0.093, 0.093, null, null, 0.093, 0.0925, 0.09, 0.09, null, 0.09, 0.09], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, null, null, 44.1176, 44.1176, null, null, 44.1176, 29.4118, 29.2199, 29.2199, null, 29.2199, 29.2199]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>
