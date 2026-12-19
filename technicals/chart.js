@@ -11,6 +11,8 @@
     grid: "#efe7da", ink: "#1f2937", muted: "#64748b", bg: "#fffdf9"
   };
   var VCOL = {"STRONG BUY": "#166534", "BUY": "#15803d", "NEUTRAL": "#64748b", "SELL": "#b91c1c", "STRONG SELL": "#7f1d1d"};
+  var DEFAULT_VIEW = {"1d": 252, "1wk": 261};   // bars shown when a chart opens: daily = last 1 year, weekly = 5 years
+  var MIN_VIEW = 20;                             // most zoomed-in view
   var LAYERS = [["structure", "Structure"], ["levels", "Support / Resistance"], ["channel", "Channel & trendlines"],
                 ["patterns", "Patterns"], ["fib", "Fibonacci"]];
 
@@ -25,7 +27,9 @@
       ".tchart .tc-btns button{border:1px solid #e7dcc8;background:#f6ecdc;border-radius:7px;padding:3px 10px;margin-left:4px;cursor:pointer;font-size:.8rem}" +
       ".tchart .tc-btns button[aria-pressed=true]{background:#1f2937;color:#fff;border-color:#1f2937}" +
       ".tchart .tc-layers{font-size:.78rem;color:#475569;margin:4px 0 6px}.tchart .tc-layers label{margin-right:12px;cursor:pointer}" +
-      ".tchart canvas{width:100%;height:520px;display:block}.tchart .tc-tip{font-size:.78rem;color:#334155;min-height:1.2em;margin-top:4px}" +
+      ".tchart canvas{width:100%;height:520px;display:block;cursor:grab;touch-action:pan-y}.tchart canvas.drag{cursor:grabbing}" +
+      ".tchart .tc-zoom{margin-left:10px}.tchart .tc-zoom button{min-width:30px}.tchart .tc-hint{color:#94a3b8;font-size:.72rem;margin-left:8px}" +
+      ".tchart .tc-tip{font-size:.78rem;color:#334155;min-height:1.2em;margin-top:4px}" +
       ".tchart .tc-v{display:inline-block;padding:1px 8px;border-radius:6px;color:#fff;font-weight:700;font-size:.75rem;margin-left:6px}" +
       ".tchart .tc-notes{font-size:.8rem;color:#334155;margin-top:6px;line-height:1.45}";
     document.head.appendChild(s);
@@ -44,12 +48,15 @@
 
   function build(box, d) {
     box.textContent = "";
-    var st = {tf: "1d", on: {structure: true, levels: true, channel: true, patterns: true, fib: true}};
+    var st = {tf: "1d", view: {}, on: {structure: true, levels: true, channel: true, patterns: true, fib: true}};
     var head = el("div", "tc-head"), left = el("div");
     var title = el("div", "tc-title"), sub = el("div", "tc-sub");
     left.appendChild(title); left.appendChild(sub); head.appendChild(left);
     var btns = el("div", "tc-btns"), bD = el("button", null, "Daily"), bW = el("button", null, "Weekly");
-    bD.type = bW.type = "button"; btns.appendChild(bD); btns.appendChild(bW); head.appendChild(btns);
+    bD.type = bW.type = "button"; btns.appendChild(bD); btns.appendChild(bW);
+    var zb = el("span", "tc-zoom"), bIn = el("button", null, "+"), bOut = el("button", null, "\u2212"), bReset = el("button", null, "Reset");
+    bIn.type = bOut.type = bReset.type = "button"; bIn.title = "Zoom in"; bOut.title = "Zoom out"; bReset.title = "Back to the default view";
+    zb.appendChild(bIn); zb.appendChild(bOut); zb.appendChild(bReset); btns.appendChild(zb); head.appendChild(btns);
     box.appendChild(head);
     var lay = el("div", "tc-layers");
     LAYERS.forEach(function (L) {
@@ -57,6 +64,7 @@
       cb.addEventListener("change", function () { st.on[L[0]] = cb.checked; draw(); });
       lb.appendChild(cb); lb.appendChild(document.createTextNode(" " + L[1])); lay.appendChild(lb);
     });
+    lay.appendChild(el("span", "tc-hint", "Scroll to zoom · drag to move · double-click to reset"));
     box.appendChild(lay);
     var cv = el("canvas"); box.appendChild(cv);
     var tip = el("div", "tc-tip"); box.appendChild(tip);
@@ -67,16 +75,47 @@
     bD.addEventListener("click", function () { setTf("1d"); });
     bW.addEventListener("click", function () { setTf("1wk"); });
     window.addEventListener("resize", function () { draw(); });
+    function setView(vs, n) {
+      var N = d[st.tf].bars.length;
+      n = Math.max(Math.min(MIN_VIEW, N), Math.min(N, Math.round(n)));
+      vs = Math.max(0, Math.min(N - n, Math.round(vs)));
+      st.view[st.tf] = [vs, vs + n - 1]; draw();
+    }
+    function zoom(f, anchor) {               // f < 1 zooms in; anchor = bar index kept in place
+      if (!geo) return;
+      var n2 = geo.n * f; if (anchor == null) anchor = geo.vs + geo.n - 1;
+      setView(anchor - (anchor - geo.vs) * n2 / geo.n, n2);
+    }
+    bIn.addEventListener("click", function () { zoom(1 / 1.5); });
+    bOut.addEventListener("click", function () { zoom(1.5); });
+    bReset.addEventListener("click", function () { delete st.view[st.tf]; draw(); });
+    cv.addEventListener("dblclick", function () { delete st.view[st.tf]; draw(); });
+    cv.addEventListener("wheel", function (ev) {
+      if (!geo) return; ev.preventDefault();
+      var r = cv.getBoundingClientRect();
+      zoom(ev.deltaY < 0 ? 1 / 1.2 : 1.2, geo.xi(ev.clientX - r.left));
+    }, {passive: false});
+    var drag = null;
+    function dragStart(x) { if (geo) drag = {x: x, vs: geo.vs, n: geo.n, w: geo.pw / geo.n}; }
+    function dragMove(x) { if (drag) setView(drag.vs + (drag.x - x) / drag.w, drag.n); }
+    cv.addEventListener("mousedown", function (ev) { dragStart(ev.clientX); cv.classList.add("drag"); ev.preventDefault(); });
+    window.addEventListener("mouseup", function () { drag = null; cv.classList.remove("drag"); });
+    cv.addEventListener("touchstart", function (ev) { if (ev.touches.length === 1) dragStart(ev.touches[0].clientX); }, {passive: true});
+    cv.addEventListener("touchmove", function (ev) { if (drag && ev.touches.length === 1) dragMove(ev.touches[0].clientX); }, {passive: true});
+    cv.addEventListener("touchend", function () { drag = null; });
     cv.addEventListener("mousemove", function (ev) {
       if (!geo) return;
+      if (drag) { dragMove(ev.clientX); return; }
       var r = cv.getBoundingClientRect(), i = Math.round(geo.xi(ev.clientX - r.left));
-      if (i < 0 || i >= geo.bars.length) { tip.textContent = ""; return; }
-      var b = geo.bars[i];
+      if (i < geo.vs || i > geo.vs + geo.n - 1) { tip.textContent = ""; return; }
+      var b = geo.all[i];
       tip.textContent = b[0] + "   O " + b[1] + "   H " + b[2] + "   L " + b[3] + "   C " + b[4];
     });
 
     function draw() {
-      var tfd = d[st.tf], a = tfd.a, bars = tfd.bars, n = bars.length, tfName = st.tf === "1d" ? "Daily" : "Weekly";
+      var tfd = d[st.tf], a = tfd.a, bars = tfd.bars, N = bars.length, tfName = st.tf === "1d" ? "Daily" : "Weekly";
+      if (!st.view[st.tf]) st.view[st.tf] = [Math.max(0, N - DEFAULT_VIEW[st.tf]), N - 1];
+      var vs = st.view[st.tf][0], ve = st.view[st.tf][1], n = ve - vs + 1;
       var v = a.verdict || {};
       title.textContent = d.t + " · " + tfName + " technical chart";
       if (v.verdict) {
@@ -90,23 +129,24 @@
       g.fillStyle = C.bg; g.fillRect(0, 0, W, H);
       var padL = 8, padR = 118, padT = 14, padB = 24, pw = W - padL - padR, ph = H - padT - padB;
       var idx = {}; bars.forEach(function (b, i) { idx[b[0]] = i; });
-      var first = bars[0][0];
+      var first = bars[vs][0];
       var lo = Infinity, hi = -Infinity;
-      bars.forEach(function (b) { if (b[3] < lo) lo = b[3]; if (b[2] > hi) hi = b[2]; });
+      for (var k = vs; k <= ve; k++) { if (bars[k][3] < lo) lo = bars[k][3]; if (bars[k][2] > hi) hi = bars[k][2]; }
       var span0 = hi - lo;
       function widen(y) { if (y != null && y > lo - 0.3 * span0 && y < hi + 0.3 * span0) { if (y < lo) lo = y; if (y > hi) hi = y; } }
       if (st.on.levels && a.strong_weak) { if (a.strong_weak.top) widen(a.strong_weak.top.level); if (a.strong_weak.bottom) widen(a.strong_weak.bottom.level); }
       if (st.on.patterns) (a.patterns || []).forEach(function (p) { widen(p.target); });
       var pad = (hi - lo) * 0.04; lo -= pad; hi += pad;
-      var xs = function (i) { return padL + (i + 0.5) * pw / n; };
+      var xs = function (i) { return padL + (i - vs + 0.5) * pw / n; };
       var ys = function (y) { return padT + (hi - y) / (hi - lo) * ph; };
-      geo = {bars: bars, xi: function (px) { return (px - padL) / (pw / n) - 0.5; }};
-      // x of a date: exact bar, or the nearest later bar; dates before the window clamp to the left edge
+      geo = {all: bars, vs: vs, n: n, pw: pw, xi: function (px) { return (px - padL) / (pw / n) - 0.5 + vs; }};
+      // x of a date: exact bar, or the nearest later bar; dates before the stored bars sit just off the left
+      // edge (drawing is clipped to the plot, so anything outside the visible window is simply cut off)
       function xd(date) {
         if (date in idx) return xs(idx[date]);
-        if (date < first) return padL;
-        for (var i = 0; i < n; i++) if (bars[i][0] >= date) return xs(i);
-        return xs(n - 1);
+        if (date < bars[0][0]) return xs(-1);
+        for (var i = 0; i < N; i++) if (bars[i][0] >= date) return xs(i);
+        return xs(N - 1);
       }
       // grid + price axis
       g.font = "11px Segoe UI, system-ui, sans-serif"; g.textBaseline = "middle";
@@ -118,13 +158,14 @@
       // date axis
       g.fillStyle = C.muted; g.textAlign = "center"; g.textBaseline = "top";
       var lastLab = "";
-      for (var i = 0; i < n; i += Math.max(1, Math.floor(n / 8))) {
+      for (var i = vs; i <= ve; i += Math.max(1, Math.floor(n / 8))) {
         var lab = bars[i][0].slice(0, 7); if (lab !== lastLab) { g.fillText(lab, xs(i), padT + ph + 6); lastLab = lab; }
       }
       g.save(); g.beginPath(); g.rect(padL, padT, pw + padR, ph); g.clip();
       // candles
       var cw = Math.max(1, pw / n * 0.6);
       bars.forEach(function (b, i) {
+        if (i < vs || i > ve) return;
         var col = b[4] >= b[1] ? C.up : C.down, x = xs(i);
         g.strokeStyle = col; g.lineWidth = 1; line(g, x, ys(b[2]), x, ys(b[3]));
         g.fillStyle = col; var y1 = ys(Math.max(b[1], b[4])), y2 = ys(Math.min(b[1], b[4]));
@@ -166,24 +207,24 @@
       // channel + trendlines
       if (st.on.channel) {
         var ch = a.channel;
-        if (ch && ch.start >= first) {
-          var x0 = xd(ch.start), x1 = xs(n - 1);
+        if (ch) {
+          var x0 = xd(ch.start), x1 = xs(N - 1);
           g.strokeStyle = C.ch; g.lineWidth = 1.8; line(g, x0, ys(ch.upper[0]), x1, ys(ch.upper[1])); line(g, x0, ys(ch.lower[0]), x1, ys(ch.lower[1]));
           g.lineWidth = 0.9; g.setLineDash([5, 4]); line(g, x0, ys(ch.mid[0]), x1, ys(ch.mid[1])); g.setLineDash([]);
           g.fillStyle = C.ch; g.textAlign = "left"; g.textBaseline = "bottom";
           g.fillText(cap(ch.type) + (ch.position_pct != null ? " · price at " + Math.round(ch.position_pct) + "%" : ""), x0 + 4, ys(ch.upper[0]) - 3);
         }
         (a.trendlines || []).forEach(function (tl) {
-          if (tl.anchor2 < first) return;
+          if (tl.end < first) return;
           var col = tl.type.indexOf("support") === 0 ? C.tlS : C.tlR;
-          g.strokeStyle = col; g.lineWidth = 1.3; line(g, xd(tl.start), ys(tl.y_start), xs(n - 1), ys(tl.y_end));
+          g.strokeStyle = col; g.lineWidth = 1.3; line(g, xd(tl.start), ys(tl.y_start), xs(N - 1), ys(tl.y_end));
           var sup = tl.type.indexOf("support") === 0;
           g.fillStyle = col; g.textAlign = "left"; g.textBaseline = sup ? "top" : "bottom";
           g.fillText((sup ? "Support" : "Resistance") + " trendline · " + tl.status, xd(tl.start) + 4, ys(tl.y_start) + (sup ? 4 : -4));
         });
       }
       // Fibonacci
-      if (st.on.fib && a.fibonacci && a.fibonacci.to.date >= first) {
+      if (st.on.fib && a.fibonacci) {
         var f = a.fibonacci, fx = Math.max(padL, xd(f.from.date));
         Object.keys(f.levels).forEach(function (k) {
           var yv = f.levels[k]; if (yv < lo || yv > hi) return;
@@ -196,12 +237,12 @@
       // chart patterns
       if (st.on.patterns) {
         (a.patterns || []).forEach(function (p) {
-          var col = p.direction === "bullish" ? C.bull : C.bear, pts = p.points.filter(function (q) { return q.date >= first; });
+          var col = p.direction === "bullish" ? C.bull : C.bear, pts = p.points;
           if (pts.length < 2) return;
           g.strokeStyle = col; g.lineWidth = 2; g.beginPath();
           pts.forEach(function (q, j) { var x = xd(q.date), yy = ys(q.price); if (j) g.lineTo(x, yy); else g.moveTo(x, yy); });
           g.stroke();
-          var nk = p.neckline; g.lineWidth = 1.2; g.setLineDash([6, 3]); line(g, xd(nk[0].date), ys(nk[0].price), xs(n - 1), ys(nk[1].price)); g.setLineDash([]);
+          var nk = p.neckline; g.lineWidth = 1.2; g.setLineDash([6, 3]); line(g, xd(nk[0].date), ys(nk[0].price), xs(N - 1), ys(nk[1].price)); g.setLineDash([]);
           if (p.target != null && p.target > lo && p.target < hi) {
             g.strokeStyle = col; g.lineWidth = 1; g.setLineDash([2, 2]); line(g, xd(pts[pts.length - 1].date), ys(p.target), right, ys(p.target)); g.setLineDash([]);
             g.fillStyle = col; g.textAlign = "right"; g.textBaseline = "bottom"; g.fillText("Target " + fmt(p.target), right - 4, ys(p.target) - 2);
@@ -213,8 +254,11 @@
       }
       g.restore();
       // last close marker
-      var lc = bars[n - 1][4]; g.fillStyle = lc >= bars[n - 1][1] ? C.up : C.down;
-      g.fillRect(right + 60, ys(lc) - 8, 56, 16); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(fmt(lc), right + 88, ys(lc));
+      var lc = bars[N - 1][4];
+      if (lc >= lo && lc <= hi) {
+        g.fillStyle = lc >= bars[N - 1][1] ? C.up : C.down;
+        g.fillRect(right + 60, ys(lc) - 8, 56, 16); g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(fmt(lc), right + 88, ys(lc));
+      }
       notesFor(a, tfName);
     }
 

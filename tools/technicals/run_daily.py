@@ -5,7 +5,7 @@ Plain Python on GitHub: no AI, no Claude tokens, no PC needed.
 Input : technicals/universe.json    - the Strategy 1-4 + Preferred (Shortlisted) tickers, written by the
                                       PC pipeline (export_technical_universe.py) and deployed with the site.
 Prices: Yahoo first, Stooq if Yahoo fails (tools/technicals/fetch.py); SPY as the relative-strength benchmark.
-Output: technicals/data/<TICKER>.json - bars to draw (daily ~2.5 years, weekly ~5 years) + the engine's
+Output: technicals/data/<TICKER>.json - bars to draw (daily and weekly ~5 years; the daily chart opens on the last 1 year) + the engine's
                                         reading for each timeframe; drawn by technicals/chart.js on the stock page.
         technicals/summary.json      - per ticker: TECHNICAL verdict (Daily), Tech Score, close, patterns.
                                        Read by the Strategy 1-4 and Preferred pages for the TECHNICAL column.
@@ -32,7 +32,7 @@ UNIVERSE = os.path.join(OUT, "universe.json")
 SUMMARY = os.path.join(OUT, "summary.json")
 CHANGES = os.path.join(OUT, "changes.json")
 BENCH = "SPY"
-SHOW_DAILY = 630        # daily bars drawn (~2.5 years); the engine itself uses all 5 years
+SHOW_DAILY = 1300       # daily bars stored: all ~5 years (same as weekly) so the chart can zoom out / scroll back; it OPENS on the last 1 year (chart.js)
 SHOW_WEEKLY = 261       # weekly bars drawn (~5 years)
 KEEP_CHANGE_DAYS = 60
 DROP_KEYS = ("swing_pivots", "internal_pivots")   # engine internals not needed by the page
