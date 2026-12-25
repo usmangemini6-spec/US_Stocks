@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - RFIL business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+#dlpdf{float:right;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:.85rem;font-weight:600;cursor:pointer}
+#dlpdf:hover{background:#1d4ed8}
+#printHeader{display:none}
+@media print{
+  #dlpdf,.sa-header,.chartslink,#grid{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{max-width:100%}
+  #printHeader{display:flex!important;align-items:center;gap:12px;border-bottom:2px solid #e7dcc8;padding-bottom:10px;margin-bottom:14px}
+  #printHeader img{height:44px;width:44px;object-fit:contain;border-radius:8px}
+  #printHeader .ph-url{font-size:.85rem;color:#2563eb}
+  #analysis{font-size:11pt;line-height:1.4}
+  .pt{font-size:9.5pt}
+  a{color:#000;text-decoration:none}
+}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>RFIL - RF Industries Ltd</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../strategy5.html">Strategy 5</a><a href="../strategy6.html">Strategy 6</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div id="printHeader">
+<img src="../LOGO.jpeg" alt="SAlgo logo">
+<div><div style="font-weight:700;font-size:1rem">SAlgo Stock Analysis</div><div class="ph-url"><a href="https://usmangemini6-spec.github.io/US_Stocks/ticker_charts/RFIL.html">https://usmangemini6-spec.github.io/US_Stocks/ticker_charts/RFIL.html</a></div></div>
+</div>
+<button id="dlpdf" onclick="window.print()">Download PDF</button>
+<div class="muted">RF Industries Ltd &middot; 15 monthly snapshots (2025-10-22 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/RFIL_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-25 @ $9.36</span></h3><p><b>About RF Industries, Ltd.:</b> RF Industries, Ltd. engages in the design, manufacture, and marketing of interconnect products and systems in the United States, Canada, Germany, China, and internationally.<br>Industrials / Electrical Equipment &amp; Parts; market cap $102M; listed on NasdaqGM as RFIL.<br>Based in San Diego, CA, United States; about 303 employees.</p><p><b>Rating:</b> <span class="rt hold">HOLD</span> at $9.36 (2026-12-24, NasdaqGM). <b>Buy below: price looks expensive for the growth on offer.</b></p><p><b>Shariah status:</b> RFIL is <b>HALAL</b>. Peers NEOV, CEPL, SKYX, ARQ are also HALAL.</p><p><b>Quality:</b> <b>Average.</b> free cash flow <b>$8M</b> (positive); net debt <b>$11M</b> (1.5x EBITDA); profit margin 8.5%; return on equity 19.0%.</p><p><b>Growth:</b> revenue <b>+9.7%</b> year on year (latest quarter); earnings <b>+2699.8%</b> year on year (latest quarter).</p><p><b>Price (PEG):</b> <b>PEG 10.77</b> (reported PEG): <b>expensive</b>. Forward P/E 12.1, trailing P/E 42.5. The price is <b>58% below its 52-week high</b> ($22.30; low $5.54).</p><p><b>Cyclical:</b> <b>Yes</b> (Industrials). Earnings swing with the cycle; a low P/E or PEG can mean peak earnings. Earnings up over 50% year on year: <b>possibly near a cycle peak</b>.</p><p><b>Analysts:</b> Analyst consensus <b>strong buy</b> (1.0 on a 1-5 scale), mean target <b>$13.75</b> (+46.9% upside), 2 analysts. EPS-estimate trend (90 days): <b>+4.5%</b>.</p><p><b>Where I disagree:</b> Analysts lean <b>strong buy</b>, but the data says <span class="rt hold">HOLD</span>: expensive on PEG; possible cycle peak.</p><p><b>Risks:</b> <b>expensive on PEG; possible cycle peak; price above fair value on PEG</b>.</p><p><b>Legal risk:</b> Data not available.</p><p><b>Market stance:</b> Data not available.</p><p><b>Peer comparison:</b> stocks in the same sub-sector (Industrial Products), all HALAL; data as of 2026-12-25.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>12M return</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>RFIL (RF Industries, Ltd.)</b></td><td>$9.36</td><td>+56.5%</td><td>12.1</td><td>10.77</td><td>+9.7%</td><td>$8M</td><td>$11M</td><td>expensive on PEG; possible cycle peak; legal: data not available</td><td><span class="rt hold">HOLD</span></td></tr><tr><td>NEOV (NeoVolta Inc.)</td><td>$1.34</td><td>-54.9%</td><td>2.1</td><td>0.01</td><td>-58.1%</td><td>-$20M</td><td>-$3M</td><td>burning cash; loss-making; legal: data not available</td><td><span class="rt sell">SELL</span></td></tr><tr><td>CEPL (Capstone Energy+, Inc.)</td><td>$2.72</td><td>n/a</td><td>neg.</td><td>n/a</td><td>-21.0%</td><td>-$8M</td><td>$12M</td><td>burning cash; loss-making; legal: data not available</td><td><span class="rt ssell">STRONG SELL</span></td></tr><tr><td>SKYX (SKYX Platforms Corp.)</td><td>$0.52</td><td>-77.6%</td><td>neg.</td><td>n/a</td><td>+7.4%</td><td>-$5M</td><td>$8M</td><td>burning cash; high debt for its earnings; legal: data not available</td><td><span class="rt ssell">STRONG SELL</span></td></tr><tr><td>ARQ (Arq, Inc.)</td><td>$3.10</td><td>-9.1%</td><td>206.7</td><td>1.47</td><td>+8.9%</td><td>$3M</td><td>$28M</td><td>loss-making; very volatile (beta 2.2); legal: data not available</td><td><span class="rt buy">BUY</span>, price is fair to buy</td></tr></tbody></table><p><b>Fundamentals vs Price:</b> RFIL is <b>+56.5%</b> over 12 months while the S&amp;P 500 is <b>+8.4%</b> (a gap of 48 points), ahead of what the numbers alone support: revenue growth +9.7%, positive free cash flow, PEG 10.77. <b>Company-specific:</b> its peers (NEOV, SKYX, ARQ) did much worse, median <b>-54.9%</b>. Forward evidence: EPS estimates +4.5% over 90 days.<br><b>Verdict:</b> <b>Running ahead of fundamentals</b>: the price has run ahead of earnings growth.</p><p><b>Conclusion: RFIL is the best or about equal in this peer group</b> on PEG, free cash flow and growth; no clearly better Shariah-compliant stock found.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Hold. No better Shariah-compliant stock found in its peer group. Reasons: growth 37%, PEG 10.8, FCF positive, earnings mixed. Risks: <b>expensive on PEG; possible cycle peak; price above fair value on PEG</b>.</p><p><b>Earnings:</b> last report <b>2026-12-21</b>; next report <b>2027-03-15</b>. Decision: <b>Mixed</b>, a mixed result: earnings neither support nor hurt the case - last quarter missed the EPS estimate by 0.0%; beat in 2 of the last 4 quarters; this year&#x27;s EPS estimate raised +4.5% in 90 days; 0 analysts raised / 2 cut estimates in 30 days. <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-12-21</td><td>0.20</td><td>0.20</td><td>+0.0%</td></tr><tr><td>2026-09-14</td><td>0.20</td><td>0.19</td><td>-5.0%</td></tr><tr><td>2026-06-15</td><td>0.09</td><td>0.14</td><td>+55.6%</td></tr><tr><td>2026-03-16</td><td>0.03</td><td>0.06</td><td>+100.0%</td></tr></tbody></table><p><b>Estimate revision:</b> EPS estimate this year $0.81 (90 days ago $0.78).</p><p><b>Margin trend (as of 2026-07-31):</b> gross margin <b>35.6%</b> (QoQ +0.5pp, YoY +1.7pp); operating margin <b>7.3%</b> (QoQ +2.0pp, YoY +3.7pp).</p><p><b>Future growth (targets):</b> EPS growth this year <b>+37.3%</b>, next year <b>n/a</b>; revenue growth this year <b>+9.8%</b>, next year <b>n/a</b>.</p></div>
+
+<div class="grid" id="grid"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, 8.0, null, null, null, null, null, 7.0, null, -2146826281.0, -2146826281.0, null, null, -2146826281.0, 11.0, 11.0, 11.0, 11.0, 11.0, 11.0], "Salman MEGA 6 Score": [null, null, null, null, null, 4.0, null, null, null, null, null, 3.0, null, -2146826281.0, -2146826281.0, null, null, -2146826281.0, 5.0, 5.0, 5.0, 5.0, 5.0, 5.0], "Salman Aggressive 4": [null, null, null, null, null, 3.0, null, null, null, null, null, 2.0, null, -2146826281.0, -2146826281.0, null, null, -2146826281.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, -0.6988, null, null, null, null, null, -0.5241, null, -0.6932, -0.8808, null, null, -0.771, -0.3637, -0.2044, -0.2044, -0.131, -0.0534, -0.0534], "ROIC %": [null, null, null, null, null, 1.61, null, null, null, null, null, 0.27, null, 0.87, 3.39, null, null, 3.39, 3.39, 7.75, 7.75, 7.75, 7.75, 7.75], "Score TTM": [null, null, null, null, null, 48.3974, null, null, null, null, null, 54.0385, null, 57.2436, 56.9872, null, null, 53.7821, 57.3718, 57.3718, 57.3718, 57.3718, 57.3718, 57.3718], "DIFF Score": [null, null, null, null, null, 13.3333, null, null, null, null, null, 4.0385, null, 7.2436, 6.9872, null, null, 3.7821, 3.2051, 3.2051, 3.2051, 3.2051, 3.2051, 3.2051], "Earnings Power": [null, null, null, null, null, 0.7574, null, null, null, null, null, 1.8417, null, 1.9189, 1.9429, null, null, 1.9429, 3.8686, 3.8739, 3.8739, 3.8739, 3.8739, 3.8739], "Average Estimate": [null, null, null, null, null, 2.4127, null, null, null, null, null, 5.3016, null, 5.4632, 2.5631, null, -2146826273.0, 2.5631, 4.9698, 6.6827, 6.6827, 6.6827, 6.6827, 6.6827], "Revenue Growth (%) 12 months": [null, null, null, null, null, 20.3, null, null, null, null, null, 20.9, null, 10.3, 7.1, null, null, 7.1, 7.4, 7.4, 7.4, 7.4, 7.4, 7.4], "Free Cash Flow Growth (%) 12 months": [null, null, null, null, null, -56.9, null, null, null, null, null, 73.7, null, 84.9, -71.3, null, null, -71.3, 59.9, 59.9, 59.9, 59.9, 59.9, 59.9], "Book Value Growth (%) 12 months": [null, null, null, null, null, 0.2, null, null, null, null, null, 1.7, null, 2.6, 6.1, null, null, 6.1, 9.0, 9.0, 9.0, 9.0, 9.0, 9.0], "DIFF NET INCOME % TTM": [null, null, null, null, null, 1863.9881, null, null, null, null, null, 0.0, null, 72.2222, 94.6198, null, null, 94.6198, 96.9313, 96.9262, 96.9262, 96.9262, 96.9262, 96.9262], "DIFF NET Margin %": [null, null, null, null, null, 9.73, null, null, null, null, null, 0.003, null, 0.246, 1.607, null, null, 1.607, 1.604, 2.737, 2.737, 2.737, 2.737, 2.737], "Net Margin %_TTM": [null, null, null, null, null, -0.44, null, null, null, null, null, 0.093, null, 0.336, 1.697, null, null, 1.697, 1.697, 2.83, 2.83, 2.83, 2.83, 2.83], "DIFF EPS TTM": [null, null, null, null, null, 3050.0, null, null, null, null, null, 50.0, null, 75.0, 92.8571, null, null, 92.8571, 96.8944, 96.9565, 96.9565, 96.9565, 96.9565, 96.9565], "EPS (Basic)TTM": [null, null, null, null, null, -0.02, null, null, null, null, null, 0.02, null, 0.04, 0.14, null, null, 0.14, 0.2254, 0.23, 0.23, 0.23, 0.23, 0.23], "ThirdParty+FCF": [null, null, null, null, null, 124.1688, null, null, null, null, null, 44.1176, null, 141.688, 51.4706, null, null, 51.4706, 73.2097, 73.2097, 73.2097, 73.2097, 73.2097, 73.2097]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

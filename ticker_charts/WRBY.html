@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - WRBY business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+#dlpdf{float:right;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:.85rem;font-weight:600;cursor:pointer}
+#dlpdf:hover{background:#1d4ed8}
+#printHeader{display:none}
+@media print{
+  #dlpdf,.sa-header,.chartslink,#grid{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{max-width:100%}
+  #printHeader{display:flex!important;align-items:center;gap:12px;border-bottom:2px solid #e7dcc8;padding-bottom:10px;margin-bottom:14px}
+  #printHeader img{height:44px;width:44px;object-fit:contain;border-radius:8px}
+  #printHeader .ph-url{font-size:.85rem;color:#2563eb}
+  #analysis{font-size:11pt;line-height:1.4}
+  .pt{font-size:9.5pt}
+  a{color:#000;text-decoration:none}
+}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>WRBY - Warby Parker Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../strategy5.html">Strategy 5</a><a href="../strategy6.html">Strategy 6</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div id="printHeader">
+<img src="../LOGO.jpeg" alt="SAlgo logo">
+<div><div style="font-weight:700;font-size:1rem">SAlgo Stock Analysis</div><div class="ph-url"><a href="https://usmangemini6-spec.github.io/US_Stocks/ticker_charts/WRBY.html">https://usmangemini6-spec.github.io/US_Stocks/ticker_charts/WRBY.html</a></div></div>
+</div>
+<button id="dlpdf" onclick="window.print()">Download PDF</button>
+<div class="muted">Warby Parker Inc &middot; 13 monthly snapshots (2024-09-20 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/WRBY_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-03 @ $23.05</span></h3><p><b>About Warby Parker:</b> Warby Parker sells prescription eyeglasses, sunglasses and contact lenses through about 300 retail stores and e-commerce in the US and Canada, with in-house eye exams and a new smart-glasses line.<br>Sector / industry: Healthcare / Medical Instruments &amp; Supplies; market cap about $2.9B; NYSE: WRBY.<br>Based in New York, NY; about 2,275 employees.</p><p><b>Rating: HOLD</b> at $23.05 (Yahoo, 2026-12-02). <b>Buy below: $20.</b></p><p><b>Shariah status:</b> WRBY is <b>HALAL</b>. Peer EYE is also HALAL (COO is not compliant and is not used).</p><p><b>Quality:</b> Thin but improving: trailing free cash flow is only about <b>$22M</b> on about $970M of revenue, but the company holds more cash ($288M) than debt ($265M, mostly leases), so the balance sheet is safe. The moat is the vertically integrated brand and direct-to-consumer model; margins are low (Q3 net income about $5.6M).</p><p><b>Growth:</b> Revenue grew <b>10.4%</b> in Q3 ($244.7M); full-year 2026 guidance is <b>$966-976M (+11-12%)</b>. Analysts see EPS of $0.42 this year and $0.63 next year (+50%). Q4 revenue guidance now includes up to a point of growth from the intelligent-eyewear launch (deliveries from mid-December), which is unproven.</p><p><b>Price (PEG):</b> Forward P/E is <b>36</b> and trailing P/E 384, so earnings are tiny. Using next year&#x27;s EPS of $0.63 (+50% growth), PEG is about <b>0.7</b>, but that rests on a big jump in margins. Price is 27% below the 52-week high of $31.75.</p><p><b>Cyclical:</b> Mildly cyclical (discretionary eyewear, but prescription demand is steady). Middle of the cycle; core customer growth is slowing and the next leg depends on new products and store openings.</p><p><b>Analysts:</b> Yahoo consensus <span class="rt buy">BUY</span>, mean target <b>$32.25</b> from 12 analysts. The 90-day trend: Q4 EPS estimate cut from $0.105 to $0.087 (6 downward revisions in 7 days), while full-year estimates rose slightly (FY26 $0.424 vs $0.420; FY27 $0.634 vs $0.615). Recent actions: UBS (Neutral) raised its target to $32; Citizens (Market Outperform) raised it to $40; BofA initiated at Buy in June.</p><p><b>Where I disagree:</b> Consensus sees about 40% upside to $32; I think that is too optimistic while the Q4 quarter estimate is being cut and the smart-glasses contribution is unproven. A fair entry is lower.</p><p><b>Risks:</b> Slowing core customer additions; heavy spend on smart glasses; competition from large eyewear retailers and online sellers; tariffs on frames made abroad; thin margins leave little room for error.</p><p><b>Legal risk:</b> No new 2026 class action or investigation found. A $1.95M California wage-and-hour settlement was paid in March 2026 (final accounting hearing December 2, 2026). An older trade-secret suit (Opternative) and website-chatbot privacy suits exist; a $1.5M HIPAA penalty was reported in 2025. Peer legal risk: Data not available.</p><p><b>Market stance:</b> The latest view of a leading Wall Street strategist is bullish, with a year-end 2027 S&amp;P 500 target near 8,700 (about 17% above the recent close), although the index entered a correction on Nov 20, 2026 after an AI-stock sell-off. The exact date of the note is unclear. This stance is almost always bullish, so it is weighted lightly here.</p><p><b>Peer comparison:</b> Listed eyewear peers that pass the Shariah screen are few (Cooper is not compliant), so only National Vision (EYE) is shown.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>WRBY (Warby Parker)</b></td><td>$23.05</td><td>36.3</td><td>~0.7 (FY27 EPS basis)</td><td>10.4%</td><td>$22M</td><td>net cash $23M</td><td>Slowing core growth, thin margins, privacy suits</td><td><span class="rt hold">HOLD</span></td></tr><tr><td>EYE (National Vision)</td><td>$17.95</td><td>15.5</td><td>0.13</td><td>4.8%</td><td>$77M</td><td>$628M</td><td>Debt, low growth, US consumer</td><td><span class="rt hold">HOLD</span> - cheaper but slower and more indebted</td></tr></tbody></table><p><b>Conclusion:</b> No clearly better stock exists in this narrow group. EYE is far cheaper (forward P/E 15.5 vs 36) but grows at 5% and carries $628M net debt; WRBY has faster growth and net cash but a high multiple that needs margin expansion.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Buy WRBY only below about <b>$20</b>; at $23.05 the 36x forward P/E already assumes a margin jump and the near-term estimates are being cut. No better Shariah-compliant alternative found in the eyewear group (EYE is cheaper but weaker on growth and debt). Main risks: slowing core customers, smart-glasses spend, tariffs.</p><p><b>Earnings:</b> Last report Nov 5, 2026; next report about Feb 25, 2027.</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-05</td><td>$0.09</td><td>$0.12</td><td>+30.2%</td></tr><tr><td>2026-08-06</td><td>$0.11</td><td>$0.15</td><td>+30.0%</td></tr><tr><td>2026-05-07</td><td>$0.11</td><td>$0.11</td><td>+3.8%</td></tr><tr><td>2026-02-26</td><td>$0.05</td><td>$0.02</td><td>-58.3%</td></tr></tbody></table><p>Revenue $244.7M (+10.4%); revenue vs estimate: Data not available. EPS-estimate trend (90 days): current year $0.424 vs $0.420; next year $0.634 vs $0.615; the current-quarter estimate was cut from $0.105 to $0.087, with 6 downward revisions in the last 30 days. Adjusted EBITDA ($28.6M) came in above guidance, but the quarter was weaker on some EPS measures, full-year revenue guidance was narrowed, and the intelligent-eyewear launch starts in mid-December. <b>Decision: Mixed</b> (adjusted profit beat, core growth slowing, near-term estimates cut). <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><p><b>Future growth (targets):</b> Company guides 2026 revenue to $966-976M (+11-12%) and adjusted EBITDA to $117-119M; intelligent eyewear is expected to scale in 2027. Analysts expect EPS growth of +99% this year and +50% next year, and revenue growth of +11.5% this year and +23% next year; a 5-year rate is Data not available.</p></div>
+
+<div class="grid" id="grid"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 10.0, null, 7.0, 7.0, null, null, 9.0, 9.0, 9.0, 9.0, 9.0, 10.0, 10.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 3.0, null, 3.0, 3.0, null, null, 5.0, 5.0, 5.0, 5.0, 5.0, 4.0, 4.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 2.0, null, 2.0, 2.0, null, null, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0, 4.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, -0.948, null, -0.864, -0.8488, null, null, -0.8931, -0.8922, -0.8813, -0.8813, -0.8797, -0.8766, -0.8766], "ROIC %": [null, null, -16.71, null, null, null, null, null, null, null, null, -1.06, null, -0.94, -0.94, null, null, 0.28, 0.28, 0.5, 0.5, 0.5, 0.55, 0.55], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 58.141, null, 63.141, 63.141, null, null, 57.3718, 67.6282, 67.6282, 67.6282, 67.6282, 70.8333, 70.8333], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, 11.0256, null, 0.8333, 0.8333, null, null, -4.9359, -0.7692, -0.7692, -0.7692, -0.7692, 2.4359, 2.4359], "Earnings Power": [null, null, 0.9197, null, null, null, null, null, null, null, null, 0.6576, null, 0.8528, 0.8528, null, null, 0.8545, 2.5531, 2.5537, 2.5537, 2.5537, 2.5776, 2.5776], "Average Estimate": [null, null, -4.7243, null, null, null, null, null, null, null, null, 1.3336, null, 3.8758, 3.8758, null, 535.2455, 2.8026, 2.9363, 2.9616, 2.9616, 2.9616, 2.8546, 2.8546], "Revenue Growth (%) 12 months": [null, null, 10.8, null, null, null, null, null, null, null, null, 11.0, null, 9.3, 9.3, null, null, 8.2, 8.7, 8.7, 8.7, 8.7, 8.4, 8.4], "Free Cash Flow Growth (%) 12 months": [null, null, 0.0, null, null, null, null, null, null, null, null, 13.3, null, -9.5, -9.5, null, null, -59.3, -59.0, -59.0, -59.0, -59.0, -44.3, -44.3], "Book Value Growth (%) 12 months": [null, null, 6.1, null, null, null, null, null, null, null, null, 8.1, null, 5.0, 5.0, null, null, 7.2, 7.2, 7.2, 7.2, 7.2, 7.5, 7.5], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, 2943.7936, null, -21.9168, -21.9168, null, null, 78.8039, 78.8039, 78.7984, 78.7984, 78.7984, 78.0321, 78.0321], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, 2.724, null, -0.039, -0.039, null, null, 0.659, 0.661, 0.662, 0.662, 0.662, 0.612, 0.612], "Net Margin %_TTM": [null, null, -6.376, null, null, null, null, null, null, null, null, 0.084, null, 0.151, 0.151, null, null, 0.849, 0.849, 0.85, 0.85, 0.85, 0.8, 0.8], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, 1800.0, null, 50.0, 50.0, null, null, 85.7143, 78.6284, 78.3333, 78.3333, 78.3333, 78.3333, 78.3333], "EPS (Basic)TTM": [null, null, -0.39, null, null, null, null, null, null, null, null, 0.01, null, 0.02, 0.02, null, null, 0.07, 0.0627, 0.06, 0.06, 0.06, 0.06, 0.06], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 162.0844, null, 43.798, 43.798, null, null, 73.2097, 94.9488, 94.9488, 94.9488, 94.9488, 73.2097, 73.2097]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

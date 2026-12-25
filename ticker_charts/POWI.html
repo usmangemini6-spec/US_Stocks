@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - POWI business analysis</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.wrap{max-width:1280px;margin:0 auto}
+.muted{color:#6b7280;font-size:.9rem;margin:6px 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+#analysis{overflow-x:auto;margin-bottom:16px;line-height:1.5;font-size:.9rem}#analysis p{margin:8px 0}.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem}.pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left}.pt th{background:#f6ecdc}
+.card h3{margin:0 0 8px;font-size:.95rem}
+.chartslink{font-weight:600;color:#2563eb;text-decoration:none}.chartslink:hover{text-decoration:underline}
+.card canvas{width:100%!important;height:220px!important}
+#dlpdf{float:right;background:#2563eb;color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:.85rem;font-weight:600;cursor:pointer}
+#dlpdf:hover{background:#1d4ed8}
+#printHeader{display:none}
+@media print{
+  #dlpdf,.sa-header,.chartslink,#grid{display:none!important}
+  body{background:#fff;padding:0}
+  .wrap{max-width:100%}
+  #printHeader{display:flex!important;align-items:center;gap:12px;border-bottom:2px solid #e7dcc8;padding-bottom:10px;margin-bottom:14px}
+  #printHeader img{height:44px;width:44px;object-fit:contain;border-radius:8px}
+  #printHeader .ph-url{font-size:.85rem;color:#2563eb}
+  #analysis{font-size:11pt;line-height:1.4}
+  .pt{font-size:9.5pt}
+  a{color:#000;text-decoration:none}
+}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="../index.html">
+    <img class="sa-logo" src="../LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>POWI - Power Integrations Inc</h1></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="../index.html">Screener</a><a href="../StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="../strategy1.html">Strategy 1</a><a href="../strategy2.html">Strategy 2</a><a href="../strategy3.html">Strategy 3</a><a href="../strategy4.html">Strategy 4</a><a href="../strategy5.html">Strategy 5</a><a href="../strategy6.html">Strategy 6</a><a href="../shortlisted.html">Preferred Stocks</a></div></div><a href="../performance.html">Performance</a><a href="../updates.html">Updates</a><a href="../cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="wrap">
+<div id="printHeader">
+<img src="../LOGO.jpeg" alt="SAlgo logo">
+<div><div style="font-weight:700;font-size:1rem">SAlgo Stock Analysis</div><div class="ph-url"><a href="https://usmangemini6-spec.github.io/US_Stocks/ticker_charts/POWI.html">https://usmangemini6-spec.github.io/US_Stocks/ticker_charts/POWI.html</a></div></div>
+</div>
+<button id="dlpdf" onclick="window.print()">Download PDF</button>
+<div class="muted">Power Integrations Inc &middot; 15 monthly snapshots (2024-06-06 &rarr; 2026-12-01) &middot; <a class="chartslink" href="../html_dashboards/POWI_dashboard.html">Charts</a></div>
+<div class="card" id="analysis"><h3>Business analysis <span class="rt hold">HOLD</span> <span class="muted">as of 2026-12-02 @ $43.78</span></h3><p><b>About Power Integrations, Inc.:</b> Power Integrations designs high-voltage analog and mixed-signal chips used in power conversion, including gallium nitride (GaN) chips for chargers, appliances, industrial and data-center power.<br>Technology sector, semiconductors; market cap about $2.45B; Nasdaq: POWI.<br>Based in San Jose, California; about 877 employees.</p><p><b>Rating: HOLD</b> at $43.78 (Yahoo, 2026-12-02). <b>Buy below: $40.</b></p><p><b>Shariah status:</b> POWI is <b>HALAL</b>. Peers NXPI, TXN, ON and MPWR are also <b>HALAL</b>.</p><p><b>Quality:</b> Free cash flow is about <b>$67M</b>; there is <b>no debt</b> and $288M of cash. Gross margin about 55%, but operating margin is only 10% (recently improving after cost cuts; Q4 non-GAAP margin guided 19-21%). Moat: a deep patent portfolio and strong position in high-voltage switchers, but a small company in a competitive field.</p><p><b>Growth:</b> Revenue growth is +5.5% (Q3 revenue $125.5M, +6%); Q4 guided to $118-126M. Analysts expect EPS +19% this year and +21% next year, mostly from margin recovery and GaN adoption rather than sales (revenue +7%, +9%). Channel inventory is about 11.8 weeks, above target, and will take several quarters to work down.</p><p><b>Price (PEG):</b> Yahoo PEG <b>0.37</b> (distorted by the cost-cut recovery); forward P/E <b>24.4</b> on about 20% EPS growth gives a PEG of about <b>1.2</b>. Price $43.78 is 52% below the 52-week high of $91.18 and 26% above the low.</p><p><b>Cyclical:</b> <b>Cyclical: yes (semiconductors, consumer appliances).</b> Appliance demand is weak and channel inventory is elevated, which places it in a mid-cycle digestion phase, earlier than a recovery. A rebound depends on destocking and on data-center and industrial products.</p><p><b>Analysts:</b> Yahoo gives no consensus rating; target mean $58.50 (+34%), 4 analysts. Estimates are mixed: this year EPS up ($1.39 to $1.49) but next year down ($1.87 to $1.79) over 90 days. Recent actions: Roth Capital initiated Buy ($52), Susquehanna Positive (target cut to $55), Needham Buy (target cut to $65).</p><p><b>Where I disagree:</b> Analyst targets ($52-65) assume a clean recovery; with channel inventory still high and Q4 guidance below consensus ($122M vs $124.4M), I think the near-term setup is flatter than they do.</p><p><b>Risks:</b> Consumer-appliance weakness, channel inventory, China competition, a long-running patent litigation record, semiconductor-cycle volatility, high beta (1.57).</p><p><b>Legal risk:</b> Searched: no 2026-dated lawsuit or investigation; the company has a long history of patent disputes as plaintiff and defendant (older cases only). Peers NXPI, TXN, ON, MPWR: none found.</p><p><b>Market stance:</b> The latest strategist views I could find (dated mid-2026; the newest date is unclear) are constructive, with year-end 2026 S&amp;P 500 targets roughly 7,100-8,250 and a 2027 path toward about 8,000-8,400, but with rising caution about a 3-6 month pullback, $100+ oil and sticky inflation. This stance is almost always bullish, so I weight it lightly.</p><p><b>Peer comparison:</b> NXPI (NXP), TXN (Texas Instruments), ON (onsemi) and MPWR (Monolithic Power) are Shariah-compliant analog and power peers.</p><table class="pt"><thead><tr><th>Ticker (Company)</th><th>Price</th><th>Fwd P/E</th><th>PEG</th><th>Rev growth</th><th>FCF</th><th>Net debt</th><th>Main risk (incl. legal)</th><th>Recommendation</th></tr></thead><tbody><tr><td><b>POWI (Power Integrations)</b></td><td>$43.78</td><td>24.4</td><td>0.37 (about 1.2 forward)</td><td>+5%</td><td>$0.07B</td><td>net cash $0.29B</td><td>Weak consumer demand, channel inventory</td><td><span class="rt hold">HOLD</span></td></tr><tr><td>NXPI (NXP)</td><td>$266.30</td><td>14.5</td><td>1.16</td><td>+19%</td><td>$4.09B</td><td>$7.0B</td><td>Auto cycle; China</td><td><span class="rt buy">BUY</span></td></tr><tr><td>TXN (Texas Instruments)</td><td>$287.21</td><td>24.4</td><td>49.5</td><td>+28%</td><td>$4.78B</td><td>$5.4B</td><td>Capex heavy</td><td><span class="rt hold">HOLD</span></td></tr><tr><td>ON (onsemi)</td><td>$70.76</td><td>15.0</td><td>17.8</td><td>+11%</td><td>$1.61B</td><td>$0.34B</td><td>Auto/industrial cycle</td><td><span class="rt buy">BUY</span></td></tr><tr><td>MPWR (Monolithic Power)</td><td>$1,382.12</td><td>29.6</td><td>2.22</td><td>+63%</td><td>$0.51B</td><td>net cash $1.07B</td><td>Valuation</td><td><span class="rt hold">HOLD</span></td></tr></tbody></table><p><b>Conclusion:</b> A better stock exists: <b>NXPI</b> trades at 14.5x forward earnings (vs 24.4x for POWI) with a PEG of 1.16, +19% revenue growth and $4.1B of free cash flow, though with $7.0B of net debt. ON is also cheaper (15.0x) with $1.6B of free cash flow and low net debt. POWI&#x27;s advantage is its debt-free balance sheet, but its growth is slower and its valuation higher.</p><p><b>Summary &amp; rating:</b> <span class="rt hold">HOLD</span>. Buy NXPI or ON instead: both are cheaper on forward earnings (14.5x and 15.0x vs 24.4x) with far stronger free cash flow. POWI has a debt-free balance sheet and a margin recovery, but revenue grows only 5%, appliance demand and channel inventory are weak, and Q4 guidance came in below consensus. Buy POWI below $40, or after channel inventory normalises.</p><p><b>Earnings:</b> Last report 2026-11-04; next report 2027-02-04 (estimated).</p><table class="pt"><thead><tr><th>Report date</th><th>EPS estimate</th><th>EPS actual</th><th>Surprise</th></tr></thead><tbody><tr><td>2026-11-04</td><td>0.42</td><td>0.46</td><td>+10.8%</td></tr><tr><td>2026-08-05</td><td>0.32</td><td>0.37</td><td>+15.8%</td></tr><tr><td>2026-05-07</td><td>0.24</td><td>0.25</td><td>+5.9%</td></tr><tr><td>2026-02-05</td><td>0.19</td><td>0.23</td><td>+19.5%</td></tr></tbody></table><p>Q3 revenue $125.5M (+6%) was in line with estimates; the Q4 revenue estimate is $122M (+18%). EPS-estimate trend (90 days): current quarter $0.40 to $0.42, next quarter $0.396, this year $1.39 to $1.49, next year $1.87 to $1.79; 30-day revisions for the current quarter 1 up, 1 down. The report beat on EPS through cost discipline, but Q4 revenue guidance ($118-126M) was below the $124.4M consensus.</p><p><b>Earnings decision:</b> <b>Mixed</b> (EPS beat and margin gains, but guidance below consensus and elevated channel inventory). <b>Earnings view:</b> <span class="rt hold">HOLD</span>.</p><p><b>Future growth (targets):</b> Company: Q4 revenue $118-126M, non-GAAP operating margin 19-21%, gross margin about 55%; management points to GaN, industrial and data-center products for growth. Analysts: EPS $1.49 this year (+19%) and $1.79 next year (+21%); revenue $475M (+7%) this year and $518M (+9%) next year. 5-year rate: data not available.</p></div>
+
+<div class="grid" id="grid"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = ["2024-06-06", "2024-08-19", "2024-09-20", "2025-09-12", "2025-09-14", "2025-10-22", "2025-10-23", "2025-10-28", "2025-11-03", "2026-01-01", "2026-01-02", "2026-03-01", "2026-04-22", "2026-05-18", "2026-07-09", "2026-07-15", "2026-07-28", "2026-08-28", "2026-09-29", "2026-10-10", "2026-10-13", "2026-11-03", "2026-11-29", "2026-12-01"];
+const series = {"Salman Score": [null, null, null, null, null, null, null, null, null, null, null, 4.0, null, 5.0, 5.0, null, null, 9.0, 9.0, 9.0, 9.0, 9.0, 11.0, 11.0], "Salman MEGA 6 Score": [null, null, null, null, null, null, null, null, null, null, null, 2.0, null, 2.0, 2.0, null, null, 3.0, 3.0, 3.0, 3.0, 3.0, 4.0, 4.0], "Salman Aggressive 4": [null, null, null, null, null, null, null, null, null, null, null, 1.0, null, 2.0, 2.0, null, null, 2.0, 2.0, 2.0, 2.0, 2.0, 3.0, 3.0], "UNDERVALUE / OVERVALUE": [null, null, null, null, null, null, null, null, null, null, null, -0.5835, null, -0.7295, -0.7791, null, null, -0.644, -0.6355, -0.628, -0.628, -0.5769, -0.5019, -0.5019], "ROIC %": [null, 5.56, null, null, null, null, null, null, null, null, null, 2.2, null, 2.43, 2.43, null, null, 4.7, 4.7, 7.6, 7.6, 7.6, 9.57, 9.57], "Score TTM": [null, null, null, null, null, null, null, null, null, null, null, 52.4359, null, 49.2308, 49.2308, null, null, 49.2308, 49.2308, 49.2308, 49.2308, 49.2308, 54.8718, 54.8718], "DIFF Score": [null, null, null, null, null, null, null, null, null, null, null, -4.1667, null, -7.3718, -7.3718, null, null, -7.3718, -5.0, -5.0, -5.0, -5.0, 0.641, 0.641], "Earnings Power": [null, 17.8295, null, null, null, null, null, null, null, null, null, 16.1232, null, 16.3774, 16.3774, null, null, 16.501, 16.9699, 16.975, 16.975, 16.975, 17.5047, 17.5047], "Average Estimate": [17.2379, 17.8383, null, null, null, null, null, null, null, null, null, 20.0221, null, 19.243, 19.243, null, 76.7626, 19.644, 18.5705, 18.558, 18.558, 18.558, 21.5327, 21.5327], "Revenue Growth (%) 12 months": [-24.9, -19.3, null, null, null, null, null, null, null, null, null, 7.4, null, 5.3, 5.3, null, null, 3.2, 3.1, 3.1, 3.1, 3.1, 2.9, 2.9], "Free Cash Flow Growth (%) 12 months": [-65.6, -30.3, null, null, null, null, null, null, null, null, null, 38.4, null, 18.1, 18.1, null, null, -2.8, -2.9, -2.9, -2.9, -2.9, 15.2, 15.2], "Book Value Growth (%) 12 months": [-2.4, -3.9, null, null, null, null, null, null, null, null, null, -7.8, null, -6.9, -6.9, null, null, -2.6, -2.6, -2.6, -2.6, -2.6, 2.7, 2.7], "DIFF NET INCOME % TTM": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, -33.0663, -33.0663, null, null, 11.8642, 11.8642, 11.8748, 11.8748, 11.8748, 50.6191, 50.6191], "DIFF NET Margin %": [null, null, null, null, null, null, null, null, null, null, null, 0.001, null, -1.26, -1.26, null, null, 0.598, 0.597, 0.599, 0.599, 0.599, 4.829, 4.829], "Net Margin %_TTM": [null, 10.383, null, null, null, null, null, null, null, null, null, 4.981, null, 3.72, 3.72, null, null, 5.578, 5.578, 5.58, 5.58, 5.58, 9.81, 9.81], "DIFF EPS TTM": [null, null, null, null, null, null, null, null, null, null, null, 0.0, null, -30.0, -30.0, null, null, 15.2174, 12.7518, 12.4444, 12.4444, 12.4444, 50.75, 50.75], "EPS (Basic)TTM": [null, 0.75, null, null, null, null, null, null, null, null, null, 0.39, null, 0.3, 0.3, null, null, 0.46, 0.4517, 0.45, 0.45, 0.45, 0.8, 0.8], "ThirdParty+FCF": [null, null, null, null, null, null, null, null, null, null, null, 43.798, null, 80.0512, 80.0512, null, null, 116.8159, 116.8159, 116.8159, 116.8159, 116.8159, 192.6471, 192.6471]};
+const colors = {"Salman Score": "#059669", "Salman MEGA 6 Score": "#2563eb", "Salman Aggressive 4": "#d97706", "UNDERVALUE / OVERVALUE": "#7c3aed", "ROIC %": "#0284c7", "Score TTM": "#ca8a04", "DIFF Score": "#dc2626", "Earnings Power": "#0d9488", "Average Estimate": "#e11d48", "Revenue Growth (%) 12 months": "#4f46e5", "Free Cash Flow Growth (%) 12 months": "#65a30d", "Book Value Growth (%) 12 months": "#16a34a", "DIFF NET INCOME % TTM": "#78350f", "DIFF NET Margin %": "#334155", "Net Margin %_TTM": "#155e75", "DIFF EPS TTM": "#be185d", "EPS (Basic)TTM": "#14532d", "ThirdParty+FCF": "#9a3412"};
+const grid = document.getElementById('grid');
+Object.keys(series).forEach(p => {
+  const card = document.createElement('div'); card.className = 'card';
+  card.innerHTML = '<h3></h3><canvas></canvas>'; card.querySelector('h3').textContent = p;
+  grid.appendChild(card);
+  new Chart(card.querySelector('canvas'), {
+    type: 'line',
+    data: { labels, datasets: [{ label: p, data: series[p], borderColor: colors[p], backgroundColor: colors[p],
+             spanGaps: true, tension: 0.25, pointRadius: 3, borderWidth: 2 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } },
+               scales: { x: { ticks: { maxTicksLimit: 8 } } } }
+  });
+});
+</script></body></html>

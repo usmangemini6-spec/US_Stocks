@@ -1,0 +1,78 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>SAlgo - 1304 - TASI Stock</title><style>
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:#faf6ef;color:#0f172a;margin:0;padding:24px}
+.sa-header,.card,.wrap{max-width:1400px;margin-left:auto;margin-right:auto}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:20px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.lock{max-width:460px}.lock input[type=password]{padding:8px 10px;border:1px solid #e7dcc8;border-radius:8px;width:220px}
+.lock button,.bar button{padding:8px 14px;border-radius:8px;border:1px solid #1f5f2a;background:#1f5f2a;color:#fff;font-weight:600;cursor:pointer}
+.muted{color:#64748b;font-size:.85rem} a{color:#0b5fa5;text-decoration:none;font-weight:600}
+.bar{display:flex;gap:14px;align-items:center;margin-bottom:12px;flex-wrap:wrap}.bar input,.bar select{padding:7px 10px;border:1px solid #e7dcc8;border-radius:8px}
+.tbl-wrap{overflow:auto;max-height:78vh} table{border-collapse:collapse;font-size:.82rem} .card table{width:100%}
+.card th,.card td{border:1px solid #e7dcc8;padding:6px 8px;text-align:left;vertical-align:top}
+.card th{background:#f6ecdc;font-size:.76rem;min-width:64px;position:sticky;top:0;z-index:3;cursor:pointer} .card tr:nth-child(even) td{background:#fdfaf4}
+td.n{text-align:right;white-space:nowrap}
+#st td:first-child,#st th:first-child{position:sticky;left:0;z-index:2;background:#fff;box-shadow:2px 0 0 #e7dcc8} #st th:first-child{z-index:4;background:#f6ecdc}
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+
+td.ba{width:25ch;min-width:25ch;max-width:25ch;font-size:.75rem;line-height:1.3;padding:4px 8px}.bal1{white-space:nowrap}
+.bat{width:25ch;max-width:25ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.babtn{cursor:pointer;border:1px solid #e7dcc8;background:#f6ecdc;border-radius:6px;padding:0 6px;font-weight:700;vertical-align:middle;line-height:1.2}
+.bapop{max-width:440px;white-space:normal;font-size:.85rem;line-height:1.4;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.bapop p{margin:8px 0}
+h3{color:#1f5f2a;margin-top:0}
+.hc{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:20px 28px;border-radius:12px;margin-bottom:20px;border:1px solid #e7dcc8;gap:12px;flex-wrap:wrap}
+.hc h2{margin:0;font-size:1.5rem} .hc p{margin:4px 0 0;font-size:.875rem;color:#64748b}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.tile{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:12px 14px} .tile>span{display:block;font-size:.75rem;color:#64748b}
+.tile b{font-size:1.2rem;display:block;margin:5px 0} .tile small{color:#64748b;font-size:.74rem}
+.ba-card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:18px 22px;margin-bottom:20px;overflow-x:auto;line-height:1.5;font-size:.9rem}
+.ba-card h3{margin:0 0 8px;font-size:1.05rem;color:#0f172a} .ba-card p{margin:8px 0}
+.pt{border-collapse:collapse;margin:8px 0;font-size:.82rem} .pt th,.pt td{border:1px solid #e7dcc8;padding:4px 10px;text-align:left} .pt th{background:#f6ecdc}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px} @media(max-width:900px){.two{grid-template-columns:1fr}}
+.pos{color:#15803d}.neg{color:#b91c1c}
+</style></head><body>
+<header class="sa-header"><a class="sa-brand" href="../index.html"><img class="sa-logo" src="../../LOGO.jpeg" alt="SAlgo logo">
+<div class="sa-title"><h1>1304 - TASI Stock</h1><p>Saudi Exchange (Tadawul) · Shariah-compliant stocks</p></div></a>
+<nav class="sa-nav"><a href="../index.html">Screener</a><a href="../preferred.html">Preferred Stocks</a><a href="../performance.html">Performance</a>
+<a href="../../index.html">US Stocks</a></nav></header>
+<div id="tasilock" class="card lock" style="display:none"><h2>Private page</h2><p>Type the TASI password to open it.</p><form id="tasif"><input id="tasipw" type="password" autocomplete="current-password" placeholder="Password"> <label><input id="tasirem" type="checkbox"> Remember on this device</label> <button type="submit">Open</button></form><div id="tasierr" style="color:#b91c1c;margin-top:8px"></div></div><div id="tasiapp" style="display:none"></div><script>window.TASI="v1.mnYVkZnPQTphZ1W9/OODLA==.oBJjUtbelcFtCPAh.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";</script><script>
+(function(){
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function keyFor(pw,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(salt),iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},true,['decrypt']);}
+async function open(pw,fromStore){
+ const [v,s,n,c]=window.TASI.split('.'); let key;
+ const cached=sessionStorage.getItem('tasik_'+s);
+ if(fromStore&&cached){key=await crypto.subtle.importKey('raw',b64(cached),'AES-GCM',true,['decrypt']);} else {key=await keyFor(pw,s);}
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(n)},key,b64(c));
+ const raw=new Uint8Array(await crypto.subtle.exportKey('raw',key)); sessionStorage.setItem('tasik_'+s,btoa(String.fromCharCode(...raw)));
+ const box=document.getElementById('tasiapp'); box.innerHTML=new TextDecoder().decode(pt);
+ box.querySelectorAll('script').forEach(o=>{const x=document.createElement('script');x.textContent=o.textContent;o.replaceWith(x);});
+ document.getElementById('tasilock').style.display='none'; box.style.display='block';
+}
+const s=window.TASI.split('.')[1], saved=localStorage.getItem('tasipw');
+(sessionStorage.getItem('tasik_'+s)?open(null,true):saved?open(saved,false):Promise.reject()).catch(()=>{document.getElementById('tasilock').style.display='block';});
+document.getElementById('tasif').addEventListener('submit',async ev=>{ev.preventDefault();const pw=document.getElementById('tasipw').value;
+ try{await open(pw,false); if(document.getElementById('tasirem').checked) localStorage.setItem('tasipw',pw);}catch(x){document.getElementById('tasierr').textContent='Wrong password.';}});
+})();
+</script></body></html>
