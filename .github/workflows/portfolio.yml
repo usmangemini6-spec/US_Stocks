@@ -1,0 +1,57 @@
+name: Portfolio
+
+# Private portfolio (password-locked portfolio.html). Three ways this runs:
+#  - Buy / Sell / Close pressed on the locked page -> "request" input (encrypted with the portfolio
+#    password, so this public log never shows what was traded) -> tools/portfolio/trade.py
+#  - every weekday after the daily prices job, and whenever the PC publishes new data
+#    (tools/portfolio/universe.enc) -> tools/portfolio/update_portfolio.py
+# Needs the repository secret PORTFOLIO_PASSWORD (same password as on the PC); skipped without it.
+# Two jobs at once: the loser of the push re-reads the latest files and runs again (requests are
+# saved with an id, so a trade is never counted twice).
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: "Encrypted trade request (sent by the locked page)"
+        required: false
+        default: ""
+  schedule:
+    - cron: "50 22 * * 1-5"
+  push:
+    branches: [main]
+    paths:
+      - "tools/portfolio/universe.enc"
+      - "tools/portfolio/*.py"
+      - "tools/cycles/site_layout.py"
+
+permissions:
+  contents: write
+
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance cryptography
+      - name: Update portfolio
+        env:
+          PORTFOLIO_PASSWORD: ${{ secrets.PORTFOLIO_PASSWORD }}
+          REQUEST: ${{ inputs.request }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          for attempt in 1 2 3 4 5; do
+            if [ -n "$REQUEST" ]; then python tools/portfolio/trade.py; else python tools/portfolio/update_portfolio.py; fi
+            for f in portfolio.html tools/portfolio/trades.enc; do if [ -f "$f" ]; then git add "$f"; fi; done
+            if git diff --cached --quiet; then echo "No change to commit."; exit 0; fi
+            git commit -q -m "Portfolio update $(date -u +%F)"
+            if git push -q origin HEAD:main; then echo "Pushed."; exit 0; fi
+            echo "Someone else pushed first - retrying with the latest files ($attempt)."
+            sleep $((attempt * 7))
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          echo "Could not push after 5 tries."
+          exit 1

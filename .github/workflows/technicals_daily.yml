@@ -1,0 +1,43 @@
+name: Daily technicals
+
+# Every weekday after the US market close (23:15 UTC = 02:15 Riyadh, Tue-Sat), after Daily prices:
+# fetches daily + weekly prices for the Strategy 1-4 and Preferred stocks (technicals/universe.json,
+# written by the PC pipeline) and runs the SAlgo technical engine (tools/technicals/run_daily.py).
+# Writes technicals/data/<TICKER>.json (charts on the stock pages), technicals/summary.json
+# (TECHNICAL column, Daily) and technicals/changes.json. Plain Python: no AI, no Claude tokens.
+# Prices: Yahoo first, Stooq if Yahoo fails.
+on:
+  schedule:
+    - cron: "15 23 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: technicals-daily
+  cancel-in-progress: false
+
+jobs:
+  technicals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance
+      - run: python tools/technicals/run_daily.py
+      - name: Commit if changed
+        run: |
+          git add technicals/data technicals/summary.json technicals/changes.json
+          if git diff --cached --quiet; then
+            echo "No change to commit."
+          else
+            git config user.name "github-actions"
+            git config user.email "github-actions@users.noreply.github.com"
+            git commit -m "Daily technicals $(date -u +%F)"
+            git pull --rebase origin main
+            git push
+          fi

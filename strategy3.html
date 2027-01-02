@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAlgo - Strategy 3</title>
+<style>
+
+/* ---- SAlgo shared header (site_layout.py) ---- */
+.sa-header{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+  background:#fdf8f1;border:1px solid #efe4d2;border-radius:12px;padding:10px 24px;margin:0 0 20px 0;
+  font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif;box-sizing:border-box}
+.sa-brand{display:flex;align-items:center;gap:14px;min-width:0;text-decoration:none}
+.sa-logo{height:56px;width:56px;object-fit:contain;border-radius:8px;background:#fff;flex:0 0 auto}
+.sa-title{display:flex;flex-direction:column;min-width:0}
+.sa-title h1{margin:0;font-size:1.3rem;font-weight:700;color:#1f5f2a;line-height:1.2}
+.sa-title p{margin:2px 0 0 0;font-size:.85rem;color:#6b7280}
+.sa-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sa-nav a{color:#1f2937;text-decoration:none;font-size:1.02rem;font-weight:500;padding:8px 14px;
+  border-radius:8px;white-space:nowrap;transition:color .15s,background .15s}
+.sa-nav a:hover{color:#a8650a;background:#f6ecdc}
+.sa-nav a.sa-active{color:#a8650a;font-weight:600}
+@media (max-width:760px){
+  .sa-header{padding:10px 14px}
+  .sa-nav{width:100%;overflow-x:auto;flex-wrap:nowrap}
+  .sa-nav a{padding:6px 10px;font-size:.95rem}
+  .sa-logo{height:44px;width:44px}
+}
+
+.rt{display:inline-block;padding:1px 8px;border-radius:6px;font-weight:700;font-size:.72rem;color:#fff}.rt.ow{background:#15803d}.rt.buy{background:#65a30d}.rt.hold{background:#ca8a04}.rt.sell{background:#ea580c}.rt.ssell{background:#b91c1c}.bb{color:#6b7280;font-size:.72rem;margin-top:3px}
+td.ba{width:25ch;min-width:25ch;max-width:25ch;font-size:.75rem;line-height:1.3;padding:4px 8px}.bal1{white-space:nowrap}.bat{width:25ch;max-width:25ch;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.babtn{cursor:pointer;border:1px solid #e7dcc8;background:#f6ecdc;border-radius:6px;padding:0 6px;font-weight:700;vertical-align:middle;line-height:1.2}.bapop{max-width:440px;white-space:normal;font-size:.85rem;line-height:1.4;border:1px solid #e7dcc8;border-radius:12px;padding:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}.bapop p{margin:8px 0}
+td a{color:#0b5fa5;text-decoration:none;font-weight:600} td a:hover{text-decoration:underline}
+td.sr-y{font-weight:700;color:#15803d}
+td.os-buy{font-weight:700;color:#15803d}td.os-dontbuy{font-weight:700;color:#b91c1c}td.os-review{color:#6b7280}
+body{font-family:'Segoe UI','Inter',system-ui,sans-serif;background:#faf6ef;color:#1f2937;margin:0;padding:24px}
+.card{background:#fff;border:1px solid #e7dcc8;border-radius:12px;padding:20px;max-width:1280px;margin:0 auto 20px auto;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.sa-header{max-width:1280px;margin-left:auto;margin-right:auto}
+.muted{color:#6b7280;font-size:.9rem}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.85rem} th,td{border:1px solid #e7dcc8;padding:8px 10px;text-align:left}
+th{background:#f6ecdc;white-space:nowrap} tr:nth-child(even) td{background:#fdfaf4}
+td:first-child,th:first-child{position:sticky;left:0;z-index:2;box-shadow:2px 0 0 #e7dcc8} td:first-child{background:#fff} tr:nth-child(even) td:first-child{background:#fdfaf4} th:first-child{background:#f6ecdc;z-index:3}
+.badge{display:inline-block;background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;border-radius:8px;padding:4px 12px;font-weight:700;font-size:.8rem}
+
+th.sortable{cursor:pointer;user-select:none;position:relative;padding-right:26px!important}th.sortable:hover{background:#efe2c8}th.sortable::before,th.sortable::after{position:absolute;right:9px;display:block;font-size:.7em;line-height:1;opacity:.2;color:#334155}th.sortable::before{content:'\25B2';bottom:50%;margin-bottom:1px}th.sortable::after{content:'\25BC';top:50%;margin-top:1px}th.sortable.asc::before,th.sortable.desc::after{opacity:1}
+</style></head><body>
+
+<header class="sa-header">
+  <a class="sa-brand" href="index.html">
+    <img class="sa-logo" src="LOGO.jpeg" alt="SAlgo logo">
+    <div class="sa-title"><h1>Strategy 3</h1><p>Turnaround improving - POTENTIAL TURNAROUND stocks whose valuation is getting better</p></div>
+  </a>
+  <nav class="sa-nav" aria-label="SAlgo pages"><style>.sa-dd{position:relative;display:inline-block}.sa-ddbtn{font:inherit;font-size:1.02rem;font-weight:500;color:#1f2937;background:none;border:0;cursor:pointer;padding:8px 14px;border-radius:8px;white-space:nowrap;font-family:'Segoe UI','Inter',system-ui,-apple-system,sans-serif}.sa-ddbtn:after{content:'';display:inline-block;margin-left:7px;vertical-align:3px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0}.sa-dd:hover .sa-ddbtn,.sa-ddbtn:focus-visible{color:#a8650a;background:#f6ecdc}.sa-ddbtn.sa-active{color:#a8650a;font-weight:600}.sa-ddmenu{display:none;position:absolute;left:0;top:100%;z-index:1000;min-width:200px;padding:6px;margin-top:2px;background:#fdf8f1;border:1px solid #efe4d2;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.sa-dd:hover .sa-ddmenu,.sa-dd:focus-within .sa-ddmenu,.sa-dd.open .sa-ddmenu{display:block}.sa-dd:before{content:'';position:absolute;left:0;right:0;top:100%;height:6px}.sa-nav .sa-ddmenu a{display:block;margin:1px 0}@media (max-width:760px){.sa-ddmenu{position:fixed;left:12px;right:12px;top:auto}}</style><a href="index.html">Screener</a><a href="StockAnalysis.html">Stock Analysis</a><div class="sa-dd"><button type="button" class="sa-ddbtn sa-active" aria-haspopup="true" onclick="this.parentNode.classList.toggle('open')">Strategies</button><div class="sa-ddmenu"><a href="strategy1.html">Strategy 1</a><a href="strategy2.html">Strategy 2</a><a href="strategy3.html" class="sa-active" aria-current="page">Strategy 3</a><a href="strategy4.html">Strategy 4</a><a href="strategy5.html">Strategy 5</a><a href="strategy6.html">Strategy 6</a><a href="rule1.html">RULE1</a><a href="blockbuster.html">BLOCKBUSTER</a><a href="shortlisted.html">Preferred Stocks</a></div></div><a href="performance.html">Performance</a><a href="updates.html">Updates</a><a href="cycles/index.html">Cycles</a></nav>
+</header>
+
+<div class="card">
+<div class="muted">Generated: 2026-12-31 14:58:06</div>
+<p><span class="badge">Strategy 3 - TURNAROUND IMPROVING (Salman Score&ge;10, BUY SUGGESTION = POTENTIAL TURNAROUND or NEUTRAL, Undervalue/Overvalue up &ge;0.10 and &gt; -1)</span></p>
+<p class="muted">Stocks compared with the previous list: 1025 | Stocks selected: 2</p>
+<div class="tbl-wrap"><table><thead><tr><th>StockName</th><th>Sector</th><th>Overall Stance</th><th>SALGO Recomendation</th><th>BUY SUGGESTION</th><th>UNDERVALUE / OVERVALUE</th><th>ThirdParty Valuation</th><th>Analyst Rating</th><th>Price Target</th><th>Business Analysis</th><th>TECHNICAL (Daily)</th><th>ValPrev</th><th>ValChange</th><th>Baseline Date</th><th>Salman Score</th><th>Salman MEGA 
+6 Score</th><th>Salman Aggressive 4</th><th>Exchange</th><th>Currency</th><th>Current Price</th><th>Day's Change %</th><th>ThirdParty Score</th><th>Note</th><th>Estimated ThirdParty Value for Next 12 Month</th><th>Estimated ThirdParty Value for Next FY2 End</th><th>Estimated ThirdParty Value for Next FY3 End</th><th>ThirdParty Value Rank</th><th>ThirdParty Score (10y Low)</th><th>ThirdParty Value Change %</th><th>Number of Analyst Ratings</th><th>Price Target Low</th><th>Price Target Upside %</th><th>Target Price</th><th>Estimated ThirdParty Value for Next FY1 End</th></tr></thead><tbody><tr><td><a href="ticker_charts/LB.html" title="Charts for LB">LB - LandBridge Co LLC</a></td><td>Energy</td><td class="os os-buy">BUY</td><td class="sr">-</td><td>POTENTIAL TURNAROUND</td><td>-0.153</td><td>No Data: Cannot Be Evaluated</td><td>Outperform</td><td>93.75</td><td class="ba"><div class="bal1"><span class="rt hold">HOLD</span> <button type="button" class="babtn" popovertarget="ba-LB" title="Show description">...</button></div><div class="bat">Hold; buy below $70. Nar…</div><div popover id="ba-LB" class="bapop"><div><span class="rt hold">HOLD</span> <b>LandBridge Co LLC</b></div><p>Hold; buy below $70. Narrow moat (scarce Delaware Basin land, 90% EBITDA margin), revenue +39%, but price near 52-week high and leverage 3.0x. Better stock exists (BSM): see full analysis.</p><div class="bb">70</div><div class="bb">As of 2026-12-25 @ $83.02 <a href="ticker_charts/LB.html#analysis">full analysis</a></div></div></td><td class="tech" data-t="LB">-</td><td>-1.39</td><td>1.237</td><td>2026-12-01</td><td>10</td><td>4</td><td>4</td><td>NYSE</td><td>USD</td><td>83.02</td><td>1.31</td><td>24</td><td></td><td>0</td><td>0</td><td>0</td><td>0</td><td>17</td><td>0</td><td>9</td><td>80</td><td>12.92</td><td></td><td>0</td></tr>
+<tr><td><a href="ticker_charts/SYK.html" title="Charts for SYK">SYK - Stryker Corp</a></td><td>Healthcare</td><td class="os os-buy">BUY</td><td class="sr">-</td><td>POTENTIAL TURNAROUND</td><td>-0.009</td><td>Significantly Undervalued</td><td>Outperform</td><td>341.11</td><td class="ba"><div class="bal1"><span class="rt hold">HOLD</span> <button type="button" class="babtn" popovertarget="ba-SYK" title="Show description">...</button></div><div class="bat">Hold; buy below $280. Qu…</div><div popover id="ba-SYK" class="bapop"><div><span class="rt hold">HOLD</span> <b>Stryker Corporation</b></div><p>Hold; buy below $280. Quality medtech with 7.7% organic growth, but guidance cut, estimates falling and a new class action. Better value exists (MDT): see full analysis.</p><div class="bb">280</div><div class="bb">As of 2026-12-27 @ $298.98 <a href="ticker_charts/SYK.html#analysis">full analysis</a></div></div></td><td class="tech" data-t="SYK">-</td><td>-0.113</td><td>0.105</td><td>2026-12-01</td><td>11</td><td>3</td><td>2</td><td>NYSE</td><td>USD</td><td>298.98</td><td>1.2</td><td>98</td><td></td><td>455.55</td><td>455.55</td><td>486.99</td><td>8</td><td>84</td><td>1.25</td><td>34</td><td>265</td><td>14.09</td><td></td><td>425.83</td></tr>
+</tbody></table></div></div>
+
+<script src="technicals/column.js"></script>
+
+<script>
+(function () {
+  function val(td) {
+    var t = (td.getAttribute('data-sort') || td.textContent || '').trim();
+    var n = parseFloat(t.replace(/[$,%+\s,]/g, ''));
+    return {t: t, n: (isNaN(n) || !/^[-+$\d.,%\s]+$/.test(t.replace(/^\s+|\s+$/g, ''))) ? null : n};
+  }
+  document.querySelectorAll('.tbl-wrap table').forEach(function (table) {
+    var tbody = table.tBodies[0];
+    if (!tbody || (tbody.rows.length === 1 && tbody.rows[0].cells.length === 1)) return;   // "No stocks" row
+    var ths = table.tHead.rows[0].cells;
+    Array.prototype.forEach.call(ths, function (th, col) {
+      th.classList.add('sortable');
+      th.title = 'Click to sort';
+      th.addEventListener('click', function () {
+        var dir = th.classList.contains('asc') ? 'desc' : 'asc';
+        Array.prototype.forEach.call(ths, function (o) { o.classList.remove('asc', 'desc'); });
+        th.classList.add(dir);
+        var rows = Array.prototype.slice.call(tbody.rows);
+        var keyed = rows.map(function (r, i) { return {r: r, i: i, v: val(r.cells[col])}; });
+        var numeric = keyed.every(function (k) { return k.v.n !== null || k.v.t === '' || k.v.t === '\u2014' || k.v.t === '-'; });
+        keyed.sort(function (a, b) {
+          var ea = a.v.t === '' || a.v.t === '\u2014' || a.v.t === '-', eb = b.v.t === '' || b.v.t === '\u2014' || b.v.t === '-';
+          if (ea !== eb) return ea ? 1 : -1;                       // empty values always last
+          var c = numeric ? (a.v.n - b.v.n) : a.v.t.localeCompare(b.v.t, undefined, {numeric: true, sensitivity: 'base'});
+          return (dir === 'asc' ? c : -c) || (a.i - b.i);
+        });
+        keyed.forEach(function (k) { tbody.appendChild(k.r); });
+      });
+    });
+  });
+})();
+</script>
+</body></html>
